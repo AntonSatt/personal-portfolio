@@ -1840,3 +1840,71 @@ a.person:hover {
     animation: none;
   }
 }
+
+/* workload image that opens in the lightbox instead of linking out */
+.workload-shot.zoomable {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+/* contact form honeypot: hidden from people, filled in by bots */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* "show all" toggles: workloads and photos start collapsed when JS runs */
+.js .workloads.is-collapsed .workload--more,
+.js .evidence.is-collapsed .evidence--more {
+  display: none;
+}
+
+.more-toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.more-toggle--evidence {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+/* workload filters */
+.workload-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.workload-filters .filter {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 5px 11px;
+  cursor: pointer;
+}
+
+.workload-filters .filter:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.workload-filters .filter[aria-pressed="true"] {
+  color: var(--jade);
+  background: var(--jade-dim);
+  border-color: rgba(76, 195, 138, 0.5);
+}
+
+.workload-filters[hidden],
+.workload[hidden],
+.more-toggle[hidden] {
+  display: none;
+}

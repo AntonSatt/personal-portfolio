@@ -23,9 +23,9 @@ GitHub Actions (native ARM64 runner)
                  K3s Deployment/apps/antonsatt
 ```
 
-There is no CI connection to Oracle SSH, the K3s API, or Docker on the VM.
-Oracle only needs public 80/443 for the site. Administrator SSH remains
-restricted separately by the OCI `admin-ssh` Network Security Group.
+There is no CI connection to the server, the K3s API, or Docker on the VM.
+The server only needs public 80/443 for the site. Administrator access is
+restricted separately.
 
 ## Trigger and image identity
 
@@ -58,7 +58,7 @@ made with that token.
 
 5. Add this repository's `deploy/k8s` path as a source of the existing ArgoCD
    `apps` Application and exclude the old `kubernetes/apps/antonsatt` path from
-   `sort-my-infra`.
+   the infrastructure repository.
 6. Wait for ArgoCD to report `Synced` and `Healthy`, then verify the live site.
 
 ## Normal deployment

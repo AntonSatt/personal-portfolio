@@ -159,6 +159,77 @@ function showToast(message, type = 'success') {
 }
 
 /* ------------------------------------------------------------
+   Email address: kept out of the HTML so simple scrapers cannot
+   harvest it, and put together here for human visitors.
+   Markup: <a class="js-mail" data-u="name" data-d="domain">…</a>
+   ------------------------------------------------------------ */
+(function revealEmail() {
+    document.querySelectorAll('.js-mail').forEach(el => {
+        const address = el.dataset.u + '@' + el.dataset.d;
+        el.textContent = address;
+        if (el.tagName === 'A') el.href = 'mailto:' + address;
+    });
+})();
+
+/* ------------------------------------------------------------
+   "Show all" toggles for workloads and photos. Without JS
+   everything stays visible.
+   ------------------------------------------------------------ */
+(function moreToggles() {
+    document.querySelectorAll('[data-toggle-more]').forEach(btn => {
+        const target = document.getElementById(btn.dataset.toggleMore);
+        if (!target) return;
+        const openLabel = btn.textContent;
+        btn.dataset.label = openLabel;
+        target.classList.add('is-collapsed');
+        btn.addEventListener('click', () => {
+            const collapsed = target.classList.toggle('is-collapsed');
+            btn.setAttribute('aria-expanded', String(!collapsed));
+            btn.textContent = collapsed ? openLabel : 'show less';
+            if (collapsed) target.scrollIntoView({ block: 'start' });
+        });
+    });
+})();
+
+/* ------------------------------------------------------------
+   Workload filters. Newest first is the default flow; a filter
+   shows every matching card. Without JS the bar stays hidden.
+   ------------------------------------------------------------ */
+(function workloadFilters() {
+    const bar = document.querySelector('.workload-filters');
+    const grid = document.getElementById('workloads');
+    if (!bar || !grid) return;
+    const toggle = document.querySelector('[data-toggle-more="workloads"]');
+    const toggleWrap = toggle ? toggle.closest('.more-toggle') : null;
+    const cards = [...grid.querySelectorAll('.workload')];
+    const has = (card, tag) => (card.dataset.tags || '').split(' ').includes(tag);
+
+    bar.querySelectorAll('[data-filter]').forEach(btn => {
+        const f = btn.dataset.filter;
+        if (f !== 'all') btn.textContent += ' ' + cards.filter(c => has(c, f)).length;
+    });
+    bar.hidden = false;
+
+    bar.addEventListener('click', e => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        const f = btn.dataset.filter;
+        bar.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach(c => { c.hidden = f !== 'all' && !has(c, f); });
+        if (f === 'all') {
+            grid.classList.add('is-collapsed');
+            if (toggle) {
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.textContent = toggle.dataset.label;
+            }
+        } else {
+            grid.classList.remove('is-collapsed');
+        }
+        if (toggleWrap) toggleWrap.hidden = f !== 'all';
+    });
+})();
+
+/* ------------------------------------------------------------
    Contact form → Formspree.
    ------------------------------------------------------------ */
 (function contactForm() {
@@ -173,6 +244,8 @@ function showToast(message, type = 'success') {
         const formInputs = form.querySelectorAll('input, textarea');
         const originalLabel = submitButton.textContent;
 
+        // Read the fields before disabling them: disabled fields are left out of FormData.
+        const payload = new FormData(form);
         submitButton.disabled = true;
         formInputs.forEach(input => { input.disabled = true; });
         submitButton.textContent = 'sending…';
@@ -186,7 +259,7 @@ function showToast(message, type = 'success') {
         try {
             const response = await fetch(formspreeURL, {
                 method: 'POST',
-                body: new FormData(form),
+                body: payload,
                 headers: { 'Accept': 'application/json' },
             });
 

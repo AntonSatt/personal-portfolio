@@ -45,12 +45,12 @@
         <div class="rail-status">
             <span class="statusline"><span class="led" aria-hidden="true"></span> operational</span>
             <span>stockholm <span class="clock">--:--:--</span></span>
-            <span>6 nodes · 6 services</span>
+            <span>290+ prs · 3 podiums</span>
         </div>
         <div class="rail-social">
             <a href="https://github.com/antonsatt" target="_blank" rel="noopener">github ↗</a>
             <a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">linkedin ↗</a>
-            <a href="mailto:anton@antonsatt.com">anton@antonsatt.com</a>
+            <a class="js-mail" data-u="anton" data-d="antonsatt.com" href="#contact">anton [at] antonsatt.com</a>
         </div>
         <span class="rail-meta">v2 · self-hosted on K3s</span>
     </aside>
@@ -90,9 +90,9 @@
                     </p>
 
                     <div class="chips">
-                        <span class="chip chip--jade"><span class="k">role:</span> devops-developer @ samhall-ab</span>
-                        <span class="chip chip--amber"><span class="k">lia:</span> platform-engineering · nov 2026</span>
-                        <span class="chip"><span class="k">open-to:</span> 2027 graduate roles</span>
+                        <span class="chip chip--jade"><span class="k">role:</span> devops-engineer @ samhall-ab</span>
+                        <span class="chip chip--amber"><span class="k">team:</span> platform-engineering · since jun 2026</span>
+                        <span class="chip"><span class="k">open-to:</span> devops, cloud, ai &amp; security roles · 2027</span>
                         <span class="chip"><span class="k">loc:</span> stockholm-se 🇸🇪</span>
                     </div>
 
@@ -114,22 +114,26 @@
   <span class="y-key">namespace</span>: <span class="y-str">stockholm-se</span>
   <span class="y-key">labels</span>:
     <span class="y-key">program</span>: <span class="y-str">chas-academy/devops-25-27</span>
-    <span class="y-key">role</span>: <span class="y-str">devops-developer</span>
+    <span class="y-key">role</span>: <span class="y-str">devops-engineer</span>
     <span class="y-key">employer</span>: <span class="y-str">samhall-ab</span>
 <span class="y-key">spec</span>:
   <span class="y-key">certifications</span>:
     <span class="y-dash">-</span> <span class="y-str">aws-certified-cloud-practitioner</span>
     <span class="y-dash">-</span> <span class="y-str">kubernetes-exam</span>  <span class="y-comment"># june 2026</span>
-  <span class="y-key">lia</span>:
+  <span class="y-key">work</span>:
     <span class="y-key">team</span>: <span class="y-str">platform-engineering</span>
     <span class="y-key">company</span>: <span class="y-str">samhall-ab</span>
-    <span class="y-key">starts</span>: <span class="y-num">2026-11</span>
-  <span class="y-key">openTo</span>: <span class="y-str">2027-graduate-roles</span>
+    <span class="y-key">since</span>: <span class="y-num">2026-06</span>
+  <span class="y-key">openTo</span>:
+    <span class="y-dash">-</span> <span class="y-str">devops</span>
+    <span class="y-dash">-</span> <span class="y-str">platform-and-cloud</span>
+    <span class="y-dash">-</span> <span class="y-str">ai-engineering</span>
+    <span class="y-dash">-</span> <span class="y-str">security</span>
 <span class="y-key">status</span>:
   <span class="y-key">phase</span>: <span class="y-phase">Running</span>
-  <span class="y-key">nodes</span>: <span class="y-num">3</span>
-  <span class="y-key">servicesInProd</span>: <span class="y-num">6</span>
-  <span class="y-key">hackathonPodiums</span>: <span class="y-num">2</span></code></pre>
+  <span class="y-key">mergedPRsAtWork</span>: <span class="y-str">290+</span>
+  <span class="y-key">hackathons</span>: <span class="y-str">10+</span>
+  <span class="y-key">hackathonPodiums</span>: <span class="y-num">3</span></code></pre>
                 </div>
             </div>
         </section>
@@ -137,9 +141,9 @@
         <!-- stats strip -->
         <div class="stats-wrap">
             <div class="stats reveal">
-                <div class="stat"><span class="n">3</span><span class="l">bare-metal nodes</span></div>
-                <div class="stat"><span class="n">6</span><span class="l">services in prod</span></div>
-                <div class="stat"><span class="n">2</span><span class="l">hackathon podiums</span></div>
+                <div class="stat"><span class="n">290+</span><span class="l">merged prs at work</span></div>
+                <div class="stat"><span class="n">10+</span><span class="l">hackathons</span></div>
+                <div class="stat"><span class="n">3</span><span class="l">hackathon podiums</span></div>
                 <div class="stat"><span class="n"><em id="stat-week">46</em>/104</span><span class="l">program
                         weeks</span></div>
             </div>
@@ -166,20 +170,24 @@
                             <strong>Kubernetes exam</strong>, hold the <strong>AWS Certified Cloud
                                 Practitioner</strong>, and I am building <a href="#projects"><strong>Platform
                                     Lab</strong></a>, a homelab Kubernetes platform with GitOps end to end (in build,
-                            kept private for now). Along the way I picked up <strong>two hackathon podium
-                                finishes</strong> (<a href="carbon-shift.html">1st</a> and 3rd place).
+                            kept private for now). Along the way I picked up <strong>three hackathon podium
+                                finishes</strong> (<a href="carbon-shift.html">1st</a>, <a href="#are-you-dead">1st</a>
+                            and 3rd place).
                         </p>
                         <p>
-                            I am already working with <strong>Samhall AB</strong> as a <strong>DevOps
-                                developer</strong> through autumn 2026, then start my <strong>platform-engineer
-                                LIA</strong> there in November, helping build an internal developer platform on managed
-                            Kubernetes. I am also <strong>open to 2027 graduate roles</strong> in platform and cloud
-                            infrastructure.
+                            Since June 2026 I work at <strong>Samhall AB</strong> as a <strong>DevOps
+                                engineer</strong> in the platform team. The work: a <a href="#self-service-platform">self-service platform</a> where teams
+                            order a system and get a repo and a secure runtime environment in Azure, a
+                            <a href="#developer-portal">developer portal</a> in Backstage, and AI agents in the daily
+                            platform work. From 2027 I am <strong>open to roles across DevOps, cloud, AI and security</strong>, anywhere
+                            I get to build and run real systems.
                         </p>
                         <p>
-                            Active in Stockholm's cloud-native and AI community: Cloud Native Stockholm, AI Engineering
-                            Stockholm, and AWS Summit Stockholm 2026. Co-organized Chas Hack 2026, the first student
-                            hackathon at Chas Academy.
+                            Active in Stockholm's tech community: <strong>event volunteer</strong> at AI Engineering
+                            Stockholm and Agentics Foundation meetups since October 2025, hardware hackathons with
+                            <strong>Byte Me</strong>, and a <a href="#where-does-your-app-live">small project</a> for
+                            Platform Engineering Stockholm in November 2026. Also Cloud Native Stockholm and AWS Summit Stockholm
+                            2026. Co-organized Chas Hack 2026, the first student hackathon at Chas Academy.
                         </p>
 
                         <table class="stack-table">
@@ -187,11 +195,11 @@
                             <tbody>
                                 <tr>
                                     <th scope="row">orchestration &amp; gitops</th>
-                                    <td>Kubernetes (K3s), Flux, ArgoCD, Helm, Cilium</td>
+                                    <td>Kubernetes (K3s), Argo CD, Flux, Helm</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">infrastructure as code</th>
-                                    <td>OpenTofu, Terraform, Ansible</td>
+                                    <td>OpenTofu, Terraform, Bicep, Ansible</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">ci/cd</th>
@@ -199,25 +207,72 @@
                                 </tr>
                                 <tr>
                                     <th scope="row">cloud</th>
-                                    <td>AWS, Oracle Cloud, Azure</td>
+                                    <td>Azure, AWS, Hetzner, Oracle Cloud</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">observability</th>
-                                    <td>Grafana, Prometheus, Loki</td>
+                                    <td>Grafana, Prometheus, Loki, Alertmanager</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">identity &amp; platform</th>
+                                    <td>Entra ID, Keycloak, OIDC, Backstage</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">platform services</th>
-                                    <td>cert-manager, Traefik</td>
+                                    <td>cert-manager, Traefik, SealedSecrets</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">languages &amp; tooling</th>
-                                    <td>Python, Bash, Docker, Linux, Git, Neovim, Claude Code</td>
+                                    <td>Python, TypeScript, Bash, Docker, Linux, Git, Neovim, Claude Code</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
-                    <div class="evidence reveal" role="group" aria-label="Photo evidence">
+                    <div class="evidence reveal" id="evidence" role="group" aria-label="Photo evidence">
+                        <figure>
+                            <button class="zoomable" data-full="assets/horizon3-team-chaos.jpg"
+                                aria-label="Enlarge: Horizon3.ai hackathon">
+                                <img src="assets/horizon3-team-chaos.jpg"
+                                    alt="Anton with Theo and Victoria from Team Chaos at the Horizon3.ai hackathon">
+                            </button>
+                            <figcaption>🛡️ Horizon3.ai hackathon, Team Chaos <span class="when">· nov 2026</span>
+                            </figcaption>
+                        </figure>
+                        <figure>
+                            <button class="zoomable" data-full="assets/vivicta-team-chaos.jpg"
+                                aria-label="Enlarge: Team Chaos at the Vivicta hackathon">
+                                <img src="assets/vivicta-team-chaos.jpg"
+                                    alt="Anton and Team Chaos working at the Vivicta hackathon">
+                            </button>
+                            <figcaption>🤝 Vivicta hackathon, Team Chaos <span class="when">· sep 2026</span>
+                            </figcaption>
+                        </figure>
+                        <figure>
+                            <button class="zoomable" data-full="assets/are-you-dead-win.jpg"
+                                aria-label="Enlarge: MagasinX win">
+                                <img src="assets/are-you-dead-win.jpg"
+                                    alt="Anton and his team after winning the Arduino challenge at MagasinX">
+                            </button>
+                            <figcaption>🏆 1st place, Arduino challenge · MagasinX <span class="when">· jul 2026</span>
+                            </figcaption>
+                        </figure>
+                        <figure>
+                            <button class="zoomable" data-full="assets/agenticdevdays-nalen.jpg"
+                                aria-label="Enlarge: AgenticDevDays">
+                                <img src="assets/agenticdevdays-nalen.jpg" alt="A packed hall at Nalen during AgenticDevDays 2026, 344 attendees">
+                            </button>
+                            <figcaption>🎟️ Volunteer at AgenticDevDays, Nalen <span class="when">· apr 2026</span>
+                            </figcaption>
+                        </figure>
+                        <figure>
+                            <button class="zoomable" data-full="assets/pixel-and-punch-crew.jpg"
+                                aria-label="Enlarge: Byte Me Pixel and Punch">
+                                <img src="assets/pixel-and-punch-crew.jpg" alt="Anton with the Byte Me crew after Pixel &amp; Punch">
+                            </button>
+                            <figcaption>👾 Byte Me Pixel &amp; Punch <span class="when">· apr 2026</span>
+                            </figcaption>
+                        </figure>
                         <figure>
                             <button class="zoomable" data-full="assets/winning-grafana.png"
                                 aria-label="Enlarge: Grafana hackathon win">
@@ -227,7 +282,15 @@
                             <figcaption>🏆 Grafana hackathon winner · HiQ HQ <span class="when">· dec 2025</span>
                             </figcaption>
                         </figure>
-                        <figure>
+                        <figure class="evidence--more">
+                            <button class="zoomable" data-full="assets/apocalypsthon.jpg"
+                                aria-label="Enlarge: Byte Me Apocalypsthon">
+                                <img src="assets/apocalypsthon.jpg" alt="Anton with friends after the Byte Me Apocalypsthon">
+                            </button>
+                            <figcaption>🔥 Byte Me Apocalypsthon <span class="when">· nov 2026</span>
+                            </figcaption>
+                        </figure>
+                        <figure class="evidence--more">
                             <button class="zoomable" data-full="assets/chas_hack/group_photo.jpg"
                                 aria-label="Enlarge: Chas Hack group photo">
                                 <img src="assets/chas_hack/group_photo.jpg" alt="Group photo at Chas Hack">
@@ -235,20 +298,24 @@
                             <figcaption>🎉 Chas Hack — event organizer <span class="when">· jan 2026</span>
                             </figcaption>
                         </figure>
-                        <figure>
+                        <figure class="evidence--more">
                             <button class="zoomable" data-full="assets/me-google.png"
                                 aria-label="Enlarge: Google office visit">
                                 <img src="assets/me-google.png" alt="Anton at the Google office">
                             </button>
                             <figcaption>📍 Google office visit <span class="when">· nov 2025</span></figcaption>
                         </figure>
-                        <figure>
+                        <figure class="evidence--more">
                             <button class="zoomable" data-full="assets/me_at_AWS_HQ_small.jpg"
                                 aria-label="Enlarge: AWS HQ visit">
                                 <img src="assets/me_at_AWS_HQ_small.jpg" alt="Anton at AWS HQ">
                             </button>
                             <figcaption>📍 AWS HQ visit <span class="when">· nov 2025</span></figcaption>
                         </figure>
+                        <div class="more-toggle more-toggle--evidence">
+                            <button class="btn btn--ghost" type="button" data-toggle-more="evidence"
+                                aria-expanded="false">show 4 more photos</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -287,46 +354,64 @@
                         </summary>
                         <div class="rel-body">
                             <p>
-                                Deepening the platform: DORA metrics with <strong>Apache DevLake</strong>, an internal
-                                developer platform (<strong>Backstage</strong>), and my LIA at <strong>Samhall
-                                    AB</strong> from November 2026.
-                            </p>
-                        </div>
-                    </details>
-
-                    <details class="release release--incoming">
-                        <summary>
-                            <span class="ver">v1.0.0</span>
-                            <span class="rel-title">Platform Engineering — LIA at Samhall AB</span>
-                            <span class="rel-flag rel-flag--amber">incoming</span>
-                            <span class="rel-date">nov 2026 – apr 2027</span>
-                            <span class="chev">▸</span>
-                        </summary>
-                        <div class="rel-body">
-                            <p>
-                                Joining a greenfield platform team at <strong>Samhall AB</strong> to help build an
-                                internal developer platform on managed Kubernetes, with GitOps, infrastructure as code,
-                                and full observability. Focused on the platform foundation: orchestration, delivery
-                                pipelines, and developer experience. Already on board as a DevOps developer through
-                                autumn 2026, working with the team ahead of the platform placement.
+                                Graduating in June 2027 and looking for my first full-time platform role. Next up: growing the
+                                developer platform, DORA metrics with <strong>Apache DevLake</strong>, and more GitOps.
                             </p>
                         </div>
                     </details>
 
                     <details class="release release--current" open>
                         <summary>
+                            <span class="ver">v1.0.0</span>
+                            <span class="rel-title">Platform Engineering at Samhall AB</span>
+                            <span class="rel-flag rel-flag--jade">current</span>
+                            <span class="rel-date">since jun 2026</span>
+                            <span class="chev">▸</span>
+                        </summary>
+                        <div class="rel-body">
+                            <p>
+                                DevOps engineer in the platform team: a <a href="#self-service-platform">self-service
+                                    platform</a> for teams in Azure, a <a href="#developer-portal">developer portal</a> in
+                                Backstage, and AI agents in the daily platform work. From November the same job also
+                                counts as my program's work placement.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="release">
+                        <summary>
+                            <span class="ver">v0.10.0</span>
+                            <span class="rel-title">Advanced DevOps: GitOps Platform</span>
+                            <span class="rel-date">autumn 2026</span>
+                            <span class="chev">▸</span>
+                        </summary>
+                        <div class="rel-body">
+                            <p>
+                                The <strong>Advanced DevOps</strong> course ended in a group project and Final Lab on
+                                October 26: Kubernetes on Hetzner built entirely from GitLab CI, <a
+                                    href="#advanced-devops">a fresh cluster per merge request</a>, and a rebuild
+                                from scratch at the exam. Around it: the Vivicta hackathon with Team Chaos, <a
+                                    href="#sky-radar">Sky Radar</a> at Byte Me, a fix merged into Berget AI's open source
+                                <a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank"
+                                    rel="noopener">guardrails-md</a>, and the Horizon3.ai security hackathon.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="release">
+                        <summary>
                             <span class="ver">v0.9.0</span>
                             <span class="rel-title">Platform Lab + Kubernetes Exam</span>
-                            <span class="rel-flag rel-flag--jade">current</span>
                             <span class="rel-date">jun – nov 2026</span>
                             <span class="chev">▸</span>
                         </summary>
                         <div class="rel-body">
                             <p>
                                 Passed my <strong>Kubernetes exam</strong> (June 2026) and started <strong>Platform
-                                    Lab</strong>: HA K3s across three bare-metal nodes, GitOps with Flux from a
-                                self-hosted GitLab, and cert-manager plus Traefik as version-pinned Helm releases. The
-                                roadmap continues through DORA metrics and an internal developer platform.
+                                    Lab</strong>: HA K3s on bare metal with GitOps from a self-hosted Git server, and
+                                cert-manager plus Traefik as version-pinned Helm releases. Joined <strong>Samhall</strong> as a DevOps engineer in
+                                June, and won the Arduino challenge at the <a href="#are-you-dead">MagasinX</a> hardware
+                                hackathon in July.
                             </p>
                         </div>
                     </details>
@@ -430,13 +515,330 @@
                 <div class="section-head">
                     <span class="eyebrow"><span class="prompt">$</span> kubectl get workloads -n projects</span>
                     <h2>Workloads</h2>
-                    <p class="lede">Applying theory to practice. Here are some of the things I've built.</p>
+                    <p class="lede">Applying theory to practice. Everything I've built, newest first.</p>
                 </div>
 
-                <div class="workloads">
+                <div class="workload-filters" role="group" aria-label="Filter workloads" hidden>
+                    <button class="filter" type="button" data-filter="all" aria-pressed="true">all</button>
+                    <button class="filter" type="button" data-filter="work" aria-pressed="false">work</button>
+                    <button class="filter" type="button" data-filter="hackathon" aria-pressed="false">hackathons</button>
+                    <button class="filter" type="button" data-filter="school" aria-pressed="false">school</button>
+                    <button class="filter" type="button" data-filter="side" aria-pressed="false">side projects</button>
+                    <button class="filter" type="button" data-filter="podium" aria-pressed="false">🏆 podiums</button>
+                </div>
+
+                <div class="workloads" id="workloads">
+                    <!-- Where does your app live? -->
+                    <article class="workload reveal" data-tags="side" id="where-does-your-app-live">
+                        <a class="workload-shot" href="https://github.com/AntonSatt/where-does-your-app-live"
+                            target="_blank" rel="noopener" aria-label="Where does your app live? on GitHub">
+                            <img src="assets/where-does-your-app-live.png"
+                                alt="Where does your app live? Paste a domain and see who owns the servers behind it">
+                        </a>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--muted" aria-hidden="true"></span>
+                                <h3>Where does your app live?</h3>
+                                <span class="workload-date">nov 2026</span>
+                            </div>
+                            <span class="workload-status">status: open source · platform engineering stockholm</span>
+                            <p class="desc">
+                                <strong>Data sovereignty, checked.</strong> Paste a domain and the app follows it through
+                                DNS to the networks that actually serve it, and tells you who owns them. "Our servers are
+                                in Stockholm" and "our data is in Europe" are not the same thing. Built for Platform
+                                Engineering Stockholm's "Ship your app on European Kubernetes" night and first deployed
+                                on UpCloud with Ankra.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">DNS</span>
+                                <span class="tag">RIPEstat</span>
+                                <span class="tag">Kubernetes</span>
+                                <span class="tag">Postgres</span>
+                                <span class="tag">Open Source</span>
+                            </div>
+                            <div class="workload-links">
+                                <a href="https://github.com/AntonSatt/where-does-your-app-live" target="_blank"
+                                    rel="noopener" title="View Code">github ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Advanced DevOps final project -->
+                    <article class="workload reveal" data-tags="school" id="advanced-devops">
+                        <a class="workload-shot" href="https://github.com/AntonSatt/chas-devops-slutprojekt"
+                            target="_blank" rel="noopener" aria-label="Advanced DevOps final project on GitHub">
+                            <img src="assets/advanced-devops.jpg"
+                                alt="The Argo CD octopus mascot with the K3s, Helm and Prometheus logos">
+                        </a>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--muted" aria-hidden="true"></span>
+                                <h3>Advanced DevOps: GitOps Platform</h3>
+                                <span class="workload-date">oct 2026</span>
+                            </div>
+                            <span class="workload-status">status: complete · final lab passed · open source</span>
+                            <p class="desc">
+                                <strong>Final group project.</strong> A GitOps platform on Kubernetes at Hetzner (three control
+                                planes and a bare-metal worker) built entirely from GitLab CI with Terraform, Ansible and
+                                Argo CD, with a fresh cluster for every merge request. At the exam the teacher tore it all
+                                down and we rebuilt it from the pipeline. My part: GitOps with Argo CD, monitoring and
+                                alerting to Mattermost, a Helm chart for Synapse and Element, and the docs.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">K3s</span>
+                                <span class="tag">Terraform</span>
+                                <span class="tag">Ansible</span>
+                                <span class="tag">Argo CD</span>
+                                <span class="tag">GitLab CI</span>
+                                <span class="tag">Prometheus</span>
+                                <span class="tag">Helm</span>
+                            </div>
+                            <div class="workload-links">
+                                <a href="https://github.com/AntonSatt/chas-devops-slutprojekt" target="_blank"
+                                    rel="noopener" title="View Code">github ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sky Radar -->
+                    <article class="workload reveal" data-tags="hackathon" id="sky-radar">
+                        <a class="workload-shot" href="https://antonsatt.github.io/sky-radar/" target="_blank"
+                            rel="noopener" aria-label="Sky Radar project page">
+                            <img src="assets/sky-radar.jpg"
+                                alt="Sky Radar's OLED showing a nearby flight with altitude, distance and bearing">
+                        </a>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--muted" aria-hidden="true"></span>
+                                <h3>Sky Radar</h3>
+                                <span class="workload-date">oct 2026</span>
+                            </div>
+                            <span class="workload-status">status: open source · byte me cyberdeck hackathon</span>
+                            <p class="desc">
+                                <strong>Hardware hack.</strong> A live flight radar built in a day at Byte Me's CyberDeck
+                                hackathon: an ESP32-C3 running MicroPython pulls live ADS-B data and drives a 24-LED ring,
+                                an 8x8 matrix and an OLED with a rotary knob, showing the planes overhead. Soldered on
+                                site.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">ESP32-C3</span>
+                                <span class="tag">MicroPython</span>
+                                <span class="tag">ADS-B</span>
+                                <span class="tag">Hardware</span>
+                                <span class="tag">Open Source</span>
+                            </div>
+                            <div class="workload-links">
+                                <a href="https://antonsatt.github.io/sky-radar/" target="_blank" rel="noopener">project
+                                    page ↗</a>
+                                <a href="https://github.com/AntonSatt/sky-radar" target="_blank" rel="noopener"
+                                    title="View Code">github ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sales Package Engine (Vivicta) -->
+                    <article class="workload reveal" data-tags="hackathon" id="sales-package-engine">
+                        <button class="workload-shot zoomable" data-full="assets/vivicta-team-chaos.jpg"
+                            aria-label="Enlarge: Team Chaos at the Vivicta hackathon">
+                            <img src="assets/vivicta-team-chaos.jpg"
+                                alt="Team Chaos working around a table during the Vivicta hackathon">
+                        </button>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--off" aria-hidden="true"></span>
+                                <h3>Sales Package Engine</h3>
+                                <span class="workload-date">sep 2026</span>
+                            </div>
+                            <span class="workload-status">status: complete · vivicta hackathon · <span
+                                    class="s-dim">🔒 private</span></span>
+                            <p class="desc">
+                                <strong>Team Chaos at the Vivicta hackathon.</strong> A company's organisation number goes
+                                in, a package of financial services comes out, with reasoning you can trace: rules decide,
+                                the model curates. Built with Theo, Victoria and Vincent.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">LLM</span>
+                                <span class="tag">Rules Engine</span>
+                                <span class="tag">Docker</span>
+                            </div>
+                            <div class="workload-links">
+                                <span class="locked">private repo</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Developer Portal (Samhall) -->
+                    <article class="workload reveal" data-tags="work" id="developer-portal">
+                        <div class="workload-shot">
+                            <img src="assets/developer-portal.jpg" alt="The Backstage logo">
+                        </div>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--amber" aria-hidden="true"></span>
+                                <h3>Developer Portal</h3>
+                                <span class="workload-date">since jul 2026</span>
+                            </div>
+                            <span class="workload-status">status: <span class="s-award">in test</span> ·
+                                samhall-ab</span>
+                            <p class="desc">
+                                <strong>Backstage from scratch.</strong> The organisation's developer portal: a software
+                                catalog with ownership and documentation as code for about a hundred components, users
+                                from Entra ID. Demoed live to the whole tech department in November.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Backstage</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">Entra ID</span>
+                                <span class="tag">TechDocs</span>
+                            </div>
+                            <div class="workload-links">
+                                <span class="locked">internal at samhall</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Are You Dead? (MagasinX) -->
+                    <article class="workload reveal" data-tags="hackathon podium" id="are-you-dead">
+                        <button class="workload-shot zoomable" data-full="assets/are-you-dead-win.jpg"
+                            aria-label="Enlarge: the winning team at MagasinX">
+                            <img src="assets/are-you-dead-win.jpg"
+                                alt="Anton and his team with their prize after winning the Arduino challenge at MagasinX">
+                        </button>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--muted" aria-hidden="true"></span>
+                                <h3>Are You Dead?</h3>
+                                <span class="workload-date">jul 2026</span>
+                            </div>
+                            <span class="workload-status">status: <span class="s-award">🏆 1st place</span> · arduino
+                                challenge @ magasinx</span>
+                            <p class="desc">
+                                <strong>Hardware hackathon win.</strong> A dead man's switch where the apartment's own
+                                WiFi notices whether you're alive. Two ESP32-S3 boards read the WiFi signal (CSI), an
+                                Arduino UNO Q runs the brain and MQTT, and after a minute without signs of life it sends
+                                an SMS. Won the Arduino challenge at the MagasinX hardware hackathon, and the prize was
+                                Arduino UNO Q boards.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">ESP32-S3</span>
+                                <span class="tag">Arduino UNO Q</span>
+                                <span class="tag">WiFi CSI</span>
+                                <span class="tag">MQTT</span>
+                                <span class="tag">Python</span>
+                            </div>
+                            <div class="workload-links">
+                                <a href="https://github.com/AntonSatt/echo-atech/tree/main/areyoudead" target="_blank"
+                                    rel="noopener" title="View Code">github ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Self-Service Platform (Samhall) -->
+                    <article class="workload reveal" data-tags="work" id="self-service-platform">
+                        <div class="workload-shot">
+                            <img src="assets/self-service-platform.jpg" alt="The OpenTofu logo">
+                        </div>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led" aria-hidden="true"></span>
+                                <h3>Self-Service Platform</h3>
+                                <span class="workload-date">since jun 2026</span>
+                            </div>
+                            <span class="workload-status">status: <span class="s-run">in production</span> ·
+                                samhall-ab</span>
+                            <p class="desc">
+                                <strong>Internal developer platform.</strong> I designed and built a self-service flow
+                                where a team orders a system and, after an approval, gets a repo with standards and a
+                                secure runtime environment in Azure. Teams can also order through an AI agent skill: the
+                                model handles the conversation, deterministic code makes the change. In production since
+                                September and used by several teams.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Azure</span>
+                                <span class="tag">OpenTofu</span>
+                                <span class="tag">GitHub Actions</span>
+                                <span class="tag">OIDC</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">AI Agents</span>
+                            </div>
+                            <div class="workload-links">
+                                <span class="locked">internal at samhall</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Platform Lab (private) -->
+                    <article class="workload reveal" data-tags="side">
+                        <div class="workload-shot">
+                            <img src="assets/platform-lab.jpg" alt="The K3s logo with the Argo CD, cert-manager and Helm logos">
+                        </div>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--off" aria-hidden="true"></span>
+                                <h3>Platform Lab</h3>
+                                <span class="workload-date">jun 2026 – ongoing</span>
+                            </div>
+                            <span class="workload-status">status: <span class="s-award">in build</span> · <span
+                                    class="s-dim">🔒 private</span></span>
+                            <p class="desc">
+                                <strong>Homelab Kubernetes Platform.</strong> An internal platform on bare metal: HA K3s,
+                                GitOps with Argo CD from a self-hosted Git server, and cert-manager plus Traefik as
+                                version-pinned Helm releases. A sanitized public showcase
+                                repo is coming once secrets management is in place.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">K3s</span>
+                                <span class="tag">Argo CD</span>
+                                <span class="tag">Helm</span>
+                                <span class="tag">Forgejo</span>
+                                <span class="tag">cert-manager</span>
+                                <span class="tag">Traefik</span>
+                                <span class="tag">GitOps</span>
+                            </div>
+                            <div class="workload-links">
+                                <span class="locked">private — public showcase coming soon</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- DOOM Meme Edition (Pixel & Punch) -->
+                    <article class="workload reveal" data-tags="hackathon" id="doom-meme-edition">
+                        <a class="workload-shot" href="https://www.youtube.com/watch?v=XC7VqmSKQOw" target="_blank"
+                            rel="noopener" aria-label="Watch DOOM Meme Edition on YouTube">
+                            <img src="assets/doom-meme-edition.jpg"
+                                alt="DOOM Meme Edition: a raycasting shooter with meme textures on the walls, a minimap and a health bar">
+                        </a>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--muted" aria-hidden="true"></span>
+                                <h3>DOOM Meme Edition</h3>
+                                <span class="workload-date">apr 2026</span>
+                            </div>
+                            <span class="workload-status">status: open source · byte me pixel &amp; punch</span>
+                            <p class="desc">
+                                <strong>Just for fun.</strong> A DOOM-style raycasting shooter in the browser with memes
+                                for walls, built in a day in Uppsala at Byte Me's Pixel &amp; Punch hackathon. The same
+                                day also produced 3D Pinball Gigachad Edition and GigaPet 98.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Raycasting</span>
+                                <span class="tag">Canvas</span>
+                                <span class="tag">Open Source</span>
+                            </div>
+                            <div class="workload-links">
+                                <a href="https://www.youtube.com/watch?v=XC7VqmSKQOw" target="_blank"
+                                    rel="noopener">video ↗</a>
+                                <a href="https://github.com/AntonSatt/uppsala-hack/tree/main/3-project" target="_blank"
+                                    rel="noopener" title="View Code">github ↗</a>
+                            </div>
+                        </div>
+                    </article>
 
                     <!-- Mallo -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="school">
                         <a class="workload-shot" href="mallo.html" aria-label="Mallo case study">
                             <img src="assets/mallo/mallo-wave.webp" alt="Mallo - Chas Challenge 2026 community platform">
                         </a>
@@ -464,40 +866,8 @@
                         </div>
                     </article>
 
-                    <!-- Platform Lab (private) -->
-                    <article class="workload reveal">
-                        <div class="workload-shot workload-shot--placeholder">[ private — no public screenshots ]</div>
-                        <div class="workload-body">
-                            <div class="workload-head">
-                                <span class="led led--off" aria-hidden="true"></span>
-                                <h3>Platform Lab</h3>
-                                <span class="workload-date">jun 2026 – ongoing</span>
-                            </div>
-                            <span class="workload-status">status: <span class="s-award">in build</span> · <span
-                                    class="s-dim">🔒 private</span></span>
-                            <p class="desc">
-                                <strong>Homelab Kubernetes Platform.</strong> An internal platform on three bare-metal
-                                nodes: HA K3s with embedded etcd, GitOps via Flux from a self-hosted GitLab, and
-                                cert-manager plus Traefik as version-pinned Helm releases. A sanitized public showcase
-                                repo is coming once secrets management is in place.
-                            </p>
-                            <div class="tags">
-                                <span class="tag">K3s</span>
-                                <span class="tag">Flux</span>
-                                <span class="tag">Helm</span>
-                                <span class="tag">GitLab</span>
-                                <span class="tag">cert-manager</span>
-                                <span class="tag">Traefik</span>
-                                <span class="tag">GitOps</span>
-                            </div>
-                            <div class="workload-links">
-                                <span class="locked">private — public showcase coming soon</span>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- K3s Cluster -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="side">
                         <a class="workload-shot" href="k3s-cluster.html" aria-label="K3s Kubernetes Cluster case study">
                             <img src="assets/argocd.png" alt="K3s Kubernetes Cluster - ArgoCD Dashboard">
                         </a>
@@ -525,37 +895,8 @@
                         </div>
                     </article>
 
-                    <!-- AWS Cost & Architecture Review -->
-                    <article class="workload reveal">
-                        <a class="workload-shot" href="cloud-migration.html"
-                            aria-label="AWS Cost and Architecture Review case study">
-                            <img src="assets/cloud-migration.svg" alt="AWS Cost &amp; Architecture Review">
-                        </a>
-                        <div class="workload-body">
-                            <div class="workload-head">
-                                <span class="led led--muted" aria-hidden="true"></span>
-                                <h3><a href="cloud-migration.html">AWS Cost &amp; Architecture Review</a></h3>
-                                <span class="workload-date">early 2026</span>
-                            </div>
-                            <span class="workload-status">status: complete · informal</span>
-                            <p class="desc">
-                                <strong>Informal.</strong> Infrastructure work helping a small dev team get a handle on
-                                their AWS setup: cost drivers, transparency, and data-sovereignty options.
-                            </p>
-                            <div class="tags">
-                                <span class="tag">AWS</span>
-                                <span class="tag">Cost Optimization</span>
-                                <span class="tag">Architecture Review</span>
-                                <span class="tag">Data Sovereignty</span>
-                            </div>
-                            <div class="workload-links">
-                                <a href="cloud-migration.html">case study →</a>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- GitLab Self-Hosted -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="side">
                         <a class="workload-shot" href="gitlab.html" aria-label="GitLab Self-Hosted case study">
                             <img src="assets/gitlab.png" alt="GitLab Self-Hosted">
                         </a>
@@ -591,7 +932,7 @@
                     </article>
 
                     <!-- Are We Up -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="side">
                         <a class="workload-shot" href="https://github.com/AntonSatt/are-we-up" target="_blank"
                             rel="noopener" aria-label="Are We Up on GitHub">
                             <img src="assets/are-we-up.png" alt="Are We Up">
@@ -622,7 +963,7 @@
                     </article>
 
                     <!-- SSH Radar -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="side">
                         <a class="workload-shot" href="ssh-radar.html" aria-label="SSH Radar case study">
                             <img src="assets/ssh_radar/frontpage-1.png" alt="SSH Radar">
                         </a>
@@ -659,7 +1000,7 @@
                     </article>
 
                     <!-- Chas Hack -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="hackathon">
                         <a class="workload-shot" href="chas-hack.html" aria-label="Chas Hack case study">
                             <img src="assets/chas_hack/group_photo.jpg" alt="Chas Hack">
                         </a>
@@ -691,7 +1032,7 @@
                     </article>
 
                     <!-- CarbonShift Live Website -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="side">
                         <a class="workload-shot" href="https://carbonshift.antonsatt.com/" target="_blank"
                             rel="noopener" aria-label="CarbonShift live demo">
                             <img src="assets/carbonshift.png" alt="CarbonShift v2">
@@ -724,7 +1065,7 @@
                     </article>
 
                     <!-- CarbonShift (hackathon, 1st place) -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="hackathon podium">
                         <a class="workload-shot" href="carbon-shift.html" aria-label="CarbonShift case study">
                             <img src="assets/carbon-shift-1.jpeg" alt="CarbonShift">
                         </a>
@@ -761,7 +1102,7 @@
                     </article>
 
                     <!-- Theodor AI (3rd place) -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="hackathon podium">
                         <div class="workload-shot">
                             <img src="assets/hackathon-start.png" alt="Theodor AI">
                         </div>
@@ -791,7 +1132,7 @@
                     </article>
 
                     <!-- CI/CD Discord Bot -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="school">
                         <div class="workload-shot">
                             <img src="assets/discord-bot.png" alt="Discord Bot CI/CD">
                         </div>
@@ -818,7 +1159,7 @@
                     </article>
 
                     <!-- NextCloud Docker -->
-                    <article class="workload reveal">
+                    <article class="workload workload--more reveal" data-tags="school">
                         <div class="workload-shot">
                             <img src="assets/NextCloud.jpg" alt="NextCloud Docker">
                         </div>
@@ -843,7 +1184,9 @@
                             </div>
                         </div>
                     </article>
-
+                </div>
+                <div class="more-toggle">
+                    <button class="btn btn--ghost" type="button" data-toggle-more="workloads" aria-expanded="false">show all 20 workloads</button>
                 </div>
             </div>
         </section>
@@ -852,7 +1195,7 @@
         <section class="section" id="contact">
             <div class="section-inner">
                 <div class="section-head">
-                    <span class="eyebrow"><span class="prompt">$</span> mail -s "hello" anton@antonsatt.com</span>
+                    <span class="eyebrow"><span class="prompt">$</span> mail -s "hello" <span class="js-mail" data-u="anton" data-d="antonsatt.com">anton [at] antonsatt.com</span></span>
                     <h2>Let's Connect</h2>
                     <p class="lede">Have a question or want to discuss a project? I'm always open to new
                         opportunities.</p>
@@ -864,7 +1207,7 @@
                             <dt>location</dt>
                             <dd>Stockholm, Sweden</dd>
                             <dt>email</dt>
-                            <dd><a href="mailto:anton@antonsatt.com">anton@antonsatt.com</a></dd>
+                            <dd><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="#contact">anton [at] antonsatt.com</a></dd>
                             <dt>github</dt>
                             <dd><a href="https://github.com/antonsatt" target="_blank"
                                     rel="noopener">github.com/antonsatt</a></dd>
@@ -880,10 +1223,10 @@
                             <dl>
                                 <dt>status</dt>
                                 <dd class="probe-open"><span class="led" aria-hidden="true"></span> open</dd>
-                                <dt>lia</dt>
-                                <dd>platform-engineering · nov 2026</dd>
+                                <dt>work</dt>
+                                <dd>devops engineer @ samhall-ab</dd>
                                 <dt>open-to</dt>
-                                <dd>2027 graduate roles</dd>
+                                <dd>devops, cloud, ai &amp; security · 2027</dd>
                             </dl>
                         </div>
                     </div>
@@ -902,6 +1245,10 @@
                             <label for="cf-message">message:</label>
                             <textarea id="cf-message" name="message" required rows="4"
                                 placeholder="What would you like to discuss?"></textarea>
+                        </div>
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="cf-website">website (leave empty):</label>
+                            <input type="text" id="cf-website" name="_gotcha" tabindex="-1" autocomplete="off">
                         </div>
                         <button type="submit" class="btn btn--solid">Send Message</button>
                     </form>

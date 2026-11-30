@@ -1,7 +1,7 @@
 # Anton's personal portfolio
 
 Source for [antonsatt.com](https://antonsatt.com), a static portfolio served by
-nginx on a single-node K3s cluster in Oracle Cloud.
+nginx on K3s and deployed with Argo CD.
 
 ## Deployment
 
@@ -17,8 +17,8 @@ push to main
     -> K3s performs a zero-unavailable rolling update
 ```
 
-The pipeline does not SSH to Oracle Cloud and does not need the server address
-or an SSH private key. GitHub's short-lived repository token is limited to
+The pipeline never connects to the server and does not need its address or an
+SSH private key. GitHub's short-lived repository token is limited to
 publishing this repository's package and committing its generated image tag.
 
 See [docs/deployment.md](docs/deployment.md) for the architecture, bootstrap
