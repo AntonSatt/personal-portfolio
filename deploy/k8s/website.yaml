@@ -27,7 +27,7 @@ spec:
       containers:
         - name: nginx
           # The workflow replaces this bootstrap tag with the full source commit SHA.
-          image: ghcr.io/antonsatt/personal-portfolio:71011a0be0e986d3400aecb86e623d0facd7ec52
+          image: ghcr.io/antonsatt/personal-portfolio:220c35ca94ebbc87ba97a944f8f0cc45ce7e0faf
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
