@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <title>Platform Engineering at Samhall | Case Study</title>
+    <meta name="description"
+        content="How Anton Sätterkvist builds and runs an internal developer platform at Samhall AB: self-service on Azure, a Backstage developer portal and AI agents with verification." />
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">skip to content</a>
+
+    <!-- console rail (desktop) -->
+    <aside class="rail">
+        <span class="rail-avatar-wrap">
+            <img class="rail-avatar" src="assets/me-96.png" srcset="assets/me-96.png 1x, assets/me-192.png 2x" width="96" height="96" alt="Anton Sätterkvist">
+            <span class="rail-avatar-led" aria-hidden="true"></span>
+        </span>
+        <a class="rail-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
+        <span class="rail-sub">platform · devops · gitops</span>
+        <nav class="rail-nav" aria-label="Sections">
+            <a href="index.html#now" class="active">~/now</a>
+            <a href="index.html#about">~/about</a>
+            <a href="index.html#journey">~/journey</a>
+            <a href="index.html#projects">~/projects</a>
+            <a href="index.html#contact">~/contact</a>
+        </nav>
+        <div class="rail-status">
+            <span class="statusline"><span class="led" aria-hidden="true"></span> operational</span>
+            <span>stockholm <span class="clock">--:--:--</span></span>
+            <span>290+ prs · 3 podiums</span>
+        </div>
+        <div class="rail-social">
+            <a href="https://github.com/antonsatt" target="_blank" rel="noopener">github ↗</a>
+            <a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">linkedin ↗</a>
+            <a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a>
+        </div>
+        <span class="rail-meta">v2 · self-hosted on K3s</span>
+    </aside>
+
+    <!-- topbar (mobile) -->
+    <header class="topbar">
+        <a class="topbar-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">menu</button>
+    </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Sections">
+        <a href="index.html#now">~/now</a>
+        <a href="index.html#about">~/about</a>
+        <a href="index.html#journey">~/journey</a>
+        <a href="index.html#projects">~/projects</a>
+        <a href="index.html#contact">~/contact</a>
+        <span class="statusline"><span class="led" aria-hidden="true"></span> operational · stockholm <span
+                class="clock">--:--:--</span></span>
+    </nav>
+
+    <main class="main" id="main">
+
+        <header class="case-header">
+            <div class="section-inner">
+                <span class="crumb"><a href="index.html">~</a> / <a href="index.html#now">now</a> / <span
+                        class="here">platform-work</span></span>
+                <div class="chips">
+                    <span class="chip chip--jade"><span class="k">status:</span> running · since jun 2026</span>
+                    <span class="chip"><span class="k">role:</span> devops-engineer @ samhall-ab</span>
+                    <span class="chip"><span class="k">team:</span> platform-engineering</span>
+                </div>
+                <h1>Platform Engineering at Samhall AB</h1>
+                <p class="case-sub">An internal developer platform, built and run from the inside</p>
+                <p class="lede">
+                    Samhall is a Swedish state-owned company with more than 20,000 employees. Since June 2026 I build
+                    and run its internal developer platform on Azure and GitHub. This is the longer version: what the
+                    platform does, the ideas it is built on, and which parts are mine.
+                </p>
+                <p class="case-note">
+                    The code and the systems belong to Samhall, so there is no code, no screenshots and no system names
+                    here. What I can share is the shape of it and the thinking behind it.
+                </p>
+            </div>
+        </header>
+
+        <div class="case-body">
+            <div class="case-grid">
+                <div class="case-main">
+
+                    <h2>What the platform does</h2>
+                    <p>
+                        A team that needs a new system places an order, through a form or a chat with an AI agent.
+                        After one approval the platform creates a repository with our standards and a secure environment
+                        in Azure: identity, network, permissions, a secret store and a place to run containers. The same
+                        flow changes a system later, connects repositories that already exist, and tears a system down
+                        when it is no longer needed.
+                    </p>
+                    <p>
+                        Today <strong>26 systems</strong> run through it, two have been in production since September,
+                        and several teams order without involving me. A new system is ready in about
+                        <strong>seven minutes</strong>.
+                    </p>
+
+                    <h2>Month by month</h2>
+                    <div class="now-panel">
+                        <div class="now-bar">
+                            <span><span class="led" aria-hidden="true"></span> devops engineer · platform team</span>
+                            <span>since jun 2026</span>
+                        </div>
+                        <ol class="now-log" reversed>
+                            <li class="is-now">
+                                <span class="now-when">ongoing</span>
+                                <div>
+                                    <p><strong>Developers order infrastructure in a conversation.</strong> An AI agent
+                                        skill asks the questions and tested code makes the change, so nothing depends on
+                                        the model getting the details right.</p>
+                                    <span class="now-tech">Claude Code · Agent Skills · Python</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="now-when">nov 2026</span>
+                                <div>
+                                    <p><strong>Demoed the developer portal to the whole technology
+                                            department.</strong> About a hundred systems with owners and documentation
+                                        next to the code.</p>
+                                    <span class="now-tech">Backstage · TypeScript · Entra ID · TechDocs</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="now-when">nov 2026</span>
+                                <div>
+                                    <p><strong>Sign-in for a new customer portal in one day.</strong> For an external
+                                        client: an identity broker connected to Entra ID, in a private network, from
+                                        request to a running test environment in one day.</p>
+                                    <span class="now-tech">Keycloak · Entra ID · OIDC · Postgres</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="now-when">oct 2026</span>
+                                <div>
+                                    <p><strong>A merged fix in open source.</strong> While evaluating AI coding agents I
+                                        found and fixed a packaging bug in an agent-safety tool. <a
+                                            href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank"
+                                            rel="noopener">the pull request ↗</a></p>
+                                    <span class="now-tech">TypeScript · OpenCode · npm</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="now-when">sep 2026</span>
+                                <div>
+                                    <p><strong>Self-service platform in production.</strong> The first two systems went
+                                        live through the flow. Today 26 systems run through it.</p>
+                                    <span class="now-tech">Azure · OpenTofu · Bicep · GitHub Actions · OIDC</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="now-when">jul 2026</span>
+                                <div>
+                                    <p><strong>Started the developer portal from scratch</strong> and opened the first of
+                                        what is now 290+ merged pull requests in 27 repos.</p>
+                                    <span class="now-tech">Backstage · GitHub</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="now-when">jun 2026</span>
+                                <div>
+                                    <p><strong>Joined the platform team</strong> at Samhall AB as a DevOps engineer.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <h2>The ideas it is built on</h2>
+
+                    <h3>Desired state, reconciled</h3>
+                    <p>
+                        Every system is described in Git as what it should look like. An engine compares that with what
+                        actually exists in Azure and GitHub and closes the gap, the same loop that Kubernetes and Argo
+                        CD are built on. Running it again changes nothing if nothing has changed, so it is always safe
+                        to re-run.
+                    </p>
+
+                    <h3>Approval is the gate</h3>
+                    <p>
+                        An order becomes a pull request, and nothing is built until a person has approved it. The
+                        history of who asked for what, and who said yes, comes for free.
+                    </p>
+
+                    <h3>No stored secrets in pipelines</h3>
+                    <p>
+                        Pipelines sign in to Azure with short-lived OIDC tokens and managed identities instead of keys
+                        saved in CI settings. There is nothing long-lived to leak or rotate.
+                    </p>
+
+                    <h3>Standards built in, not written down</h3>
+                    <p>
+                        A new repository starts with the organisation's standards already in place, so the right way is
+                        also the easy way. Cost tags come along too, which makes cost per team and system visible.
+                    </p>
+
+                    <h3>Documentation as code</h3>
+                    <p>
+                        Docs live next to the code in Markdown and show up in the developer portal, where every
+                        component has an owner. If the docs are wrong, the fix is a pull request like any other.
+                    </p>
+
+                    <h3>AI with verification</h3>
+                    <p>
+                        The first version of the ordering skill let the model write the change itself. In testing it
+                        dropped values, so now the work is split on purpose: the model talks, tested code acts. I use
+                        Claude Code every day, and the habit is the same everywhere: let the agent work, then verify.
+                    </p>
+
+                    <h2>The developer portal</h2>
+                    <p>
+                        I set up Backstage from scratch in July 2026 and I am its technical owner. It holds a software
+                        catalog of about a hundred systems and integrations, with owners and documentation as code.
+                        Users and teams come from Entra ID and ownership from GitHub. It has run in test since
+                        November, when I demoed it live to the whole technology department.
+                    </p>
+
+                    <h2>My part</h2>
+                    <p>
+                        I made the plan, designed the self-service flow and wrote most of its code. The design of the
+                        Azure environments comes from a colleague, and network and firewall belong to the infrastructure
+                        team. Since my first pull request in July 2026 I have merged <strong>290+</strong> in 27
+                        repositories and reviewed <strong>75+</strong> from others, some of them opened by the platform
+                        itself.
+                    </p>
+
+                </div>
+
+                <aside class="case-aside">
+                    <div class="aside-card">
+                        <h3>$ kubectl describe job</h3>
+                        <dl>
+                            <dt>role</dt>
+                            <dd>DevOps Engineer (Swedish title: DevOps Systemutvecklare)</dd>
+                            <dt>team</dt>
+                            <dd>Platform engineering</dd>
+                            <dt>company</dt>
+                            <dd>Samhall AB · state-owned · 20,000+ employees</dd>
+                            <dt>since</dt>
+                            <dd>June 2026</dd>
+                            <dt>shipped</dt>
+                            <dd>290+ merged PRs · 75+ reviews</dd>
+                        </dl>
+                    </div>
+                    <div class="aside-card">
+                        <h3>links</h3>
+                        <ul class="link-list">
+                            <li><a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank"
+                                    rel="noopener">Merged fix in guardrails-md ↗</a></li>
+                            <li><a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank"
+                                    rel="noopener">LinkedIn ↗</a></li>
+                            <li><a href="index.html#projects">All workloads →</a></li>
+                        </ul>
+                    </div>
+                    <div class="aside-card">
+                        <h3>tech stack</h3>
+                        <div class="tags">
+                            <span class="tag">Azure</span>
+                            <span class="tag">OpenTofu</span>
+                            <span class="tag">Bicep</span>
+                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">OIDC</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Backstage</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">Entra ID</span>
+                            <span class="tag">Keycloak</span>
+                            <span class="tag">Claude Code</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <p class="deploy-note statusline">
+                    <span class="led" aria-hidden="true"></span>
+                    <span>desired state: <a href="https://github.com/AntonSatt/personal-portfolio" target="_blank"
+                            rel="noopener">this repo</a> · running state: this page, deployed to my own HA K3s cluster
+                        via <a href="https://github.com/AntonSatt/personal-portfolio/blob/main/.github/workflows/deploy.yml"
+                            target="_blank" rel="noopener">GitHub Actions</a>.</span>
+                </p>
+                <p>&copy; 2026 Anton Sätterkvist. Built with code &amp; chaos.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+        <button class="lightbox-close" type="button">close ✕</button>
+        <img src="" alt="">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
