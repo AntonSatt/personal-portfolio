@@ -2078,3 +2078,10 @@ a.person:hover {
 .case-main .now-panel {
   margin-top: 16px;
 }
+
+/* long chips wrap on phones instead of pushing the page sideways */
+@media (max-width: 480px) {
+  .chip {
+    white-space: normal;
+  }
+}
