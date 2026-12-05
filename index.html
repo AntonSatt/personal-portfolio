@@ -622,6 +622,41 @@
                 </div>
 
                 <div class="workloads" id="workloads">
+                    <!-- Norrsken Fixathon: sorting robot arm -->
+                    <article class="workload reveal" data-tags="hackathon" id="fixathon">
+                        <a class="workload-shot" href="fixathon.html" aria-label="Robot arm case study">
+                            <img src="assets/fixathon/arm-camera.jpg"
+                                alt="The arm camera's view: a phone marked NO, plastic and metal marked PICK with confidence scores">
+                        </a>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led led--off" aria-hidden="true"></span>
+                                <h3>A Robot Arm That Looks Before It Grabs</h3>
+                                <span class="workload-date">dec 2026</span>
+                            </div>
+                            <span class="workload-status">status: submitted · norrsken fixathon · physical ai · <span
+                                    class="s-dim">🔒 private</span></span>
+                            <p class="desc">
+                                <strong>Team Chaos at Norrsken's Fixathon.</strong> A camera on the gripper, OpenCLIP labels
+                                every object as plastic, metal or electronics with no training images, and an SO-101 arm
+                                picks up the plastic and drops it in the bin. Electronics gets a clear no: the arm shakes
+                                its "head". Everything runs offline. A coding agent wrote the arm's skills, and the arm
+                                runs them without a language model. Built with Theo and Victoria.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">LeRobot</span>
+                                <span class="tag">OpenCLIP</span>
+                                <span class="tag">OpenCV</span>
+                                <span class="tag">Robotics</span>
+                            </div>
+                            <div class="workload-links">
+                                <a href="fixathon.html">case study →</a>
+                                <span class="locked">private repo</span>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- Where does your app live? -->
                     <article class="workload reveal" data-tags="side" id="where-does-your-app-live">
                         <a class="workload-shot" href="https://github.com/AntonSatt/where-does-your-app-live"
@@ -902,7 +937,7 @@
                     </article>
 
                     <!-- DOOM Meme Edition (Pixel & Punch) -->
-                    <article class="workload reveal" data-tags="hackathon" id="doom-meme-edition">
+                    <article class="workload workload--more reveal" data-tags="hackathon" id="doom-meme-edition">
                         <a class="workload-shot" href="https://www.youtube.com/watch?v=XC7VqmSKQOw" target="_blank"
                             rel="noopener" aria-label="Watch DOOM Meme Edition on YouTube">
                             <img src="assets/doom-meme-edition.jpg"

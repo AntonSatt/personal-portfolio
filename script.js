@@ -3,6 +3,16 @@
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Looping clips play on their own unless the visitor asked for less
+   motion; then they wait on their poster with controls. */
+if (reducedMotion) {
+    document.querySelectorAll('video[autoplay]').forEach(v => {
+        v.removeAttribute('autoplay');
+        v.pause();
+        v.controls = true;
+    });
+}
+
 /* ------------------------------------------------------------
    Hero: type `kubectl apply -f anton.yaml`, then the response.
    The full text is already in the markup (no-JS fallback);

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <title>A Robot Arm That Looks Before It Grabs | Case Study</title>
+    <meta name="description"
+        content="Team Chaos at Norrsken's Fixathon 2026: an SO-101 robot arm that recognises plastic, metal and electronics with OpenCLIP, sorts the plastic and shakes its head at electronics, fully offline." />
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">skip to content</a>
+
+    <!-- console rail (desktop) -->
+    <aside class="rail">
+        <span class="rail-avatar-wrap">
+            <img class="rail-avatar" src="assets/me-96.png" srcset="assets/me-96.png 1x, assets/me-192.png 2x" width="96" height="96" alt="Anton Sätterkvist">
+            <span class="rail-avatar-led" aria-hidden="true"></span>
+        </span>
+        <a class="rail-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
+        <span class="rail-sub">platform · devops · gitops</span>
+        <nav class="rail-nav" aria-label="Sections">
+            <a href="index.html#now">~/now</a>
+            <a href="index.html#about">~/about</a>
+            <a href="index.html#journey">~/journey</a>
+            <a href="index.html#projects" class="active">~/projects</a>
+            <a href="index.html#contact">~/contact</a>
+        </nav>
+        <div class="rail-status">
+            <span class="statusline"><span class="led" aria-hidden="true"></span> operational</span>
+            <span>stockholm <span class="clock">--:--:--</span></span>
+            <span>290+ prs · 3 podiums</span>
+        </div>
+        <div class="rail-social">
+            <a href="https://github.com/antonsatt" target="_blank" rel="noopener">github ↗</a>
+            <a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">linkedin ↗</a>
+            <a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a>
+        </div>
+        <span class="rail-meta">v2 · self-hosted on K3s</span>
+    </aside>
+
+    <!-- topbar (mobile) -->
+    <header class="topbar">
+        <a class="topbar-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">menu</button>
+    </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Sections">
+        <a href="index.html#now">~/now</a>
+        <a href="index.html#about">~/about</a>
+        <a href="index.html#journey">~/journey</a>
+        <a href="index.html#projects">~/projects</a>
+        <a href="index.html#contact">~/contact</a>
+        <span class="statusline"><span class="led" aria-hidden="true"></span> operational · stockholm <span
+                class="clock">--:--:--</span></span>
+    </nav>
+
+    <main class="main" id="main">
+
+        <header class="case-header">
+            <div class="section-inner">
+                <span class="crumb"><a href="index.html">~</a> / <a href="index.html#projects">projects</a> / <span
+                        class="here">fixathon</span></span>
+                <div class="chips">
+                    <span class="chip"><span class="k">status:</span> submitted · dec 2026</span>
+                    <span class="chip"><span class="k">event:</span> norrsken fixathon stockholm</span>
+                    <span class="chip"><span class="k">track:</span> physical-ai</span>
+                    <span class="chip"><span class="k">team:</span> team-chaos</span>
+                </div>
+                <h1>A Robot Arm That Looks Before It Grabs</h1>
+                <p class="case-sub">Team Chaos at Norrsken's Fixathon, Physical AI track</p>
+                <p class="lede">
+                    On 4 and 5 December 2026 Theo, Victoria and I spent the Fixathon at Norrsken in Stockholm teaching a
+                    robot arm to sort recycling. It looks at the table, works out whether each thing is plastic, metal or
+                    electronics, picks up the plastic and drops it in the bin. Electronics stays where it is, and the arm
+                    shakes its "head" no.
+                </p>
+                <p class="case-note">
+                    The jury had not announced any results when this was written. The code lives in the team's private
+                    repository.
+                </p>
+            </div>
+        </header>
+
+        <div class="case-body">
+            <div class="case-grid">
+                <div class="case-main">
+
+                    <figure class="case-figure">
+                        <video controls playsinline preload="none" poster="assets/fixathon/team-chaos-demo-poster.jpg">
+                            <source src="assets/fixathon/team-chaos-demo.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>The demo video, edited by Victoria. Nobody steers the arm: it runs on its own.</figcaption>
+                    </figure>
+
+                    <h2>The problem</h2>
+                    <p>
+                        One wrong object can ruin a whole recycling stream. Sorting still depends on people doing it by
+                        hand, and batteries hidden in electronics that end up in the wrong bin are a growing cause of
+                        fires at recycling plants. Big optical sorters exist, but they are built for large plants and
+                        conveyor belts. A small arm has to both recognise the material and grip shapes that never look
+                        the same twice.
+                    </p>
+
+                    <h2>What we built</h2>
+                    <ul>
+                        <li><strong>The arm:</strong> an SO-101, an open-source arm, with a camera on the gripper,
+                            driven through Hugging Face's LeRobot.</li>
+                        <li><strong>Seeing:</strong> the arm compares the table with a photo of it empty to find the
+                            objects, and OpenCLIP labels each one plastic, metal or electronics with a confidence score.
+                            Zero-shot, so no training images at all.</li>
+                        <li><strong>Deciding:</strong> plastic and metal are marked to pick. Electronics gets a no.</li>
+                        <li><strong>Aiming:</strong> crosses on the paper turn pixels into centimetres, and inverse
+                            kinematics turns centimetres into joint angles.</li>
+                        <li><strong>Running:</strong> everything on a laptop next to the arm, with no internet.</li>
+                    </ul>
+
+                    <h2>Through the arm's own eyes</h2>
+                    <div class="clip-pair">
+                        <figure class="case-figure">
+                            <video autoplay muted loop playsinline preload="metadata"
+                                poster="assets/fixathon/outside-view-poster.jpg"
+                                aria-label="The arm picks up a piece of plastic and drops it in a box">
+                                <source src="assets/fixathon/outside-view.mp4" type="video/mp4">
+                            </video>
+                            <figcaption>From the outside: look, pick, drop in the bin</figcaption>
+                        </figure>
+                        <figure class="case-figure">
+                            <video autoplay muted loop playsinline preload="metadata"
+                                poster="assets/fixathon/arm-camera-poster.jpg"
+                                aria-label="The arm camera labels objects, picks the plastic and leaves the phone">
+                                <source src="assets/fixathon/arm-camera.mp4" type="video/mp4">
+                            </video>
+                            <figcaption>The arm camera: what it sees and what it decides</figcaption>
+                        </figure>
+                    </div>
+
+                    <h2>What we learned</h2>
+
+                    <h3>An agent in the loop is too slow for a robot</h3>
+                    <p>
+                        Our track was about putting an AI agent in control of the arm. On day one a coding agent sat in
+                        the loop and wrote a new script for every move, 20 to 60 seconds per step. The maths was never
+                        the problem: inverse kinematics took under 4 ms. So on day two we flipped it. The agent writes a
+                        skill once, and the arm runs it without a language model.
+                    </p>
+
+                    <h3>A camera sees direction, not distance</h3>
+                    <p>
+                        The gripper kept closing a few centimetres short. Sideways it was always right, because the
+                        camera corrects that as the arm moves. Distance and height came from the arm's model, and the
+                        model was off: when we guided the tip to a cross by hand and compared, the aim was 5 cm too far
+                        out. After that correction it took the plastic.
+                    </p>
+
+                    <h3>A "no" you can see</h3>
+                    <p>
+                        Instead of silently skipping electronics, the arm shakes its head. It started as my idea for a
+                        bit of personality in the demo, but it turned out to be the clearest way to show the people next
+                        to the arm what it decided.
+                    </p>
+
+                    <h2>The weekend</h2>
+                    <figure class="case-figure">
+                        <button class="zoomable" data-full="assets/fixathon/team.jpg"
+                            aria-label="Enlarge: Team Chaos on Friday night">
+                            <img src="assets/fixathon/team.jpg" alt="Anton, Theo and Victoria in the team room with laptops and the arm" loading="lazy">
+                        </button>
+                        <figcaption>Team Chaos on Friday night: me, Theo and Victoria</figcaption>
+                    </figure>
+                    <div class="shot-grid">
+                        <figure>
+                            <button class="zoomable" data-full="assets/fixathon/opening.jpg"
+                                aria-label="Enlarge: opening night at Norrsken">
+                                <img src="assets/fixathon/opening.jpg" alt="A full hall facing the stage on opening night" loading="lazy">
+                            </button>
+                            <figcaption>Opening night at Norrsken</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="zoomable" data-full="assets/fixathon/norrsken-hall.jpg"
+                                aria-label="Enlarge: Norrsken after dark">
+                                <img src="assets/fixathon/norrsken-hall.jpg" alt="Norrsken's long glass hall at night" loading="lazy">
+                            </button>
+                            <figcaption>Norrsken after dark</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="zoomable" data-full="assets/fixathon/servo-board.jpg"
+                                aria-label="Enlarge: the servo adapter that drove the arm">
+                                <img src="assets/fixathon/servo-board.jpg" alt="A Waveshare bus servo adapter wired to the arm" loading="lazy">
+                            </button>
+                            <figcaption>The servo adapter that drove the arm</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="zoomable" data-full="assets/fixathon/coffee.jpg"
+                                aria-label="Enlarge: the coffee machine we will miss">
+                                <img src="assets/fixathon/coffee.jpg" alt="A touch screen coffee machine menu" loading="lazy">
+                            </button>
+                            <figcaption>The coffee machine we will miss</figcaption>
+                        </figure>
+                    </div>
+
+                    <h2>Who did what</h2>
+                    <p>
+                        Victoria built the first grasping with the wrist camera and inverse kinematics, and made the
+                        slides and the video. Theo wrote our reference docs for the SO-101. I set up the arm with LeRobot
+                        and built the recognition, the gestures and the sorting loop, with Claude Code writing a lot of
+                        the code.
+                    </p>
+
+                </div>
+
+                <aside class="case-aside">
+                    <div class="aside-card">
+                        <h3>$ kubectl describe event</h3>
+                        <dl>
+                            <dt>event</dt>
+                            <dd>Norrsken Fixathon Stockholm</dd>
+                            <dt>when</dt>
+                            <dd>4-5 December 2026</dd>
+                            <dt>track</dt>
+                            <dd>Physical AI · Robots for Good · put an agent in control</dd>
+                            <dt>team</dt>
+                            <dd>Team Chaos: Theo, Victoria and Anton</dd>
+                            <dt>result</dt>
+                            <dd>submitted · jury pending</dd>
+                        </dl>
+                    </div>
+                    <div class="aside-card">
+                        <h3>links</h3>
+                        <ul class="link-list">
+                            <li><a href="index.html#fixathon">Back to the card →</a></li>
+                            <li><a href="index.html#projects">All workloads →</a></li>
+                        </ul>
+                    </div>
+                    <div class="aside-card">
+                        <h3>tech stack</h3>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">LeRobot</span>
+                            <span class="tag">SO-101</span>
+                            <span class="tag">OpenCLIP</span>
+                            <span class="tag">OpenCV</span>
+                            <span class="tag">ikpy</span>
+                            <span class="tag">Claude Code</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <p class="deploy-note statusline">
+                    <span class="led" aria-hidden="true"></span>
+                    <span>desired state: <a href="https://github.com/AntonSatt/personal-portfolio" target="_blank"
+                            rel="noopener">this repo</a> · running state: this page, deployed to my own HA K3s cluster
+                        via <a href="https://github.com/AntonSatt/personal-portfolio/blob/main/.github/workflows/deploy.yml"
+                            target="_blank" rel="noopener">GitHub Actions</a>.</span>
+                </p>
+                <p>&copy; 2026 Anton Sätterkvist. Built with code &amp; chaos.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+        <button class="lightbox-close" type="button">close ✕</button>
+        <img src="" alt="">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
