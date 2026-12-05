@@ -101,3 +101,54 @@ spec:
                 name: antonsatt
                 port:
                   name: http
+---
+# The Fixathon page's videos are the heaviest files on the site, and traffic
+# out of Oracle past the free 10 TB a month is billed. They get a rate limit of
+# their own, per client address: a visitor needs about a dozen requests, a bot
+# looping the video is held to 30 a minute. If the middleware is missing,
+# Traefik drops only this router and the files are served through the main one.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: antonsatt-media
+  namespace: apps
+  labels:
+    app.kubernetes.io/name: antonsatt
+    app.kubernetes.io/part-of: personal-portfolio
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: apps-https-redirect@kubernetescrd,apps-security-headers@kubernetescrd,apps-antonsatt-media-ratelimit@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - antonsatt.com
+      secretName: antonsatt-tls
+  rules:
+    - host: antonsatt.com
+      http:
+        paths:
+          - path: /assets/fixathon
+            pathType: Prefix
+            backend:
+              service:
+                name: antonsatt
+                port:
+                  name: http
+---
+# Per client address (Traefik's service uses externalTrafficPolicy Local).
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: antonsatt-media-ratelimit
+  namespace: apps
+  labels:
+    app.kubernetes.io/name: antonsatt
+    app.kubernetes.io/part-of: personal-portfolio
+  annotations:
+    # Created before the ingress that references it.
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  rateLimit:
+    average: 30
+    period: 1m
+    burst: 30
