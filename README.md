@@ -47,5 +47,7 @@ Then open <http://localhost:8080>.
 |------|---------|
 | `.github/workflows/deploy.yml` | Build, test, publish, and desired-state update |
 | `Dockerfile` | Reproducible nginx image for the static site |
+| `.github/workflows/test.yml` | The same build and test for a pull request, without publishing |
+| `.github/smoke-test.sh` | Starts the image and checks every page and file, also locally |
 | `deploy/k8s/website.yaml` | Deployment, Service, and Ingress watched by ArgoCD |
 | `docs/deployment.md` | Operations and recovery runbook |
