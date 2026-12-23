@@ -5,24 +5,11 @@ nginx on K3s and deployed with Argo CD.
 
 ## Deployment
 
-Every source push to `main` follows an image-based GitOps flow:
+GitHub Actions builds the image once and checks every page, for every pull request
+and every push to `main`. A push to `main` also publishes the image, and the same
+image is then deployed with one command and a yes.
 
-```text
-push to main
-    -> GitHub Actions builds a native ARM64 nginx image
-    -> the image is smoke-tested on the runner
-    -> immutable commit-SHA and moving main tags are pushed to GHCR
-    -> the workflow records the immutable SHA in deploy/k8s/website.yaml
-    -> ArgoCD detects the desired-state commit
-    -> K3s performs a zero-unavailable rolling update
-```
-
-The pipeline never connects to the server and does not need its address or an
-SSH private key. GitHub's short-lived repository token is limited to
-publishing this repository's package and committing its generated image tag.
-
-See [docs/deployment.md](docs/deployment.md) for the architecture, bootstrap
-procedure, rollback instructions, and troubleshooting commands.
+See [docs/deployment.md](docs/deployment.md) for how, and how to go back.
 
 ## Local preview
 
@@ -45,7 +32,7 @@ Then open <http://localhost:8080>.
 
 | Path | Purpose |
 |------|---------|
-| `.github/workflows/deploy.yml` | Build, test, publish, and desired-state update |
+| `.github/workflows/build.yml` | Build, test and publish |
 | `Dockerfile` | Reproducible nginx image for the static site |
-| `deploy/k8s/website.yaml` | Deployment, Service, and Ingress watched by ArgoCD |
-| `docs/deployment.md` | Operations and recovery runbook |
+| `.github/smoke-test.sh` | Starts the image and checks every page and file, also locally |
+| `docs/deployment.md` | How it is deployed, and how to go back |
