@@ -1,141 +1,34 @@
-# Website deployment runbook
+# Deployment
 
-## Architecture
-
-The website uses a pull-based GitOps deployment. GitHub Actions produces an
-artifact and records the desired immutable version in Git. ArgoCD, running
-inside K3s, pulls that desired state and applies it.
+The image is built once, tested, and then the same image is deployed.
 
 ```text
-Developer push
-      |
-      v
-GitHub Actions (native ARM64 runner)
-      |-- build nginx image
-      |-- run HTTP smoke test
-      |-- push ghcr.io/antonsatt/personal-portfolio:<40-char SHA>
-      `-- commit that SHA to deploy/k8s/website.yaml
-                         |
-                         v
-                 ArgoCD apps Application
-                         |
-                         v
-                 K3s Deployment/apps/antonsatt
+pull request   -> GitHub Actions builds the image and checks every page
+push to main   -> the same, and publishes ghcr.io/antonsatt/personal-portfolio:COMMIT
+deploy         -> the tag is written in the infrastructure repository, after a yes
+Argo CD        -> replaces the pod without downtime
 ```
 
-There is no CI connection to the server, the K3s API, or Docker on the VM.
-The server only needs public 80/443 for the site. Administrator access is
-restricted separately.
+GitHub Actions never reaches the server and cannot change what runs there.
 
-## Trigger and image identity
+## Deploy a change
 
-The workflow runs for source changes pushed to `main` and can also be started
-manually from GitHub Actions. Documentation-only and generated deployment-only
-commits do not rebuild the image.
-
-Each successful build publishes two tags:
-
-- The full 40-character Git commit SHA, used by Kubernetes and treated as
-  immutable.
-- `main`, a convenience tag that is never used by the production manifest.
-
-The workflow's generated commit uses GitHub's repository-scoped
-`GITHUB_TOKEN`. GitHub does not recursively start another workflow for a push
-made with that token.
-
-## One-time bootstrap
-
-1. Push the workflow, Dockerfile, and deployment manifest to `main`.
-2. Wait for **Build and publish website** to create the GHCR package.
-3. In GitHub, open the `personal-portfolio` package settings and change its
-   visibility to **Public**. GHCR creates new packages as private by default;
-   public visibility allows K3s to pull without storing a registry token.
-4. Confirm anonymous ARM64 access:
-
-   ```bash
-   docker manifest inspect ghcr.io/antonsatt/personal-portfolio:<commit-sha>
-   ```
-
-5. Add this repository's `deploy/k8s` path as a source of the existing ArgoCD
-   `apps` Application and exclude the old `kubernetes/apps/antonsatt` path from
-   the infrastructure repository.
-6. Wait for ArgoCD to report `Synced` and `Healthy`, then verify the live site.
-
-## Normal deployment
-
-Edit the website and push to `main`:
+After the merge, in this repository, with the infrastructure repository beside it:
 
 ```bash
-git add <files>
-git commit -m "Update portfolio"
-git push origin main
+git switch main && git pull && ../sort-my-infra/scripts/deploy-app.sh personal-portfolio
 ```
 
-No manual Docker, SSH, `kubectl`, or ArgoCD command is needed.
+It waits for the build, takes a backup, deploys and checks the public pages. New
+versions of nginx come as pull requests from Renovate and are deployed the same way.
 
-## Verification
+## Go back
 
-In GitHub, the workflow must finish successfully. In the cluster:
+Revert the commit that wrote the tag in the infrastructure repository. The old image
+is still in GHCR.
 
-```bash
-kubectl -n argocd get application apps
-kubectl -n apps rollout status deployment/antonsatt
-kubectl -n apps get deployment antonsatt \
-  -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
-curl -fsSI https://antonsatt.com
-```
+## When something fails
 
-The Deployment image must equal the full SHA recorded in
-`deploy/k8s/website.yaml`.
-
-## Rollback
-
-Find an earlier generated image tag:
-
-```bash
-git log --oneline -- deploy/k8s/website.yaml
-```
-
-Change the manifest image to the earlier full SHA, commit, and push. ArgoCD
-will perform the rollback automatically:
-
-```yaml
-image: ghcr.io/antonsatt/personal-portfolio:<earlier-40-character-sha>
-```
-
-Do not deploy the moving `main` tag in Kubernetes; immutable tags make the
-running version auditable and rollback deterministic.
-
-## Troubleshooting
-
-### The image build fails
-
-The workflow stops before changing desired state, so ArgoCD keeps the last
-known-good image running. Check the build and smoke-test steps in GitHub
-Actions.
-
-### The manifest commit fails
-
-Confirm the workflow declares `contents: write` and that repository or branch
-rules permit the GitHub Actions bot to push to `main`. The image may exist in
-GHCR, but ArgoCD will keep running the previously recorded SHA.
-
-### The pod reports ImagePullBackOff
-
-Confirm the image tag exists and the GHCR package is public:
-
-```bash
-docker manifest inspect ghcr.io/antonsatt/personal-portfolio:<commit-sha>
-kubectl -n apps describe pod -l app=antonsatt
-```
-
-### ArgoCD does not deploy the new SHA
-
-```bash
-kubectl -n argocd get application apps -o yaml
-kubectl -n argocd annotate application apps \
-  argocd.argoproj.io/refresh=hard --overwrite
-```
-
-Verify that the Application includes the public repository URL and the
-`deploy/k8s` path.
+- **The build:** nothing has changed on the site. See the step that failed in GitHub
+  Actions, or run `docker build -t website . && .github/smoke-test.sh website`.
+- **ImagePullBackOff:** the package must be public in GHCR.
