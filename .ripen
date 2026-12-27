@@ -1,0 +1,5 @@
+# How ripen rolls this out, and what its AI needs to know.
+[rollout]
+	with = app personal-portfolio
+[about]
+	text = "Öppen mot internet. Statiska sidor som nginx delar ut. Inga formulär, ingen inloggning, ingen databas."
