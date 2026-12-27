@@ -92,16 +92,10 @@
                         <figcaption>Twelve servers in Frankfurt, and the best place to move them</figcaption>
                     </figure>
 
-                    <h2>The question</h2>
                     <p>
-                        The same server emits very different amounts depending on where it stands. The grid behind
-                        Frankfurt emitted about 342 grams of CO2 per kilowatt-hour in 2025, the one behind Stockholm
-                        about 20. Prices differ too, and the choice is usually made once and never looked at again.
-                    </p>
-                    <p>
-                        CarbonShift answers it for your own workload: the best place, how much it saves in kilos and
-                        dollars, and every other place ranked below. When the difference is too small to matter, it says
-                        so.
+                        A server in Frankfurt runs on electricity that emits about seventeen times more CO2 than one in
+                        Stockholm, and the price differs too. CarbonShift shows the best place for what you run, and
+                        says so when the difference is too small to matter.
                     </p>
 
                     <h2>What it does</h2>
@@ -110,25 +104,19 @@
                             <div class="feature-head">
                                 <h4>Five clouds on one map</h4>
                             </div>
-                            <p>More than 120 regions from AWS, Azure, Google, Scaleway and OVHcloud. Filter on the EU, or on European providers, which answer to European law.</p>
+                            <p>More than 120 regions, from AWS to European providers.</p>
                         </div>
                         <div class="feature">
                             <div class="feature-head">
                                 <h4>Terraform plans, without the secrets</h4>
                             </div>
-                            <p>Choose a plan and see the whole environment. The browser keeps only types, sizes and regions before anything is sent. Names, tags and passwords stay on your computer.</p>
+                            <p>Names, tags and passwords never leave your browser.</p>
                         </div>
                         <div class="feature">
                             <div class="feature-head">
-                                <h4>Made for AI assistants too</h4>
+                                <h4>Works with your AI assistant</h4>
                             </div>
-                            <p>An MCP server lets an assistant calculate with the same engine instead of guessing. Every answer carries its range and its source.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Command line and GitHub Action</h4>
-                            </div>
-                            <p>The same numbers in a terminal, or in your pipeline with a carbon budget that can fail the build.</p>
+                            <p>An MCP server lets it calculate instead of guess.</p>
                         </div>
                     </div>
 
@@ -139,31 +127,25 @@
                         <figcaption>A Terraform plan with nine resources, compared in every region</figcaption>
                     </figure>
 
-                    <h2>What I learned rebuilding it</h2>
+                    <h2>What I learned</h2>
                     <div class="feature-list">
                         <div class="feature">
                             <div class="feature-head">
-                                <h4>Two versions of my own tool disagreed</h4>
+                                <h4>My own two tools disagreed</h4>
                             </div>
-                            <p>For one server in Stockholm, the old website and my command line tool gave 12.4 and 4.8 kWh a month. Now there is one engine, and the website, the terminal and AI assistants all go through it.</p>
+                            <p>12.4 or 4.8 kWh for the same server. Now one engine gives every answer.</p>
                         </div>
                         <div class="feature">
                             <div class="feature-head">
-                                <h4>Numbers need a source and a date</h4>
+                                <h4>Numbers need a source</h4>
                             </div>
-                            <p>Real price lists showed that about one in six of my hand-written prices was more than 10 percent off. Prices for AWS, Azure, Scaleway and OVHcloud are now fetched every week, and the update stops if something looks wrong.</p>
+                            <p>One in six of my old prices was more than 10 percent off. Now they are fetched every week.</p>
                         </div>
                         <div class="feature">
                             <div class="feature-head">
                                 <h4>Say what you do not know</h4>
                             </div>
-                            <p>Results are a range, not a single number. Google prices are still approximate. In Warsaw my figures are two to three times higher than Scaleway's own, and the method page says so.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>A smooth map without a map library</h4>
-                            </div>
-                            <p>Drawing every border for every frame froze slow machines. The finished picture now follows your hand while a sharper one is drawn behind it.</p>
+                            <p>Every result is a range, and the method page lists what is uncertain.</p>
                         </div>
                     </div>
 
@@ -176,18 +158,15 @@
 
                     <h2>How it runs</h2>
                     <p>
-                        One small container on <a href="k3s-cluster.html">my own K3s</a>, read-only and without root. It
-                        stores nothing, needs no secret and uses about 45 MB of memory, where version 1 needed two
-                        containers and a paid AI service. GitHub Actions tests and publishes the image, and Argo CD rolls
-                        it out.
+                        One small, read-only container on <a href="k3s-cluster.html">my own K3s</a>. GitHub Actions tests
+                        and publishes it, and Argo CD rolls it out.
                     </p>
 
                     <h2 id="hackathon">How it started: 🏆 1st place</h2>
                     <p>
-                        <strong>Team Chaos</strong> built the first CarbonShift in November 2025, at a hackathon hosted at
-                        <strong>HiQ HQ</strong> in Stockholm and sponsored by <strong>AWS</strong> and
-                        <strong>Grafana</strong>: Grafana dashboards that compared emissions and cost between regions, with
-                        recommendations from Amazon Bedrock.
+                        <strong>Team Chaos</strong> built the first CarbonShift in November 2025, as Grafana dashboards with
+                        Amazon Bedrock, at a hackathon hosted by <strong>HiQ</strong> with <strong>AWS</strong> and
+                        <strong>Grafana</strong>.
                         <br>
                         <strong>Team Members:</strong> Anton, Theo, Vincent, Victoria, and Mika.
                     </p>
@@ -230,6 +209,8 @@
                             <dd>Nov 2025 · Team Chaos · Chas Academy</dd>
                             <dt>award</dt>
                             <dd>🏆 1st place, AWS × HiQ × Grafana hackathon</dd>
+                            <dt>built with</dt>
+                            <dd>Claude Code</dd>
                             <dt>license</dt>
                             <dd>MIT, grid data ODbL</dd>
                         </dl>
