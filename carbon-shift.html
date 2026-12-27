@@ -67,15 +67,16 @@
                 <span class="crumb"><a href="index.html">~</a> / <a href="index.html#projects">projects</a> / <span
                         class="here">carbon-shift</span></span>
                 <div class="chips">
-                    <span class="chip chip--amber"><span class="k">award:</span> 🏆 1st Place Winner - AWS
-                        Hackathon</span>
-                    <span class="chip"><span class="k">when:</span> Nov 2025</span>
+                    <span class="chip chip--jade"><span class="k">status:</span> Live &amp; Running</span>
+                    <span class="chip"><span class="k">version:</span> 2 · Dec 2026</span>
+                    <span class="chip chip--amber"><span class="k">award:</span> 🏆 1st place with version 1</span>
                 </div>
                 <h1>CarbonShift</h1>
-                <p class="case-sub">Sustainable Cloud Computing</p>
+                <p class="case-sub">Where should your servers run?</p>
                 <p class="lede">
-                    An AI-powered observability platform that empowers DevOps teams to make carbon-aware deployment
-                    decisions in real-time using Grafana and Amazon Bedrock.
+                    Say what you run today, and see where the same servers would emit less and cost less, across five
+                    clouds. It started as a winning hackathon project in 2025. A year later I rebuilt it from the
+                    ground up, with numbers you can check.
                 </p>
             </div>
         </header>
@@ -85,132 +86,135 @@
                 <div class="case-main">
 
                     <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/carbon-shift-1.jpeg"
-                            aria-label="Enlarge: CarbonShift Dashboard">
-                            <img src="assets/carbon-shift-1.jpeg" alt="CarbonShift Dashboard">
+                        <button class="zoomable" data-full="assets/carbonshift/map.jpg" aria-label="Enlarge: Twelve servers in Frankfurt, and the best place to move them">
+                            <img src="assets/carbonshift/map.jpg" alt="A map of Europe coloured by how clean the electricity is. Twelve servers in Frankfurt would emit 25 kg less and cost 528 dollars less a month in Gravelines">
                         </button>
-                        <figcaption>CarbonShift Dashboard — click to enlarge</figcaption>
+                        <figcaption>Twelve servers in Frankfurt, and the best place to move them</figcaption>
                     </figure>
 
-                    <h2>The Challenge</h2>
+                    <h2>The question</h2>
                     <p>
-                        The core goal of most companies is to reduce costs, but lowering the carbon footprint is
-                        quickly climbing the priority list. We found that companies often aren't fully aware of
-                        where their servers are hosted, leading to unnecessary costs and untracked emissions.
-                        Generally, decisions are based on server performance and cost efficiency, while often
-                        ignoring sustainability.
+                        The same server emits very different amounts depending on where it stands. The grid behind
+                        Frankfurt emitted about 342 grams of CO2 per kilowatt-hour in 2025, the one behind Stockholm
+                        about 20. Prices differ too, and the choice is usually made once and never looked at again.
+                    </p>
+                    <p>
+                        CarbonShift answers it for your own workload: the best place, how much it saves in kilos and
+                        dollars, and every other place ranked below. When the difference is too small to matter, it says
+                        so.
                     </p>
 
-                    <h2>The Solution</h2>
-                    <p>
-                        CarbonShift helps companies identify which cloud regions are cheaper and more
-                        emission-efficient. By tracking carbon dioxide emissions and electricity costs for servers
-                        (AWS/Azure), we empower teams to save money, boost performance, and shrink their carbon
-                        footprint simultaneously.
-                    </p>
-                    <blockquote>
-                        "Our analysis revealed that migrating a cluster of 100 m6g.xlarge instances from Germany to
-                        Sweden could result in yearly savings of over <strong>10,000 kg of CO2</strong> and
-                        <strong>$17,500</strong>. This highlights how location-aware deployment strategies can drive
-                        significant environmental and financial impact."
-                    </blockquote>
+                    <h2>What it does</h2>
+                    <div class="feature-list">
+                        <div class="feature">
+                            <div class="feature-head">
+                                <h4>Five clouds on one map</h4>
+                            </div>
+                            <p>More than 120 regions from AWS, Azure, Google, Scaleway and OVHcloud. Filter on the EU, or on European providers, which answer to European law.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-head">
+                                <h4>Terraform plans, without the secrets</h4>
+                            </div>
+                            <p>Choose a plan and see the whole environment. The browser keeps only types, sizes and regions before anything is sent. Names, tags and passwords stay on your computer.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-head">
+                                <h4>Made for AI assistants too</h4>
+                            </div>
+                            <p>An MCP server lets an assistant calculate with the same engine instead of guessing. Every answer carries its range and its source.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-head">
+                                <h4>Command line and GitHub Action</h4>
+                            </div>
+                            <p>The same numbers in a terminal, or in your pipeline with a carbon budget that can fail the build.</p>
+                        </div>
+                    </div>
 
                     <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/yearly-saving.png"
-                            aria-label="Enlarge: Yearly CO2 and Cost Savings Dashboard">
-                            <img src="assets/yearly-saving.png" alt="Yearly CO2 and Cost Savings Dashboard">
+                        <button class="zoomable" data-full="assets/carbonshift/terraform.jpg" aria-label="Enlarge: A Terraform plan with nine resources, compared in every region">
+                            <img src="assets/carbonshift/terraform.jpg" alt="CarbonShift with a Terraform plan of nine resources, which would emit 81 percent less in Stockholm">
                         </button>
-                        <figcaption>Germany vs. Sweden: Dashboard showing potential savings by optimizing server
-                            location</figcaption>
+                        <figcaption>A Terraform plan with nine resources, compared in every region</figcaption>
                     </figure>
 
-                    <h2>Key Features</h2>
+                    <h2>What I learned rebuilding it</h2>
                     <div class="feature-list">
                         <div class="feature">
                             <div class="feature-head">
-                                <h4>✓ Real-time carbon intensity monitoring</h4>
+                                <h4>Two versions of my own tool disagreed</h4>
                             </div>
+                            <p>For one server in Stockholm, the old website and my command line tool gave 12.4 and 4.8 kWh a month. Now there is one engine, and the website, the terminal and AI assistants all go through it.</p>
                         </div>
                         <div class="feature">
                             <div class="feature-head">
-                                <h4>✓ AI-driven optimization recommendations</h4>
+                                <h4>Numbers need a source and a date</h4>
                             </div>
+                            <p>Real price lists showed that about one in six of my hand-written prices was more than 10 percent off. Prices for AWS, Azure, Scaleway and OVHcloud are now fetched every week, and the update stops if something looks wrong.</p>
                         </div>
                         <div class="feature">
                             <div class="feature-head">
-                                <h4>✓ Automated infrastructure scaling</h4>
+                                <h4>Say what you do not know</h4>
                             </div>
+                            <p>Results are a range, not a single number. Google prices are still approximate. In Warsaw my figures are two to three times higher than Scaleway's own, and the method page says so.</p>
                         </div>
                         <div class="feature">
                             <div class="feature-head">
-                                <h4>✓ Comprehensive sustainability dashboards</h4>
+                                <h4>A smooth map without a map library</h4>
                             </div>
+                            <p>Drawing every border for every frame froze slow machines. The finished picture now follows your hand while a sharper one is drawn behind it.</p>
                         </div>
                     </div>
 
-                    <h2>Future Roadmap</h2>
+                    <figure class="case-figure">
+                        <button class="zoomable" data-full="assets/carbonshift/zoom.jpg" aria-label="Enlarge: Drag, scroll or pinch. Dots split up and names appear as you get closer">
+                            <img src="assets/carbonshift/zoom.jpg" alt="The map zoomed in on Germany and its neighbours, with the names of the cloud regions">
+                        </button>
+                        <figcaption>Drag, scroll or pinch. Dots split up and names appear as you get closer</figcaption>
+                    </figure>
+
+                    <h2>How it runs</h2>
                     <p>
-                        Even though we implemented many features, we have ideas for future development:
+                        One small container on <a href="k3s-cluster.html">my own K3s</a>, read-only and without root. It
+                        stores nothing, needs no secret and uses about 45 MB of memory, where version 1 needed two
+                        containers and a paid AI service. GitHub Actions tests and publishes the image, and Argo CD rolls
+                        it out.
                     </p>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>AI Insights</h4>
-                            </div>
-                            <p>Deploying an AI model to a Grafana panel that automatically gives a report with
-                                feedback and insights based on dashboard data.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Carbon Budgeting</h4>
-                            </div>
-                            <p>Implementing a company carbon budget &amp; alerting system that tracks total emissions
-                                and shows a burndown chart against the budget.</p>
-                        </div>
-                    </div>
 
-                    <h2>Team &amp; Event</h2>
+                    <h2 id="hackathon">How it started: 🏆 1st place</h2>
                     <p>
-                        Built by <strong>Team Chaos</strong> from Chas Academy. We are a group of DevOps and
-                        Fullstack .NET students exploring the power of Grafana and AI.
+                        <strong>Team Chaos</strong> built the first CarbonShift in November 2025, at a hackathon hosted at
+                        <strong>HiQ HQ</strong> in Stockholm and sponsored by <strong>AWS</strong> and
+                        <strong>Grafana</strong>: Grafana dashboards that compared emissions and cost between regions, with
+                        recommendations from Amazon Bedrock.
                         <br>
                         <strong>Team Members:</strong> Anton, Theo, Vincent, Victoria, and Mika.
                     </p>
-                    <p>
-                        This project was developed during a hackathon hosted at <strong>HiQ HQ</strong> in
-                        Stockholm. The event was sponsored by <strong>AWS</strong> and <strong>Grafana</strong>,
-                        providing the perfect environment to innovate with sustainable cloud technologies.
-                    </p>
-
-                    <h2>Project Gallery</h2>
                     <div class="shot-grid">
                         <figure>
-                            <button class="zoomable" data-full="assets/carbon-shift-1.jpeg"
-                                aria-label="Enlarge: CarbonShift Dashboard">
-                                <img src="assets/carbon-shift-1.jpeg" alt="CarbonShift Dashboard">
+                            <button class="zoomable" data-full="assets/carbon-shift-1.jpeg" aria-label="Enlarge: Presenting the dashboard">
+                                <img src="assets/carbon-shift-1.jpeg" alt="Presenting the dashboard">
                             </button>
-                            <figcaption>CarbonShift Dashboard</figcaption>
+                            <figcaption>Presenting the dashboard</figcaption>
                         </figure>
                         <figure>
-                            <button class="zoomable" data-full="assets/carbon-shift-2.jpeg"
-                                aria-label="Enlarge: CarbonShift Interface">
-                                <img src="assets/carbon-shift-2.jpeg" alt="CarbonShift Interface">
+                            <button class="zoomable" data-full="assets/yearly-saving.png" aria-label="Enlarge: Germany and Sweden compared">
+                                <img src="assets/yearly-saving.png" alt="Germany and Sweden compared">
                             </button>
-                            <figcaption>CarbonShift Interface</figcaption>
+                            <figcaption>Germany and Sweden compared</figcaption>
                         </figure>
                         <figure>
-                            <button class="zoomable" data-full="assets/carbon-shift-3.jpeg"
-                                aria-label="Enlarge: CarbonShift Analytics">
-                                <img src="assets/carbon-shift-3.jpeg" alt="CarbonShift Analytics">
+                            <button class="zoomable" data-full="assets/carbon-shift-3.jpeg" aria-label="Enlarge: At the hackathon">
+                                <img src="assets/carbon-shift-3.jpeg" alt="At the hackathon">
                             </button>
-                            <figcaption>CarbonShift Analytics</figcaption>
+                            <figcaption>At the hackathon</figcaption>
                         </figure>
                         <figure>
-                            <button class="zoomable" data-full="assets/carbon-shift-4.jpg"
-                                aria-label="Enlarge: CarbonShift Team">
-                                <img src="assets/carbon-shift-4.jpg" alt="CarbonShift Team">
+                            <button class="zoomable" data-full="assets/carbon-shift-4.jpg" aria-label="Enlarge: Team Chaos with the trophy">
+                                <img src="assets/carbon-shift-4.jpg" alt="Team Chaos with the trophy">
                             </button>
-                            <figcaption>CarbonShift Team</figcaption>
+                            <figcaption>Team Chaos with the trophy</figcaption>
                         </figure>
                     </div>
 
@@ -220,27 +224,34 @@
                     <div class="aside-card">
                         <h3>$ kubectl describe project</h3>
                         <dl>
+                            <dt>version 2</dt>
+                            <dd>Dec 2026 · my own project</dd>
+                            <dt>version 1</dt>
+                            <dd>Nov 2025 · Team Chaos · Chas Academy</dd>
                             <dt>award</dt>
-                            <dd>🏆 1st Place Winner - AWS Hackathon</dd>
-                            <dt>when</dt>
-                            <dd>Nov 2025</dd>
-                            <dt>team</dt>
-                            <dd>Team Chaos · Chas Academy</dd>
-                            <dt>event</dt>
-                            <dd>Hackathon hosted at HiQ HQ in Stockholm</dd>
-                            <dt>sponsored by</dt>
-                            <dd>AWS · Grafana</dd>
+                            <dd>🏆 1st place, AWS × HiQ × Grafana hackathon</dd>
+                            <dt>license</dt>
+                            <dd>MIT, grid data ODbL</dd>
                         </dl>
                     </div>
                     <div class="aside-card">
                         <h3>links</h3>
                         <ul class="link-list">
-                            <li><a href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener">Try Live
-                                    Demo ↗</a></li>
-                            <li><a href="https://github.com/AntonSatt/carbonswift" target="_blank" rel="noopener">View
-                                    Source Code ↗</a></li>
+                            <li><a href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener">Try it live
+                                    ↗</a></li>
+                            <li><a href="https://github.com/AntonSatt/CarbonShift" target="_blank" rel="noopener">Source
+                                    code ↗</a></li>
+                            <li><a href="https://github.com/AntonSatt/CarbonShift/blob/main/docs/METHODOLOGY.md"
+                                    target="_blank" rel="noopener">How it calculates ↗</a></li>
+                        </ul>
+                    </div>
+                    <div class="aside-card">
+                        <h3>from the hackathon</h3>
+                        <ul class="link-list">
                             <li><a href="https://www.youtube.com/watch?v=okWQFswGp1A" target="_blank"
                                     rel="noopener">Watch Demo ↗</a></li>
+                            <li><a href="https://github.com/AntonSatt/carbonswift" target="_blank" rel="noopener">Source
+                                    code ↗</a></li>
                             <li><a href="https://www.linkedin.com/posts/anton-satterkvist_grafana-aws-stockholm-activity-7397530767989305344-KSw9"
                                     target="_blank" rel="noopener">LinkedIn Post ↗</a></li>
                         </ul>
@@ -248,11 +259,14 @@
                     <div class="aside-card">
                         <h3>tech stack</h3>
                         <div class="tags">
-                            <span class="tag">Grafana</span>
-                            <span class="tag">AWS Bedrock</span>
-                            <span class="tag">Terraform</span>
                             <span class="tag">Python</span>
+                            <span class="tag">FastAPI</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">MCP</span>
+                            <span class="tag">Terraform</span>
                             <span class="tag">Docker</span>
+                            <span class="tag">GitHub Actions</span>
+                            <span class="tag">Argo CD</span>
                         </div>
                     </div>
                 </aside>

@@ -266,7 +266,7 @@
                                 Practitioner</strong>, and I am building <a href="#projects"><strong>Platform
                                     Lab</strong></a>, a homelab Kubernetes platform with GitOps end to end (in build,
                             kept private for now). Along the way I picked up <strong>three hackathon podium
-                                finishes</strong> (<a href="carbon-shift.html">1st</a>, <a href="#are-you-dead">1st</a>
+                                finishes</strong> (<a href="carbon-shift.html#hackathon">1st</a>, <a href="#are-you-dead">1st</a>
                             and 3rd place).
                         </p>
                         <p>
@@ -622,6 +622,44 @@
                 </div>
 
                 <div class="workloads" id="workloads">
+                    <!-- CarbonShift 2 -->
+                    <article class="workload reveal" data-tags="side" id="carbonshift">
+                        <a class="workload-shot" href="carbon-shift.html" aria-label="CarbonShift case study">
+                            <img src="assets/carbonshift/map.jpg"
+                                alt="CarbonShift: a map of Europe coloured by how clean the electricity is, next to the best place to move twelve servers from Frankfurt">
+                        </a>
+                        <div class="workload-body">
+                            <div class="workload-head">
+                                <span class="led" aria-hidden="true"></span>
+                                <h3><a href="carbon-shift.html">CarbonShift 2</a></h3>
+                                <span class="workload-date">dec 2026</span>
+                            </div>
+                            <span class="workload-status">status: <span class="s-run">running</span> · open
+                                source</span>
+                            <p class="desc">
+                                <strong>Where should your servers run?</strong> Say what you run today, and the map shows
+                                where the same servers would emit less and cost less, across AWS, Azure, Google,
+                                Scaleway and OVHcloud. It reads Terraform plans without your secrets leaving the browser,
+                                and AI assistants can use the same engine through MCP. The hackathon winner, rebuilt from
+                                the ground up a year later.
+                            </p>
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">FastAPI</span>
+                                <span class="tag">Terraform</span>
+                                <span class="tag">MCP</span>
+                                <span class="tag">K3s</span>
+                            </div>
+                            <div class="workload-links">
+                                <a href="carbon-shift.html">case study →</a>
+                                <a href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener"
+                                    title="Visit Live Site">live ↗</a>
+                                <a href="https://github.com/AntonSatt/CarbonShift" target="_blank" rel="noopener"
+                                    title="View Code">github ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- Norrsken Fixathon: sorting robot arm -->
                     <article class="workload reveal" data-tags="hackathon" id="fixathon">
                         <a class="workload-shot" href="fixathon.html" aria-label="Robot arm case study">
@@ -903,7 +941,7 @@
                     </article>
 
                     <!-- Platform Lab (private) -->
-                    <article class="workload reveal" data-tags="side">
+                    <article class="workload workload--more reveal" data-tags="side">
                         <div class="workload-shot">
                             <img src="assets/platform-lab.jpg" alt="The K3s logo with the Argo CD, cert-manager and Helm logos">
                         </div>
@@ -1164,48 +1202,15 @@
                         </div>
                     </article>
 
-                    <!-- CarbonShift Live Website -->
-                    <article class="workload workload--more reveal" data-tags="side">
-                        <a class="workload-shot" href="https://carbonshift.antonsatt.com/" target="_blank"
-                            rel="noopener" aria-label="CarbonShift live demo">
-                            <img src="assets/carbonshift.png" alt="CarbonShift v2">
-                        </a>
-                        <div class="workload-body">
-                            <div class="workload-head">
-                                <span class="led" aria-hidden="true"></span>
-                                <h3>CarbonShift Live Website</h3>
-                                <span class="workload-date">dec 2025</span>
-                            </div>
-                            <span class="workload-status">status: <span class="s-run">running</span> · open
-                                source</span>
-                            <p class="desc">
-                                Full-stack rebuild of the hackathon winner. Built with a Next.js frontend and a FastAPI
-                                backend, with AWS Bedrock powering the AI features, hosted on Digital Ocean.
-                            </p>
-                            <div class="tags">
-                                <span class="tag">Next.js</span>
-                                <span class="tag">FastAPI</span>
-                                <span class="tag">AWS Bedrock</span>
-                                <span class="tag">Digital Ocean</span>
-                            </div>
-                            <div class="workload-links">
-                                <a href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener"
-                                    title="Visit Live Site">live ↗</a>
-                                <a href="https://github.com/AntonSatt/carbon_shift_website" target="_blank"
-                                    rel="noopener" title="View Code">github ↗</a>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- CarbonShift (hackathon, 1st place) -->
                     <article class="workload workload--more reveal" data-tags="hackathon podium">
-                        <a class="workload-shot" href="carbon-shift.html" aria-label="CarbonShift case study">
+                        <a class="workload-shot" href="carbon-shift.html#hackathon" aria-label="CarbonShift case study">
                             <img src="assets/carbon-shift-1.jpeg" alt="CarbonShift">
                         </a>
                         <div class="workload-body">
                             <div class="workload-head">
                                 <span class="led led--amber" aria-hidden="true"></span>
-                                <h3><a href="carbon-shift.html">CarbonShift</a></h3>
+                                <h3><a href="carbon-shift.html#hackathon">CarbonShift, the Hackathon</a></h3>
                                 <span class="workload-date">nov 2025</span>
                             </div>
                             <span class="workload-status">status: <span class="s-award">🏆 1st place</span> · aws ×
@@ -1221,9 +1226,8 @@
                                 <span class="tag">Terraform</span>
                             </div>
                             <div class="workload-links">
-                                <a href="carbon-shift.html">case study →</a>
-                                <a href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener"
-                                    title="Try Live Demo">live ↗</a>
+                                <a href="carbon-shift.html#hackathon">case study →</a>
+                                <a href="#carbonshift">version 2 →</a>
                                 <a href="https://github.com/AntonSatt/carbonswift" target="_blank" rel="noopener"
                                     title="View Code">github ↗</a>
                                 <a href="https://www.youtube.com/watch?v=okWQFswGp1A" target="_blank" rel="noopener"
