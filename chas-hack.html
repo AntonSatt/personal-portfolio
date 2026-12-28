@@ -1,347 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
-    <title>Chas Hack | Event Details</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chas Hack, Anton Sätterkvist</title>
+  <meta name="description" content="The first student hackathon at Chas Academy in Stockholm, organized by students for students. Anton Sätterkvist was one of the organizers.">
+  <link rel="canonical" href="https://antonsatt.com/chas-hack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:title" content="Chas Hack, Anton Sätterkvist">
+  <meta property="og:description" content="The first student hackathon at Chas Academy in Stockholm, organized by students for students. Anton Sätterkvist was one of the organizers.">
+  <meta property="og:url" content="https://antonsatt.com/chas-hack.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="article.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <a class="skip-link" href="#main">skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- console rail (desktop) -->
-    <aside class="rail">
-        <span class="rail-avatar-wrap">
-            <img class="rail-avatar" src="assets/me-96.png" srcset="assets/me-96.png 1x, assets/me-192.png 2x" width="96" height="96" alt="Anton Sätterkvist">
-            <span class="rail-avatar-led" aria-hidden="true"></span>
-        </span>
-        <a class="rail-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <span class="rail-sub">platform · devops · gitops</span>
-        <nav class="rail-nav" aria-label="Sections">
-            <a href="index.html#now">~/now</a>
-            <a href="index.html#about">~/about</a>
-            <a href="index.html#journey">~/journey</a>
-            <a href="index.html#projects" class="active">~/projects</a>
-            <a href="index.html#contact">~/contact</a>
-        </nav>
-        <div class="rail-status">
-            <span class="statusline"><span class="led" aria-hidden="true"></span> operational</span>
-            <span>stockholm <span class="clock">--:--:--</span></span>
-            <span>290+ prs · 3 podiums</span>
-        </div>
-        <div class="rail-social">
-            <a href="https://github.com/antonsatt" target="_blank" rel="noopener">github ↗</a>
-            <a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">linkedin ↗</a>
-            <a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a>
-        </div>
-        <span class="rail-meta">v2 · self-hosted on K3s</span>
-    </aside>
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#events">Events</a></li>
+      <li><a href="index.html#photos">Photos</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <!-- topbar (mobile) -->
-    <header class="topbar">
-        <a class="topbar-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">menu</button>
-    </header>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Sections">
-        <a href="index.html#now">~/now</a>
-        <a href="index.html#about">~/about</a>
-        <a href="index.html#journey">~/journey</a>
-        <a href="index.html#projects">~/projects</a>
-        <a href="index.html#contact">~/contact</a>
-        <span class="statusline"><span class="led" aria-hidden="true"></span> operational · stockholm <span
-                class="clock">--:--:--</span></span>
-    </nav>
-
-    <main class="main" id="main">
-
-        <header class="case-header">
-            <div class="section-inner">
-                <span class="crumb"><a href="index.html">~</a> / <a href="index.html#projects">projects</a> / <span
-                        class="here">chas-hack</span></span>
-                <div class="chips">
-                    <span class="chip chip--jade"><span class="k">role:</span> Event Organizer</span>
-                    <span class="chip"><span class="k">when:</span> Jan 30, 2026</span>
-                </div>
-                <h1>Chas Hack</h1>
-                <p class="case-sub">The First Student Hackathon</p>
-                <p class="lede">
-                    The premiere hackathon at Chas Academy, organized by students for students. A day of creativity,
-                    collaboration, and innovation with the theme "Simplify" — turning chaos into clarity.
-                </p>
-            </div>
-        </header>
-
-        <div class="case-body">
-            <div class="case-grid">
-                <div class="case-main">
-
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/chas_hack/group_photo.jpg"
-                            aria-label="Enlarge: Chas Hack Group Photo">
-                            <img src="assets/chas_hack/group_photo.jpg" alt="Chas Hack Group Photo">
-                        </button>
-                        <figcaption>Chas Hack Group Photo · click to enlarge</figcaption>
-                    </figure>
-
-                    <h2>The Vision</h2>
-                    <p>
-                        Chas Hack was born from a simple idea: students inspiring students. As first-year students at
-                        Chas Academy, we knew firsthand how powerful hackathons can be for learning, networking, and
-                        pushing creative boundaries. We wanted to create a welcoming space where everyone could
-                        participate — no prior experience required.
-                    </p>
-
-                    <h2>Theme: Simplify</h2>
-                    <p>
-                        <strong>From chaos to clarity.</strong> The challenge was to take something complicated,
-                        boring, or messy in school or everyday life and build a solution that makes it simple and
-                        efficient. Teams had freedom to choose any tech stack — from console apps to full web
-                        applications — with AI tools encouraged.
-                    </p>
-                    <blockquote>
-                        "The expectation wasn't to build an enterprise-grade product. The goal was to get as far as
-                        possible, present an MVP demo, and explain how the project could evolve. Creativity and
-                        innovation over perfection."
-                    </blockquote>
-
-                    <h2>The Winners 🏆</h2>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>🎨 Creativity &amp; 🔧 Technical Excellence</h4>
-                            </div>
-                            <p><strong>Axel Wallström &amp; Fabian Yousif</strong></p>
-                            <p>Created a fully functional movie streaming website! An impressive technical achievement
-                                that wowed the judges. 🤯</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>💡 Innovation</h4>
-                            </div>
-                            <p><strong>Elina Jonsson, Sebastian Enerstrand, Andrea Bleckert &amp; Daniel
-                                    Hultmark</strong></p>
-                            <p>Built a revolutionary parking app that simplifies the chaotic experience of finding and
-                                paying for parking!</p>
-                        </div>
-                    </div>
-
-                    <h2>The Day's Schedule</h2>
-                    <div class="steps">
-                        <div class="step">
-                            <span class="step-n">09:00</span>
-                            <div>
-                                <p>Kick off - Sal 11 (AW-rummet)</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">09:30</span>
-                            <div>
-                                <p>Hackathon del 1</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">12:00</span>
-                            <div>
-                                <p>Lunch - PAUSE för hacking! ⚠️</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">13:00</span>
-                            <div>
-                                <p>Hackathon del 2</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">15:00</span>
-                            <div>
-                                <p>Fika ☕🍪</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">17:29</span>
-                            <div>
-                                <p>SLUTA HACKA ‼️</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">17:30</span>
-                            <div>
-                                <p>Review - Presentations</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">18:30</span>
-                            <div>
-                                <p>Retro</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">19:00</span>
-                            <div>
-                                <p>🎮 LAN PARTY!</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h2>The Organizing Team</h2>
-                    <p>
-                        This event wouldn't have been possible without an amazing team of organizers. We started
-                        planning back in December 2025 and worked together to make sure everything ran smoothly.
-                    </p>
-                    <div class="people">
-                        <a class="person" href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank"
-                            rel="noopener">Anton Sätterkvist</a>
-                        <a class="person" href="https://www.linkedin.com/in/theolillieskold/" target="_blank"
-                            rel="noopener">Theo Lilliesköld</a>
-                        <a class="person" href="https://www.linkedin.com/in/moises-leon/" target="_blank"
-                            rel="noopener">Moises Leon</a>
-                        <a class="person" href="https://www.linkedin.com/in/victoria-linden/" target="_blank"
-                            rel="noopener">Victoria Lindén</a>
-                        <a class="person" href="https://www.linkedin.com/in/siriprydz/" target="_blank"
-                            rel="noopener">Siri Prydz</a>
-                    </div>
-                    <p>
-                        I'm incredibly proud of all the teams that participated. The talent at Chas Academy is truly
-                        impressive, and I can't wait for the next Chas Hack! ❤️
-                    </p>
-
-                    <h2>Event Gallery</h2>
-                    <div class="shot-grid">
-                        <figure>
-                            <button class="zoomable" data-full="assets/chas_hack/group_photo.jpg"
-                                aria-label="Enlarge: Chas Hack Group Photo">
-                                <img src="assets/chas_hack/group_photo.jpg" alt="Chas Hack Group Photo">
-                            </button>
-                            <figcaption>Chas Hack Group Photo</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/chas_hack/winner_1.jpg"
-                                aria-label="Enlarge: Winners - Creativity &amp; Technical Excellence">
-                                <img src="assets/chas_hack/winner_1.jpg"
-                                    alt="Winners - Creativity &amp; Technical Excellence">
-                            </button>
-                            <figcaption>Winners - Creativity &amp; Technical Excellence</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/chas_hack/winner_2.jpg"
-                                aria-label="Enlarge: Winners - Innovation">
-                                <img src="assets/chas_hack/winner_2.jpg" alt="Winners - Innovation">
-                            </button>
-                            <figcaption>Winners - Innovation</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/chas_hack/anton_theo.jpg"
-                                aria-label="Enlarge: Anton &amp; Theo">
-                                <img src="assets/chas_hack/anton_theo.jpg" alt="Anton &amp; Theo">
-                            </button>
-                            <figcaption>Anton &amp; Theo</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/chas_hack/anton_theo_2.jpg"
-                                aria-label="Enlarge: Anton &amp; Theo">
-                                <img src="assets/chas_hack/anton_theo_2.jpg" alt="Anton &amp; Theo">
-                            </button>
-                            <figcaption>Anton &amp; Theo</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/chas_hack/Elivra_Johannes.jpg"
-                                aria-label="Enlarge: Johannes &amp; Elvira looking dapper">
-                                <img src="assets/chas_hack/Elivra_Johannes.jpg"
-                                    alt="Johannes &amp; Elvira looking dapper">
-                            </button>
-                            <figcaption>Johannes &amp; Elvira looking dapper</figcaption>
-                        </figure>
-                    </div>
-
-                </div>
-
-                <aside class="case-aside">
-                    <div class="aside-card">
-                        <img src="assets/chas_hack/chas_hack_logo.png" alt="Chas Hack Logo">
-                    </div>
-                    <div class="aside-card">
-                        <h3>$ kubectl describe project</h3>
-                        <dl>
-                            <dt>date</dt>
-                            <dd>Friday, January 30, 2026</dd>
-                            <dt>location</dt>
-                            <dd>Chas Academy, Stockholm</dd>
-                            <dt>duration</dt>
-                            <dd>09:00 - 19:00 (+ LAN Party)</dd>
-                            <dt>theme</dt>
-                            <dd>"Simplify" — From chaos to clarity</dd>
-                        </dl>
-                    </div>
-                    <div class="aside-card">
-                        <h3>judging categories</h3>
-                        <div class="tags">
-                            <span class="tag">🔧 Technical Excellence</span>
-                            <span class="tag">💡 Innovation</span>
-                            <span class="tag">🎨 Creativity</span>
-                        </div>
-                    </div>
-                    <div class="aside-card">
-                        <h3>my role</h3>
-                        <ul class="link-list">
-                            <li>Event planning &amp; coordination</li>
-                            <li>Team formation &amp; group management</li>
-                            <li>Discord community setup</li>
-                            <li>Mentoring participants</li>
-                            <li>Judging &amp; presenting awards</li>
-                        </ul>
-                    </div>
-                    <div class="aside-card">
-                        <h3>links</h3>
-                        <ul class="link-list">
-                            <li><a href="https://www.linkedin.com/posts/anton-satterkvist_chasacademy-chashack-hackathon-activity-7423983610501910528-yqIe"
-                                    target="_blank" rel="noopener">LinkedIn Post ↗</a></li>
-                            <li><a href="https://www.linkedin.com/company/chas-hack" target="_blank"
-                                    rel="noopener">Chas Hack Company ↗</a></li>
-                        </ul>
-                    </div>
-                    <div class="aside-card">
-                        <h3>tags</h3>
-                        <div class="tags">
-                            <span class="tag">#ChasHack</span>
-                            <span class="tag">#ChasAcademy</span>
-                            <span class="tag">#Hackathon</span>
-                            <span class="tag">#StudentEvent</span>
-                            <span class="tag">#Stockholm</span>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-
-        <footer class="footer">
-            <div class="footer-inner">
-                <p class="deploy-note statusline">
-                    <span class="led" aria-hidden="true"></span>
-                    <span>desired state: <a href="https://github.com/AntonSatt/personal-portfolio" target="_blank"
-                            rel="noopener">this repo</a> · running state: this page — deployed to my own HA K3s cluster
-                        via <a href="https://github.com/AntonSatt/personal-portfolio/blob/main/.github/workflows/deploy.yml"
-                            target="_blank" rel="noopener">GitHub Actions</a>.</span>
-                </p>
-                <p>&copy; 2026 Anton Sätterkvist. Built with code &amp; chaos.</p>
-            </div>
-        </footer>
-
-    </main>
-
-    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
-        <button class="lightbox-close" type="button">close ✕</button>
-        <img src="" alt="">
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">The First Student Hackathon</p>
+        <h1>Chas Hack</h1>
+        <p class="lead">The premiere hackathon at Chas Academy, organized by students for students. A day of creativity, collaboration, and innovation with the theme "Simplify" — turning chaos into clarity.</p>
+        <div class="actions"><a class="button" href="https://www.linkedin.com/posts/anton-satterkvist_chasacademy-chashack-hackathon-activity-7423983610501910528-yqIe" target="_blank" rel="noopener">LinkedIn Post</a><a href="projects.html">All projects</a></div>
+      </div>
+      <figure>
+        <div class="pic"><button class="zoomable" type="button" data-full="assets/chas_hack/anton_theo_2.jpg" aria-label="Enlarge: Anton &amp; Theo"><img src="assets/chas_hack/anton_theo_2.jpg" width="648" height="810" alt="Anton &amp; Theo"></button></div>
+        <figcaption>Anton &amp; Theo</figcaption>
+      </figure>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Role</dt><dd>Event Organizer</dd></div>
+      <div><dt>Date</dt><dd>Friday, January 30, 2026</dd></div>
+      <div><dt>Location</dt><dd>Chas Academy, Stockholm</dd></div>
+      <div><dt>Duration</dt><dd>09:00 - 19:00 (+ LAN Party)</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <div>
+      <h2>The Vision</h2>
+      <p class="side">Chas Hack was born from a simple idea: students inspiring students. As first-year students at Chas Academy, we knew firsthand how powerful hackathons can be for learning, networking, and pushing creative boundaries. We wanted to create a welcoming space where everyone could participate — no prior experience required.</p>
+    </div>
+    <div>
+      <h2>Theme: Simplify</h2>
+      <p class="side"><strong>From chaos to clarity.</strong> The challenge was to take something complicated, boring, or messy in school or everyday life and build a solution that makes it simple and efficient. Teams had freedom to choose any tech stack — from console apps to full web applications — with AI tools encouraged.</p>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <blockquote class="quote">"The expectation wasn't to build an enterprise-grade product. The goal was to get as far as possible, present an MVP demo, and explain how the project could evolve. Creativity and innovation over perfection."</blockquote>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>My role</h2>
+    <ul class="three">
+      <li><h3>Event planning &amp; coordination</h3></li>
+      <li><h3>Team formation &amp; group management</h3></li>
+      <li><h3>Discord community setup</h3></li>
+      <li><h3>Mentoring participants</h3></li>
+      <li><h3>Judging &amp; presenting awards</h3></li>
+      <li><h3>Links</h3><p><a href="https://www.linkedin.com/company/chas-hack" target="_blank" rel="noopener">Chas Hack Company</a></p></li>
+    </ul>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <div class="head"><h2>The Winners</h2><p><strong>Judging categories</strong><br>Technical Excellence, Innovation, Creativity</p></div>
+      <ul class="latest">
+        <li><h3>Creativity &amp; Technical Excellence</h3><p><strong>Axel Wallström &amp; Fabian Yousif</strong></p><p>Created a fully functional movie streaming website! An impressive technical achievement that wowed the judges. 🤯</p></li>
+        <li><h3>Innovation</h3><p><strong>Elina Jonsson, Sebastian Enerstrand, Andrea Bleckert &amp; Daniel Hultmark</strong></p><p>Built a revolutionary parking app that simplifies the chaotic experience of finding and paying for parking!</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap split">
+      <div>
+        <h2 class="above">The Day's Schedule</h2>
+        <div class="wall"><figure><img src="assets/chas_hack/chas_hack_logo.png" width="508" height="330" loading="lazy" alt="Chas Hack Logo"></figure></div>
+      </div>
+      <ol class="dates">
+        <li><b>09:00</b><p>Kick off - Sal 11 (AW-rummet)</p></li>
+        <li><b>09:30</b><p>Hackathon del 1</p></li>
+        <li><b>12:00</b><p>Lunch - PAUSE för hacking! ⚠️</p></li>
+        <li><b>13:00</b><p>Hackathon del 2</p></li>
+        <li><b>15:00</b><p>Fika ☕🍪</p></li>
+        <li><b>17:29</b><p>SLUTA HACKA ‼️</p></li>
+        <li><b>17:30</b><p>Review - Presentations</p></li>
+        <li><b>18:30</b><p>Retro</p></li>
+        <li><b>19:00</b><p>🎮 LAN PARTY!</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>Event Gallery</h2></div>
+    <div class="wall">
+      <figure class="wide"><div class="pic" style="aspect-ratio: 1216 / 543"><button class="zoomable" type="button" data-full="assets/chas_hack/group_photo.jpg" aria-label="Enlarge: Chas Hack Group Photo"><img src="assets/chas_hack/group_photo.jpg" width="1216" height="543" loading="lazy" alt="Chas Hack Group Photo"></button></div><figcaption>Chas Hack Group Photo</figcaption></figure>
+      <figure><div class="pic" style="aspect-ratio: 11 / 10"><button class="zoomable" type="button" data-full="assets/chas_hack/winner_2.jpg" aria-label="Enlarge: Winners - Innovation"><img src="assets/chas_hack/winner_2.jpg" width="1011" height="759" loading="lazy" alt="Winners - Innovation"></button></div><figcaption>Winners - Innovation</figcaption></figure>
+      <figure><div class="pic" style="aspect-ratio: 4 / 5"><button class="zoomable" type="button" data-full="assets/chas_hack/winner_1.jpg" aria-label="Enlarge: Winners - Creativity &amp; Technical Excellence"><img src="assets/chas_hack/winner_1.jpg" width="837" height="1255" loading="lazy" alt="Winners - Creativity &amp; Technical Excellence"></button></div><figcaption>Winners - Creativity &amp; Technical Excellence</figcaption></figure>
+      <figure><div class="pic" style="aspect-ratio: 4 / 5"><button class="zoomable" type="button" data-full="assets/chas_hack/anton_theo.jpg" aria-label="Enlarge: Anton &amp; Theo"><img src="assets/chas_hack/anton_theo.jpg" width="691" height="864" loading="lazy" alt="Anton &amp; Theo"></button></div><figcaption>Anton &amp; Theo</figcaption></figure>
+      <figure><div class="pic" style="aspect-ratio: 4 / 5"><button class="zoomable" type="button" data-full="assets/chas_hack/Elivra_Johannes.jpg" aria-label="Enlarge: Johannes &amp; Elvira looking dapper"><img src="assets/chas_hack/Elivra_Johannes.jpg" width="833" height="1041" loading="lazy" alt="Johannes &amp; Elvira looking dapper"></button></div><figcaption>Johannes &amp; Elvira looking dapper</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap split">
+      <div>
+        <h2>The Organizing Team</h2>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">Anton Sätterkvist</a></li>
+          <li><a href="https://www.linkedin.com/in/theolillieskold/" target="_blank" rel="noopener">Theo Lilliesköld</a></li>
+          <li><a href="https://www.linkedin.com/in/moises-leon/" target="_blank" rel="noopener">Moises Leon</a></li>
+          <li><a href="https://www.linkedin.com/in/victoria-linden/" target="_blank" rel="noopener">Victoria Lindén</a></li>
+          <li><a href="https://www.linkedin.com/in/siriprydz/" target="_blank" rel="noopener">Siri Prydz</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="side">This event wouldn't have been possible without an amazing team of organizers. We started planning back in December 2025 and worked together to make sure everything ran smoothly.</p>
+        <p class="side">I'm incredibly proud of all the teams that participated. The talent at Chas Academy is truly impressive, and I can't wait for the next Chas Hack! ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>More to look at</h2><a class="go" href="projects.html">All projects</a></div>
+    <div class="cards">
+      <a class="card" href="carbon-shift.html"><img src="assets/events/carbonshift-stage.jpg" width="490" height="556" loading="lazy" style="object-position: 60% 30%" alt=""><span>1st place, November 2025<strong>CarbonShift</strong></span></a>
+      <a class="card" href="fixathon.html"><img src="assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, December 2026<strong>The robot arm</strong></span></a>
+      <a class="card" href="projects.html#sky-radar"><img src="assets/sky-radar.jpg" width="900" height="506" loading="lazy" style="object-position: 30% 50%" alt=""><span>Byte Me, October 2026<strong>Sky Radar</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Happy at Samhall, and always up for a good conversation about DevOps, cloud, AI and security.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Say hi</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">This page runs on a small Kubernetes cluster I look after myself. The <a href="https://github.com/AntonSatt/personal-portfolio">code</a> is open.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button class="lightbox-close" type="button">Close</button>
+  <img src="" alt="">
+</div>
 </body>
-
 </html>

@@ -32,6 +32,10 @@ Then open <http://localhost:8080>.
 
 | Path | Purpose |
 |------|---------|
+| `index.html`, `projects.html`, `about.html` | The three main pages. The others are one project or job each |
+| `styles.css` | Shared look, with a list of its parts at the top. `catalog.css` and `article.css` add to it |
+| `script.js` | Small extras. Every page can be read without it |
+| `sitemap.xml` | Every page must be listed, the smoke test checks it |
 | `.github/workflows/build.yml` | Build, test and publish |
 | `Dockerfile` | Reproducible nginx image for the static site |
 | `.github/smoke-test.sh` | Starts the image and checks every page and file, also locally |

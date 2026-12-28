@@ -1,280 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
-    <title>CarbonShift | Project Details</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarbonShift, Anton Sätterkvist</title>
+  <meta name="description" content="Say what servers you run today, and see where the same servers would emit less and cost less, across five clouds. A winning hackathon project, rebuilt from the ground up by Anton Sätterkvist.">
+  <link rel="canonical" href="https://antonsatt.com/carbon-shift.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:title" content="CarbonShift, Anton Sätterkvist">
+  <meta property="og:description" content="Say what servers you run today, and see where the same servers would emit less and cost less, across five clouds. A winning hackathon project, rebuilt from the ground up by Anton Sätterkvist.">
+  <meta property="og:url" content="https://antonsatt.com/carbon-shift.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/carbonshift/map.jpg">
+  <meta property="og:image:width" content="1896">
+  <meta property="og:image:height" content="1066">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="article.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <a class="skip-link" href="#main">skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- console rail (desktop) -->
-    <aside class="rail">
-        <span class="rail-avatar-wrap">
-            <img class="rail-avatar" src="assets/me-96.png" srcset="assets/me-96.png 1x, assets/me-192.png 2x" width="96" height="96" alt="Anton Sätterkvist">
-            <span class="rail-avatar-led" aria-hidden="true"></span>
-        </span>
-        <a class="rail-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <span class="rail-sub">platform · devops · gitops</span>
-        <nav class="rail-nav" aria-label="Sections">
-            <a href="index.html#now">~/now</a>
-            <a href="index.html#about">~/about</a>
-            <a href="index.html#journey">~/journey</a>
-            <a href="index.html#projects" class="active">~/projects</a>
-            <a href="index.html#contact">~/contact</a>
-        </nav>
-        <div class="rail-status">
-            <span class="statusline"><span class="led" aria-hidden="true"></span> operational</span>
-            <span>stockholm <span class="clock">--:--:--</span></span>
-            <span>290+ prs · 3 podiums</span>
-        </div>
-        <div class="rail-social">
-            <a href="https://github.com/antonsatt" target="_blank" rel="noopener">github ↗</a>
-            <a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">linkedin ↗</a>
-            <a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a>
-        </div>
-        <span class="rail-meta">v2 · self-hosted on K3s</span>
-    </aside>
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#events">Events</a></li>
+      <li><a href="index.html#photos">Photos</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <!-- topbar (mobile) -->
-    <header class="topbar">
-        <a class="topbar-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">menu</button>
-    </header>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Sections">
-        <a href="index.html#now">~/now</a>
-        <a href="index.html#about">~/about</a>
-        <a href="index.html#journey">~/journey</a>
-        <a href="index.html#projects">~/projects</a>
-        <a href="index.html#contact">~/contact</a>
-        <span class="statusline"><span class="led" aria-hidden="true"></span> operational · stockholm <span
-                class="clock">--:--:--</span></span>
-    </nav>
-
-    <main class="main" id="main">
-
-        <header class="case-header">
-            <div class="section-inner">
-                <span class="crumb"><a href="index.html">~</a> / <a href="index.html#projects">projects</a> / <span
-                        class="here">carbon-shift</span></span>
-                <div class="chips">
-                    <span class="chip chip--jade"><span class="k">status:</span> Live &amp; Running</span>
-                    <span class="chip"><span class="k">version:</span> 2 · Dec 2026</span>
-                    <span class="chip chip--amber"><span class="k">award:</span> 🏆 1st place with version 1</span>
-                </div>
-                <h1>CarbonShift</h1>
-                <p class="case-sub">Where should your servers run?</p>
-                <p class="lede">
-                    Say what you run today, and see where the same servers would emit less and cost less, across five
-                    clouds. It started as a winning hackathon project in 2025. A year later I rebuilt it from the
-                    ground up, with numbers you can check.
-                </p>
-            </div>
-        </header>
-
-        <div class="case-body">
-            <div class="case-grid">
-                <div class="case-main">
-
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/carbonshift/map.jpg" aria-label="Enlarge: Twelve servers in Frankfurt, and the best place to move them">
-                            <img src="assets/carbonshift/map.jpg" alt="A map of Europe coloured by how clean the electricity is. Twelve servers in Frankfurt would emit 25 kg less and cost 528 dollars less a month in Gravelines">
-                        </button>
-                        <figcaption>Twelve servers in Frankfurt, and the best place to move them</figcaption>
-                    </figure>
-
-                    <p>
-                        A server in Frankfurt runs on electricity that emits about seventeen times more CO2 than one in
-                        Stockholm, and the price differs too. CarbonShift shows the best place for what you run, and
-                        says so when the difference is too small to matter.
-                    </p>
-
-                    <h2>What it does</h2>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Five clouds on one map</h4>
-                            </div>
-                            <p>More than 120 regions, from AWS to European providers.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Terraform plans, without the secrets</h4>
-                            </div>
-                            <p>Names, tags and passwords never leave your browser.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Works with your AI assistant</h4>
-                            </div>
-                            <p>An MCP server lets it calculate instead of guess.</p>
-                        </div>
-                    </div>
-
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/carbonshift/terraform.jpg" aria-label="Enlarge: A Terraform plan with nine resources, compared in every region">
-                            <img src="assets/carbonshift/terraform.jpg" alt="CarbonShift with a Terraform plan of nine resources, which would emit 81 percent less in Stockholm">
-                        </button>
-                        <figcaption>A Terraform plan with nine resources, compared in every region</figcaption>
-                    </figure>
-
-                    <h2>What I learned</h2>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>My own two tools disagreed</h4>
-                            </div>
-                            <p>12.4 or 4.8 kWh for the same server. Now one engine gives every answer.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Numbers need a source</h4>
-                            </div>
-                            <p>One in six of my old prices was more than 10 percent off. Now they are fetched every week.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Say what you do not know</h4>
-                            </div>
-                            <p>Every result is a range, and the method page lists what is uncertain.</p>
-                        </div>
-                    </div>
-
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/carbonshift/zoom.jpg" aria-label="Enlarge: Drag, scroll or pinch. Dots split up and names appear as you get closer">
-                            <img src="assets/carbonshift/zoom.jpg" alt="The map zoomed in on Germany and its neighbours, with the names of the cloud regions">
-                        </button>
-                        <figcaption>Drag, scroll or pinch. Dots split up and names appear as you get closer</figcaption>
-                    </figure>
-
-                    <h2>How it runs</h2>
-                    <p>
-                        One small, read-only container on <a href="k3s-cluster.html">my own K3s</a>. GitHub Actions tests
-                        and publishes it, and Argo CD rolls it out.
-                    </p>
-
-                    <h2 id="hackathon">How it started: 🏆 1st place</h2>
-                    <p>
-                        <strong>Team Chaos</strong> built the first CarbonShift in November 2025, as Grafana dashboards with
-                        Amazon Bedrock, at a hackathon hosted by <strong>HiQ</strong> with <strong>AWS</strong> and
-                        <strong>Grafana</strong>.
-                        <br>
-                        <strong>Team Members:</strong> Anton, Theo, Vincent, Victoria, and Mika.
-                    </p>
-                    <div class="shot-grid">
-                        <figure>
-                            <button class="zoomable" data-full="assets/carbon-shift-1.jpeg" aria-label="Enlarge: Presenting the dashboard">
-                                <img src="assets/carbon-shift-1.jpeg" alt="Presenting the dashboard">
-                            </button>
-                            <figcaption>Presenting the dashboard</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/yearly-saving.png" aria-label="Enlarge: Germany and Sweden compared">
-                                <img src="assets/yearly-saving.png" alt="Germany and Sweden compared">
-                            </button>
-                            <figcaption>Germany and Sweden compared</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/carbon-shift-3.jpeg" aria-label="Enlarge: At the hackathon">
-                                <img src="assets/carbon-shift-3.jpeg" alt="At the hackathon">
-                            </button>
-                            <figcaption>At the hackathon</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/carbon-shift-4.jpg" aria-label="Enlarge: Team Chaos with the trophy">
-                                <img src="assets/carbon-shift-4.jpg" alt="Team Chaos with the trophy">
-                            </button>
-                            <figcaption>Team Chaos with the trophy</figcaption>
-                        </figure>
-                    </div>
-
-                </div>
-
-                <aside class="case-aside">
-                    <div class="aside-card">
-                        <h3>$ kubectl describe project</h3>
-                        <dl>
-                            <dt>version 2</dt>
-                            <dd>Dec 2026 · my own project</dd>
-                            <dt>version 1</dt>
-                            <dd>Nov 2025 · Team Chaos · Chas Academy</dd>
-                            <dt>award</dt>
-                            <dd>🏆 1st place, AWS × HiQ × Grafana hackathon</dd>
-                            <dt>built with</dt>
-                            <dd>Claude Code</dd>
-                            <dt>license</dt>
-                            <dd>MIT, grid data ODbL</dd>
-                        </dl>
-                    </div>
-                    <div class="aside-card">
-                        <h3>links</h3>
-                        <ul class="link-list">
-                            <li><a href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener">Try it live
-                                    ↗</a></li>
-                            <li><a href="https://github.com/AntonSatt/CarbonShift" target="_blank" rel="noopener">Source
-                                    code ↗</a></li>
-                            <li><a href="https://github.com/AntonSatt/CarbonShift/blob/main/docs/METHODOLOGY.md"
-                                    target="_blank" rel="noopener">How it calculates ↗</a></li>
-                        </ul>
-                    </div>
-                    <div class="aside-card">
-                        <h3>from the hackathon</h3>
-                        <ul class="link-list">
-                            <li><a href="https://www.youtube.com/watch?v=okWQFswGp1A" target="_blank"
-                                    rel="noopener">Watch Demo ↗</a></li>
-                            <li><a href="https://github.com/AntonSatt/carbonswift" target="_blank" rel="noopener">Source
-                                    code ↗</a></li>
-                            <li><a href="https://www.linkedin.com/posts/anton-satterkvist_grafana-aws-stockholm-activity-7397530767989305344-KSw9"
-                                    target="_blank" rel="noopener">LinkedIn Post ↗</a></li>
-                        </ul>
-                    </div>
-                    <div class="aside-card">
-                        <h3>tech stack</h3>
-                        <div class="tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">FastAPI</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">MCP</span>
-                            <span class="tag">Terraform</span>
-                            <span class="tag">Docker</span>
-                            <span class="tag">GitHub Actions</span>
-                            <span class="tag">Argo CD</span>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-
-        <footer class="footer">
-            <div class="footer-inner">
-                <p class="deploy-note statusline">
-                    <span class="led" aria-hidden="true"></span>
-                    <span>desired state: <a href="https://github.com/AntonSatt/personal-portfolio" target="_blank"
-                            rel="noopener">this repo</a> · running state: this page — deployed to my own HA K3s cluster
-                        via <a href="https://github.com/AntonSatt/personal-portfolio/blob/main/.github/workflows/deploy.yml"
-                            target="_blank" rel="noopener">GitHub Actions</a>.</span>
-                </p>
-                <p>&copy; 2026 Anton Sätterkvist. Built with code &amp; chaos.</p>
-            </div>
-        </footer>
-
-    </main>
-
-    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
-        <button class="lightbox-close" type="button">close ✕</button>
-        <img src="" alt="">
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">Where should your servers run?</p>
+        <h1>CarbonShift</h1>
+        <p class="lead">Say what you run today, and see where the same servers would emit less and cost less, across five clouds. It started as a winning hackathon project in 2025. A year later I rebuilt it from the ground up, with numbers you can check.</p>
+        <div class="actions"><a class="button" href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener">Try it</a><a href="https://github.com/AntonSatt/CarbonShift" target="_blank" rel="noopener">See the code</a></div>
+      </div>
+      <figure>
+        <div class="pic"><button class="zoomable" type="button" data-full="assets/carbon-shift-4.jpg" aria-label="Enlarge: Team Chaos with the trophy"><img src="assets/carbon-shift-4.jpg" width="1200" height="1594" alt="Team Chaos with the trophy"></button></div>
+        <figcaption>Team Chaos with the trophy</figcaption>
+      </figure>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Status</dt><dd>Live &amp; Running</dd></div>
+      <div><dt>Version 2</dt><dd>Dec 2026, my own project</dd></div>
+      <div><dt>Version 1</dt><dd>Nov 2025, Team Chaos, Chas Academy</dd></div>
+      <div><dt>Award</dt><dd>1st place, AWS × HiQ × Grafana hackathon</dd></div>
+    </dl>
+  </div>
+
+  <section class="dark section">
+    <div class="wrap">
+      <p class="big">A server in Frankfurt runs on electricity that emits about seventeen times more CO2 than one in Stockholm, and the price differs too. CarbonShift shows the best place for what you run, and says so when the difference is too small to matter.</p>
+      <figure>
+        <button class="zoomable" type="button" data-full="assets/carbonshift/map.jpg" aria-label="Enlarge: Twelve servers in Frankfurt, and the best place to move them"><img src="assets/carbonshift/map.jpg" width="1896" height="1066" loading="lazy" alt="A map of Europe coloured by how clean the electricity is. Twelve servers in Frankfurt would emit 25 kg less and cost 528 dollars less a month in Gravelines"></button>
+        <figcaption>Twelve servers in Frankfurt, and the best place to move them</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <ul class="three">
+        <li><h3>Five clouds on one map</h3><p>More than 120 regions, from AWS to European providers.</p></li>
+        <li><h3>Terraform plans, without the secrets</h3><p>Names, tags and passwords never leave your browser.</p></li>
+        <li><h3>Works with your AI assistant</h3><p>An MCP server lets it calculate instead of guess.</p></li>
+      </ul>
+      <div class="split">
+        <figure>
+          <button class="zoomable" type="button" data-full="assets/carbonshift/terraform.jpg" aria-label="Enlarge: A Terraform plan with nine resources, compared in every region"><img src="assets/carbonshift/terraform.jpg" width="1896" height="1066" loading="lazy" alt="CarbonShift with a Terraform plan of nine resources, which would emit 81 percent less in Stockholm"></button>
+          <figcaption>A Terraform plan with nine resources, compared in every region</figcaption>
+        </figure>
+        <figure>
+          <button class="zoomable" type="button" data-full="assets/carbonshift/zoom.jpg" aria-label="Enlarge: Drag, scroll or pinch. Dots split up and names appear as you get closer"><img src="assets/carbonshift/zoom.jpg" width="1896" height="1066" loading="lazy" alt="The map zoomed in on Germany and its neighbours, with the names of the cloud regions"></button>
+          <figcaption>Drag, scroll or pinch. Dots split up and names appear as you get closer</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <h2>What I learned</h2>
+      <ul class="three">
+        <li><h3>My own two tools disagreed</h3><p>12.4 or 4.8 kWh for the same server. Now one engine gives every answer.</p></li>
+        <li><h3>Numbers need a source</h3><p>One in six of my old prices was more than 10 percent off. Now they are fetched every week.</p></li>
+        <li><h3>Say what you do not know</h3><p>Every result is a range, and the method page lists what is uncertain.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <h2>How it runs</h2>
+    <div>
+      <p class="side">One small, read-only container on <a href="k3s-cluster.html">my own K3s</a>. GitHub Actions tests and publishes it, and Argo CD rolls it out.</p>
+      <ul class="dates">
+        <li><b>Built with</b><p>Python, FastAPI, JavaScript, MCP, Terraform, Docker, GitHub Actions, Argo CD, Claude Code</p></li>
+        <li><b>License</b><p>MIT, grid data ODbL</p></li>
+        <li><b>Links</b><p><a href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener">Try it live</a>, <a href="https://github.com/AntonSatt/CarbonShift" target="_blank" rel="noopener">Source code</a>, <a href="https://github.com/AntonSatt/CarbonShift/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">How it calculates</a></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark section" id="hackathon">
+    <div class="wrap">
+      <div class="split above">
+        <div>
+          <p class="tag">From the hackathon</p>
+          <h2>How it started: 1st place</h2>
+          <p class="side"><strong>Team Chaos</strong> built the first CarbonShift in November 2025, as Grafana dashboards with Amazon Bedrock, at a hackathon hosted by <strong>HiQ</strong> with <strong>AWS</strong> and <strong>Grafana</strong>.</p>
+          <p class="side"><strong>Team Members:</strong> Anton, Theo, Vincent, Victoria, and Mika.</p>
+          <div class="actions">
+            <a href="https://www.youtube.com/watch?v=okWQFswGp1A" target="_blank" rel="noopener">Watch Demo</a>
+            <a href="https://github.com/AntonSatt/carbonswift" target="_blank" rel="noopener">Source code</a>
+            <a href="https://www.linkedin.com/posts/anton-satterkvist_grafana-aws-stockholm-activity-7397530767989305344-KSw9" target="_blank" rel="noopener">LinkedIn Post</a>
+          </div>
+        </div>
+        <figure>
+          <button class="zoomable" type="button" data-full="assets/yearly-saving.png" aria-label="Enlarge: Germany and Sweden compared"><img src="assets/yearly-saving.png" width="943" height="293" loading="lazy" alt="Germany and Sweden compared"></button>
+          <figcaption>Germany and Sweden compared</figcaption>
+        </figure>
+      </div>
+      <div class="pair">
+        <figure style="--ratio: 2.05"><button class="zoomable" type="button" data-full="assets/carbon-shift-3.jpeg" aria-label="Enlarge: At the hackathon"><img src="assets/carbon-shift-3.jpeg" width="1262" height="616" loading="lazy" alt="At the hackathon"></button><figcaption>At the hackathon</figcaption></figure>
+        <figure style="--ratio: 2.13"><button class="zoomable" type="button" data-full="assets/carbon-shift-1.jpeg" aria-label="Enlarge: Presenting the dashboard"><img src="assets/carbon-shift-1.jpeg" width="1251" height="586" loading="lazy" alt="Presenting the dashboard"></button><figcaption>Presenting the dashboard</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>More to look at</h2><a class="go" href="projects.html">All projects</a></div>
+    <div class="cards">
+      <a class="card" href="fixathon.html"><img src="assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, December 2026<strong>The robot arm</strong></span></a>
+      <a class="card" href="chas-hack.html"><img src="assets/events/chas-hack-group.jpg" width="1200" height="536" loading="lazy" style="object-position: 14% 50%" alt=""><span>Co-organizer, January 2026<strong>Chas Hack</strong></span></a>
+      <a class="card" href="projects.html#are-you-dead"><img src="assets/events/magasinx.jpg" width="1180" height="760" loading="lazy" style="object-position: 62% 50%" alt=""><span>1st place, July 2026<strong>Are You Dead?</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Happy at Samhall, and always up for a good conversation about DevOps, cloud, AI and security.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Say hi</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">This page runs on a small Kubernetes cluster I look after myself. The <a href="https://github.com/AntonSatt/personal-portfolio">code</a> is open.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button class="lightbox-close" type="button">Close</button>
+  <img src="" alt="">
+</div>
 </body>
-
 </html>

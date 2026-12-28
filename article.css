@@ -1,0 +1,53 @@
+/* Pages about one project or job, and what they add to styles.css. They are built
+   from the same bands as the home page: .hero, .stats, .split, .three, .latest,
+   .dates, .wall and .cards. <main class="case"> makes the bands a little tighter.
+
+     .stats--words (styles.css)   facts right under the green band
+     .pic--whole                  a screenshot or diagram, never cropped
+     .quote .large                a quote, a large heading beside a picture
+     .pair                        two pictures at the same height (--ratio is width / height)
+     .phones                      phone screenshots
+     .note .meta .table-scroll    small parts */
+
+.case { --section: clamp(3.25rem, 6vw, 4.75rem); }
+.case .three:last-child { margin-bottom: 0; }
+.case h2 + .links { margin-top: 1.25rem; }
+.above { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+
+/* Text */
+.case .lead + .lead { margin-top: 1rem; }
+.case .side + .side { margin-top: 1.125rem; }
+.note { margin-top: 1rem; }
+.dark .note { color: var(--quiet); }
+.meta { font-size: .9375rem; line-height: 1.45; color: var(--quiet); }
+.large { font-size: clamp(1.625rem, 2.6vw, 2.25rem); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; margin-bottom: 1rem; }
+blockquote { margin: 0; }
+.quote { font-size: clamp(1.75rem, 3.4vw, 2.875rem); line-height: 1.12; letter-spacing: -.035em; max-width: 24em; text-wrap: balance; }
+
+/* Two columns and lists */
+.case .split { align-items: start; }
+.case .split--middle { align-items: center; }
+.case .split > .dates { margin-top: 0; }
+.dates h3 + p { margin-top: .25rem; }
+.dark .dates b { color: var(--green); }
+.three .when { margin-bottom: .375rem; } /* step number or time above the heading */
+.dark .three li { border-color: var(--line); }
+
+/* Pictures */
+.pic--whole, .hero .pic--whole { aspect-ratio: auto; }
+.pic--whole :is(img, .zoomable) { height: auto; }
+.pair { display: flex; flex-wrap: wrap; gap: 2rem 1.5rem; }
+.pair figure { flex: var(--ratio) 1 calc(var(--ratio) * 12rem); }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+
+/* Code and tables */
+:not(pre) > code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: .875em; overflow-wrap: anywhere; }
+.dark pre { padding-inline: 0; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { text-align: left; vertical-align: baseline; padding: .625rem 2rem .625rem 0; border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 47.99rem) {
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+}
