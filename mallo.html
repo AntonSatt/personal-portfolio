@@ -1,529 +1,267 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
-    <title>Mallo — Chas Challenge 2026 | Project Details</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mallo, Anton Sätterkvist</title>
+  <meta name="description" content="A Swedish-language community platform built by a 9-person team for Chas Challenge 2026. Anton Sätterkvist owned DevOps: Kubernetes, the GitLab CI/CD pipeline and observability.">
+  <link rel="canonical" href="https://antonsatt.com/mallo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:title" content="Mallo, Anton Sätterkvist">
+  <meta property="og:description" content="A Swedish-language community platform built by a 9-person team for Chas Challenge 2026. Anton Sätterkvist owned DevOps: Kubernetes, the GitLab CI/CD pipeline and observability.">
+  <meta property="og:url" content="https://antonsatt.com/mallo.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="article.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <a class="skip-link" href="#main">skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- console rail (desktop) -->
-    <aside class="rail">
-        <span class="rail-avatar-wrap">
-            <img class="rail-avatar" src="assets/me-96.png" srcset="assets/me-96.png 1x, assets/me-192.png 2x" width="96" height="96" alt="Anton Sätterkvist">
-            <span class="rail-avatar-led" aria-hidden="true"></span>
-        </span>
-        <a class="rail-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <span class="rail-sub">platform · devops · gitops</span>
-        <nav class="rail-nav" aria-label="Sections">
-            <a href="index.html#now">~/now</a>
-            <a href="index.html#about">~/about</a>
-            <a href="index.html#journey">~/journey</a>
-            <a href="index.html#projects" class="active">~/projects</a>
-            <a href="index.html#contact">~/contact</a>
-        </nav>
-        <div class="rail-status">
-            <span class="statusline"><span class="led" aria-hidden="true"></span> operational</span>
-            <span>stockholm <span class="clock">--:--:--</span></span>
-            <span>290+ prs · 3 podiums</span>
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#events">Events</a></li>
+      <li><a href="index.html#photos">Photos</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">Community, Conversation &amp; Connection</p>
+        <h1>Mallo</h1>
+        <p class="lead">A Swedish-language community platform built by a 9-person cross-functional team for <strong>Chas Challenge 2026</strong> — the annual competition at Chas Academy. Members share posts, find local activities on a map, and chat in real time. I owned <strong>DevOps</strong>: the Kubernetes deployment, the GitLab CI/CD pipeline, and the observability stack.</p>
+        <div class="actions"><a class="button" href="https://github.com/AntonSatt/mallo" target="_blank" rel="noopener">See the code</a><a href="projects.html">All projects</a></div>
+      </div>
+      <figure>
+        <div class="pic pic--whole">
+          <button class="zoomable" type="button" data-full="assets/mallo/mallo-wave.webp" aria-label="Enlarge: Mallo mascot">
+            <picture><source srcset="assets/mallo/mallo-still.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/mallo/mallo-wave.webp" width="720" height="405" alt="Mallo — the marshmallow mascot waving hello"></picture>
+          </button>
         </div>
-        <div class="rail-social">
-            <a href="https://github.com/antonsatt" target="_blank" rel="noopener">github ↗</a>
-            <a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">linkedin ↗</a>
-            <a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a>
-        </div>
-        <span class="rail-meta">v2 · self-hosted on K3s</span>
-    </aside>
-
-    <!-- topbar (mobile) -->
-    <header class="topbar">
-        <a class="topbar-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">menu</button>
-    </header>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Sections">
-        <a href="index.html#now">~/now</a>
-        <a href="index.html#about">~/about</a>
-        <a href="index.html#journey">~/journey</a>
-        <a href="index.html#projects">~/projects</a>
-        <a href="index.html#contact">~/contact</a>
-        <span class="statusline"><span class="led" aria-hidden="true"></span> operational · stockholm <span
-                class="clock">--:--:--</span></span>
-    </nav>
-
-    <main class="main" id="main">
-
-        <header class="case-header">
-            <div class="section-inner">
-                <span class="crumb"><a href="index.html">~</a> / <a href="index.html#projects">projects</a> / <span
-                        class="here">mallo</span></span>
-                <div class="chips">
-                    <span class="chip"><span class="k">type:</span> group project · chas-challenge-2026</span>
-                    <span class="chip"><span class="k">when:</span> march – june 2026</span>
-                    <span class="chip chip--jade"><span class="k">my-role:</span> devops</span>
-                </div>
-                <h1>Mallo</h1>
-                <p class="case-sub">Community, Conversation &amp; Connection</p>
-                <p class="lede">
-                    A Swedish-language community platform built by a 9-person cross-functional team for
-                    <strong>Chas Challenge 2026</strong> &mdash; the annual competition at Chas Academy.
-                    Members share posts, find local activities on a map, and chat in real time.
-                    I owned <strong>DevOps</strong>: the Kubernetes deployment, the GitLab CI/CD
-                    pipeline, and the observability stack.
-                </p>
-            </div>
-        </header>
-
-        <div class="case-body">
-            <div class="case-grid">
-                <div class="case-main">
-
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/mallo/mallo-wave.webp"
-                            aria-label="Enlarge: Mallo mascot">
-                            <img src="assets/mallo/mallo-wave.webp"
-                                alt="Mallo — the marshmallow mascot waving hello">
-                        </button>
-                        <figcaption>Mallo · the marshmallow mascot — click to enlarge</figcaption>
-                    </figure>
-
-                    <h2>What is Mallo?</h2>
-                    <p>
-                        Mallo is a Swedish-language web community. Members write posts, react with
-                        <strong>"hugs"</strong>, comment, save favourites, and find real-world activities pinned to a
-                        map of Sweden. A built-in chat lets them message each other directly. It is built mobile-first,
-                        with a friendly marshmallow mascot tying the brand together.
-                    </p>
-                    <blockquote>
-                        "Chas Challenge 2026's theme was <strong>Tech for Good</strong> &mdash; build a product that
-                        creatively uses technology to generate clear and meaningful benefit for people, society, or the
-                        environment. We answered with a place for community, conversation and connection."
-                    </blockquote>
-                    <p>
-                        Eighteen cross-functional teams competed. Each team mirrors a real workplace &mdash; frontend,
-                        fullstack, DevOps, systems development, and UX/UI &mdash; and is judged by an external industry
-                        jury on how well it executes the theme. Our team, <strong>GR8</strong>, shipped Mallo
-                        end-to-end: a <strong>React 19</strong> SPA, a <strong>.NET 10</strong> API,
-                        <strong>MS SQL Server</strong>, and real-time chat over <strong>SignalR</strong>, all running
-                        on the school's <strong>Kubernetes</strong> cluster.
-                    </p>
-
-                    <h2>The Product</h2>
-                    <p>Mobile-first views. Tap any screen to enlarge.</p>
-                    <div class="shot-grid">
-                        <figure>
-                            <button class="zoomable" data-full="assets/mallo/landing-login.png"
-                                aria-label="Enlarge: welcome and login screen">
-                                <img src="assets/mallo/landing-login.png" alt="Mallo welcome and login screen">
-                            </button>
-                            <figcaption>Welcome &amp; login</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/mallo/forum.png"
-                                aria-label="Enlarge: forum feed">
-                                <img src="assets/mallo/forum.png" alt="Mallo forum feed">
-                            </button>
-                            <figcaption>Forum feed</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/mallo/activity-map.png"
-                                aria-label="Enlarge: activity map">
-                                <img src="assets/mallo/activity-map.png" alt="Mallo activity map">
-                            </button>
-                            <figcaption>Activity map</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/mallo/chat.png"
-                                aria-label="Enlarge: real-time chat">
-                                <img src="assets/mallo/chat.png" alt="Mallo real-time chat">
-                            </button>
-                            <figcaption>Real-time chat</figcaption>
-                        </figure>
-                    </div>
-
-                    <h2>What it does</h2>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Forum</h4>
-                                <span class="feature-meta">posts · hugs · comments</span>
-                            </div>
-                            <p>Posts with titles, 13 categories and 20 tags, threaded comments, "hugs" reactions,
-                                bookmarks, and user-driven reports for moderation.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Activity map</h4>
-                                <span class="feature-meta">Mapbox · Turf.js</span>
-                            </div>
-                            <p>Geo-tagged events with images, date ranges, and addresses on an interactive Mapbox map.
-                                Distance helpers power proximity filtering.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Real-time chat</h4>
-                                <span class="feature-meta">SignalR WebSocket</span>
-                            </div>
-                            <p>One-to-one direct messages over a SignalR hub. Typing indicators, read-receipts,
-                                per-user soft-delete, and auto-reconnect.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Accounts &amp; auth</h4>
-                                <span class="feature-meta">JWT · GDPR</span>
-                            </div>
-                            <p>Register with Swedish personnummer + 18+ check, JWT bearer tokens, email-based password
-                                reset, profile editing, and GDPR account deletion.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Push notifications</h4>
-                                <span class="feature-meta">Firebase FCM</span>
-                            </div>
-                            <p>A Firebase Cloud Messaging service worker in the browser delivers activity and chat
-                                alerts.</p>
-                        </div>
-                    </div>
-
-                    <h2>My Role &mdash; DevOps</h2>
-                    <p>
-                        Two of us owned DevOps. My focus: getting the whole stack running reliably on the school's
-                        <strong>k3s Kubernetes</strong> cluster, wiring up a <strong>GitLab CI/CD</strong> pipeline
-                        that builds, deploys and smoke-tests every change, and standing up
-                        <strong>Prometheus + Grafana</strong> observability so we could see what the API was doing in
-                        production.
-                    </p>
-
-                    <h2>Architecture Overview</h2>
-                    <p>
-                        The SPA and the API deploy separately so they can scale on their own. Everything lives in one
-                        Kubernetes namespace (<code>doe25-group-8</code>), behind a single Traefik ingress.
-                    </p>
-                    <div class="steps">
-                        <div class="step">
-                            <span class="step-n step-n--num">1</span>
-                            <div>
-                                <p class="step-t">Browser → Traefik ingress</p>
-                                <p>The React SPA talks to the cluster over HTTPS. Traefik terminates TLS and routes by
-                                    path: <code>/</code> to the frontend, <code>/api</code> and <code>/chat/hub</code>
-                                    to the API.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n step-n--num">2</span>
-                            <div>
-                                <p class="step-t">Frontend pod (nginx)</p>
-                                <p>The production React build is served by nginx with an SPA fallback
-                                    (<code>try_files $uri /index.html</code>).</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n step-n--num">3</span>
-                            <div>
-                                <p class="step-t">API pod (.NET 10 + SignalR)</p>
-                                <p>REST endpoints plus the SignalR hub for chat. Auth is a stateless JWT, so the API
-                                    can scale to more than one replica. SignalR connections are pinned to a single pod
-                                    via a sticky cookie at the ingress, which keeps chat from dropping.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n step-n--num">4</span>
-                            <div>
-                                <p class="step-t">Durable state: MS SQL + Redis</p>
-                                <p>MSSQL is the only thing with durable state worth worrying about — it runs as a
-                                    StatefulSet on a Longhorn PVC. Redis (a Bitnami Helm sub-chart) handles caching
-                                    with a small PVC of its own.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n step-n--num">5</span>
-                            <div>
-                                <p class="step-t">Observability: Prometheus → Grafana</p>
-                                <p>The API exposes <code>/metrics</code>. Prometheus scrapes it; Grafana visualises it;
-                                    PrometheusRule fires alerts when something looks wrong.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h2>Running on Kubernetes</h2>
-                    <p>
-                        Everything ships to the school's k3s cluster (same APIs as upstream Kubernetes, smaller
-                        install). We split the deploy in two so it stays approachable for the whole team:
-                    </p>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Plain YAML for the app</h4>
-                            </div>
-                            <p>Frontend, API and MSSQL are plain Kubernetes manifests — anyone on the team can read a
-                                <code>Deployment</code> without learning Helm templating first. The manifests bake in a
-                                <code>gr8-plain</code> placeholder; CI rewrites it per environment
-                                (<code>sed -i 's|gr8-plain|gr8-&lt;env&gt;|g'</code>).</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Helm for the versioned bits</h4>
-                            </div>
-                            <p>Redis (an upstream Bitnami sub-chart) and the observability glue — ServiceMonitor,
-                                PrometheusRule, and the Grafana dashboard ConfigMap — ride in a Helm chart, where
-                                templating earns its keep for release naming.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Secrets stay out of git</h4>
-                            </div>
-                            <p>Two plain Kubernetes <code>Secret</code> objects — one for app secrets, one for the
-                                image-pull credentials — are created once with <code>kubectl create secret</code> when
-                                a namespace is bootstrapped. CI never templates them and they never land in the repo.
-                            </p>
-                        </div>
-                    </div>
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/mallo/kubectl-pods.png"
-                            aria-label="Enlarge: kubectl get pods output">
-                            <img src="assets/mallo/kubectl-pods.png"
-                                alt="kubectl get pods — api, db and frontend pods running">
-                        </button>
-                        <figcaption>$ kubectl get pods — api, db and frontend running · click to enlarge</figcaption>
-                    </figure>
-
-                    <h2>CI/CD Pipeline (GitLab)</h2>
-                    <p>
-                        Every push runs one pipeline; when a merge request is open, the MR pipeline gates the merge
-                        button so deploy and smoke-test have to pass before code reaches an environment.
-                    </p>
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/mallo/ci-pipeline.png"
-                            aria-label="Enlarge: GitLab pipeline">
-                            <img src="assets/mallo/ci-pipeline.png"
-                                alt="GitLab pipeline: test → build → deploy → smoke-test">
-                        </button>
-                        <figcaption>GitLab pipeline: test → build → deploy → smoke-test · click to enlarge
-                        </figcaption>
-                    </figure>
-                    <div class="steps">
-                        <div class="step">
-                            <span class="step-n">test</span>
-                            <div>
-                                <p><code>check-merge-source</code> enforces that <strong>only <code>develop</code> can
-                                        merge into <code>main</code></strong>, alongside the frontend/backend test
-                                    jobs.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">secret-detection</span>
-                            <div>
-                                <p>GitLab's built-in secret scanning runs on every pipeline.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">build</span>
-                            <div>
-                                <p>Docker buildx with registry cache; images pushed to the school registry tagged per
-                                    branch.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">deploy</span>
-                            <div>
-                                <p>Applies the rewritten manifests, then <code>kubectl rollout restart</code> to force
-                                    a fresh pull even when the tag is unchanged; <code>helm upgrade --install</code>
-                                    for Redis + observability.</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n">smoke-test</span>
-                            <div>
-                                <p>Polls <code>/api/openapi/v1.json</code> every 5s for 5 minutes — long enough to
-                                    cover a cold MSSQL pod re-applying 28 EF migrations (~3–4 min) after a fresh
-                                    deploy. Only gateway errors and connection failures count as down.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h3>Branches → environments</h3>
-                    <div class="table-scroll">
-                        <table class="case-table">
-                            <thead>
-                                <tr>
-                                    <th>Branch</th>
-                                    <th>Tag</th>
-                                    <th>Deploy</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>main</td>
-                                    <td>:latest</td>
-                                    <td>Manual approval gate · persistent DB</td>
-                                </tr>
-                                <tr>
-                                    <td>develop</td>
-                                    <td>:develop</td>
-                                    <td>Auto-deploy on push · persistent DB</td>
-                                </tr>
-                                <tr>
-                                    <td>feature/*</td>
-                                    <td>:&lt;slug&gt;</td>
-                                    <td>Image built, not auto-deployed</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <h2>Observability</h2>
-                    <p>
-                        The school cluster already runs Prometheus + Grafana. Our Helm chart layers Mallo-specific
-                        pieces on top so the API isn't a black box in production.
-                    </p>
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/mallo/grafana.png"
-                            aria-label="Enlarge: Grafana dashboard">
-                            <img src="assets/mallo/grafana.png"
-                                alt="Grafana dashboard — request rate, 5xx, p95 latency, requests by code">
-                        </button>
-                        <figcaption>Grafana — request rate, 5xx, p95 latency, requests by status code · click to
-                            enlarge</figcaption>
-                    </figure>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>ServiceMonitor</h4>
-                            </div>
-                            <p>Scrapes the API's <code>/metrics</code> endpoint every 15 seconds.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>PrometheusRule</h4>
-                            </div>
-                            <p>Two alerts: <code>Gr8ApiHighErrorRate</code> (5xx above 5% for 5 min) and
-                                <code>Gr8ApiNoTraffic</code> (0 req/s for 15 min).</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Grafana dashboard</h4>
-                            </div>
-                            <p>Auto-provisioned by a ConfigMap. Four panels: request rate by endpoint, 5xx rate, p95
-                                latency by endpoint, and request count by HTTP status code.</p>
-                        </div>
-                    </div>
-
-                    <h2>Tech Stack</h2>
-                    <div class="tags">
-                        <span class="tag">Kubernetes (k3s)</span>
-                        <span class="tag">GitLab CI/CD</span>
-                        <span class="tag">Helm</span>
-                        <span class="tag">Prometheus</span>
-                        <span class="tag">Grafana</span>
-                        <span class="tag">Traefik</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">.NET 10</span>
-                        <span class="tag">React 19</span>
-                        <span class="tag">MS SQL Server</span>
-                        <span class="tag">SignalR</span>
-                        <span class="tag">Redis</span>
-                        <span class="tag">Mapbox</span>
-                        <span class="tag">Firebase FCM</span>
-                        <span class="tag">Longhorn</span>
-                    </div>
-
-                    <h2>Team GR8</h2>
-                    <p>Nine people across five competencies. I handled DevOps alongside Reza.</p>
-                    <div class="people">
-                        <a class="person" href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank"
-                            rel="noopener">Anton Sätterkvist · DevOps</a>
-                        <a class="person" href="https://www.linkedin.com/in/reza-damavandi/" target="_blank"
-                            rel="noopener">Reza Damavandi · DevOps</a>
-                        <a class="person" href="https://www.linkedin.com/in/daniel-hultmark-666b7113a/" target="_blank"
-                            rel="noopener">Daniel Hultmark · Fullstack</a>
-                        <a class="person" href="https://www.linkedin.com/in/elina-jonsson-904bba383/" target="_blank"
-                            rel="noopener">Elina Jonsson · Fullstack</a>
-                        <a class="person" href="https://www.linkedin.com/in/jonna-barvsten/" target="_blank"
-                            rel="noopener">Jonna Barvsten · Fullstack</a>
-                        <a class="person" href="https://www.linkedin.com/in/sebastian-enerstrand-393aba17b/"
-                            target="_blank" rel="noopener">Sebastian Enerstrand · Fullstack</a>
-                        <a class="person" href="https://www.linkedin.com/in/victoria-linden/" target="_blank"
-                            rel="noopener">Victoria Lindén · Fullstack</a>
-                        <span class="person">Chipego Elikya Liambi · Frontend</span>
-                        <a class="person" href="https://www.linkedin.com/in/jennifer-gahne-797321382/" target="_blank"
-                            rel="noopener">Jennifer Gahne · UX</a>
-                    </div>
-
-                </div>
-
-                <aside class="case-aside">
-                    <div class="aside-card">
-                        <h3>$ kubectl describe project</h3>
-                        <dl>
-                            <dt>type</dt>
-                            <dd>Group Project · Chas Challenge 2026</dd>
-                            <dt>my role</dt>
-                            <dd>DevOps — Kubernetes, CI/CD, Observability</dd>
-                            <dt>timeline</dt>
-                            <dd>March – June 2026 (spring semester)</dd>
-                            <dt>theme</dt>
-                            <dd>Tech for Good</dd>
-                            <dt>cluster</dt>
-                            <dd>k3s · namespace <code>doe25-group-8</code></dd>
-                        </dl>
-                    </div>
-                    <div class="aside-card">
-                        <h3>links</h3>
-                        <ul class="link-list">
-                            <li><a href="https://gr8-main.cc.k3s.chas-lab.dev/" target="_blank" rel="noopener">live
-                                    demo (school cluster) ↗</a></li>
-                            <li><a href="https://github.com/AntonSatt/mallo" target="_blank"
-                                    rel="noopener">github.com/AntonSatt/mallo ↗</a></li>
-                            <li><a href="https://chasacademy.se/chas-challenge-2026" target="_blank"
-                                    rel="noopener">Chas Challenge 2026 ↗</a></li>
-                        </ul>
-                    </div>
-                    <div class="aside-card">
-                        <h3>tags</h3>
-                        <div class="tags">
-                            <span class="tag">#Kubernetes</span>
-                            <span class="tag">#GitLabCI</span>
-                            <span class="tag">#Helm</span>
-                            <span class="tag">#Observability</span>
-                            <span class="tag">#DevOps</span>
-                            <span class="tag">#TechForGood</span>
-                            <span class="tag">#ChasChallenge</span>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-
-        <footer class="footer">
-            <div class="footer-inner">
-                <p class="deploy-note statusline">
-                    <span class="led" aria-hidden="true"></span>
-                    <span>desired state: <a href="https://github.com/AntonSatt/personal-portfolio" target="_blank"
-                            rel="noopener">this repo</a> · running state: this page — deployed to my own HA K3s cluster
-                        via <a href="https://github.com/AntonSatt/personal-portfolio/blob/main/.github/workflows/deploy.yml"
-                            target="_blank" rel="noopener">GitHub Actions</a>.</span>
-                </p>
-                <p>&copy; 2026 Anton Sätterkvist. Built with code &amp; chaos.</p>
-            </div>
-        </footer>
-
-    </main>
-
-    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
-        <button class="lightbox-close" type="button">close ✕</button>
-        <img src="" alt="">
+        <figcaption>Mallo, the marshmallow mascot</figcaption>
+      </figure>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Type</dt><dd>Group Project, Chas Challenge 2026</dd></div>
+      <div><dt>Timeline</dt><dd>March – June 2026 (spring semester)</dd></div>
+      <div><dt>My role</dt><dd>DevOps — Kubernetes, CI/CD, Observability</dd></div>
+      <div><dt>Theme</dt><dd>Tech for Good</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <h2>What is Mallo?</h2>
+    <p class="side">Mallo is a Swedish-language web community. Members write posts, react with <strong>"hugs"</strong>, comment, save favourites, and find real-world activities pinned to a map of Sweden. A built-in chat lets them message each other directly. It is built mobile-first, with a friendly marshmallow mascot tying the brand together.</p>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <blockquote class="quote">"Chas Challenge 2026's theme was <strong>Tech for Good</strong> — build a product that creatively uses technology to generate clear and meaningful benefit for people, society, or the environment. We answered with a place for community, conversation and connection."</blockquote>
+      <div class="actions"><a href="https://chasacademy.se/chas-challenge-2026" target="_blank" rel="noopener">Chas Challenge 2026</a></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>The Product</h2><p>Mobile-first views. Tap any screen to enlarge.</p></div>
+    <div class="phones">
+      <figure>
+        <button class="zoomable" type="button" data-full="assets/mallo/landing-login.png" aria-label="Enlarge: welcome and login screen"><img src="assets/mallo/landing-login.png" width="388" height="840" loading="lazy" alt="Mallo welcome and login screen"></button>
+        <figcaption>Welcome &amp; login</figcaption>
+      </figure>
+      <figure>
+        <button class="zoomable" type="button" data-full="assets/mallo/forum.png" aria-label="Enlarge: forum feed"><img src="assets/mallo/forum.png" width="416" height="898" loading="lazy" alt="Mallo forum feed"></button>
+        <figcaption>Forum feed</figcaption>
+      </figure>
+      <figure>
+        <button class="zoomable" type="button" data-full="assets/mallo/activity-map.png" aria-label="Enlarge: activity map"><img src="assets/mallo/activity-map.png" width="388" height="841" loading="lazy" alt="Mallo activity map"></button>
+        <figcaption>Activity map</figcaption>
+      </figure>
+      <figure>
+        <button class="zoomable" type="button" data-full="assets/mallo/chat.png" aria-label="Enlarge: real-time chat"><img src="assets/mallo/chat.png" width="412" height="900" loading="lazy" alt="Mallo real-time chat"></button>
+        <figcaption>Real-time chat</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <ul class="three">
+        <li><h3>Forum</h3><p class="meta">Posts, hugs, comments</p><p>Posts with titles, 13 categories and 20 tags, threaded comments, "hugs" reactions, bookmarks, and user-driven reports for moderation.</p></li>
+        <li><h3>Activity map</h3><p class="meta">Mapbox, Turf.js</p><p>Geo-tagged events with images, date ranges, and addresses on an interactive Mapbox map. Distance helpers power proximity filtering.</p></li>
+        <li><h3>Real-time chat</h3><p class="meta">SignalR WebSocket</p><p>One-to-one direct messages over a SignalR hub. Typing indicators, read-receipts, per-user soft-delete, and auto-reconnect.</p></li>
+        <li><h3>Accounts &amp; auth</h3><p class="meta">JWT, GDPR</p><p>Register with Swedish personnummer + 18+ check, JWT bearer tokens, email-based password reset, profile editing, and GDPR account deletion.</p></li>
+        <li><h3>Push notifications</h3><p class="meta">Firebase FCM</p><p>A Firebase Cloud Messaging service worker in the browser delivers activity and chat alerts.</p></li>
+        <li><h3>Built with</h3><p>Kubernetes (k3s), GitLab CI/CD, Helm, Prometheus, Grafana, Traefik, Docker, .NET 10, React 19, MS SQL Server, SignalR, Redis, Mapbox, Firebase FCM, Longhorn</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <h2>My Role — DevOps</h2>
+    <p class="side">Two of us owned DevOps. My focus: getting the whole stack running reliably on the school's <strong>k3s Kubernetes</strong> cluster, wiring up a <strong>GitLab CI/CD</strong> pipeline that builds, deploys and smoke-tests every change, and standing up <strong>Prometheus + Grafana</strong> observability so we could see what the API was doing in production.</p>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <div class="split">
+        <h2>Architecture Overview</h2>
+        <p class="side">The SPA and the API deploy separately so they can scale on their own. Everything lives in one Kubernetes namespace (<code>doe25-group-8</code>), behind a single Traefik ingress.</p>
+      </div>
+      <ol class="three" role="list">
+        <li><p class="when">1</p><h3>Browser → Traefik ingress</h3><p>The React SPA talks to the cluster over HTTPS. Traefik terminates TLS and routes by path: <code>/</code> to the frontend, <code>/api</code> and <code>/chat/hub</code> to the API.</p></li>
+        <li><p class="when">2</p><h3>Frontend pod (nginx)</h3><p>The production React build is served by nginx with an SPA fallback (<code>try_files $uri /index.html</code>).</p></li>
+        <li><p class="when">3</p><h3>API pod (.NET 10 + SignalR)</h3><p>REST endpoints plus the SignalR hub for chat. Auth is a stateless JWT, so the API can scale to more than one replica. SignalR connections are pinned to a single pod via a sticky cookie at the ingress, which keeps chat from dropping.</p></li>
+        <li><p class="when">4</p><h3>Durable state: MS SQL + Redis</h3><p>MSSQL is the only thing with durable state worth worrying about — it runs as a StatefulSet on a Longhorn PVC. Redis (a Bitnami Helm sub-chart) handles caching with a small PVC of its own.</p></li>
+        <li><p class="when">5</p><h3>Observability: Prometheus → Grafana</h3><p>The API exposes <code>/metrics</code>. Prometheus scrapes it; Grafana visualises it; PrometheusRule fires alerts when something looks wrong.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <div class="split split--middle">
+        <div>
+          <h2>Running on Kubernetes</h2>
+          <p class="side">Everything ships to the school's k3s cluster (same APIs as upstream Kubernetes, smaller install). We split the deploy in two so it stays approachable for the whole team:</p>
+        </div>
+        <div class="actions">
+          <figure>
+            <button class="zoomable" type="button" data-full="assets/mallo/kubectl-pods.png" aria-label="Enlarge: kubectl get pods output"><img src="assets/mallo/kubectl-pods.png" width="633" height="119" loading="lazy" alt="kubectl get pods — api, db and frontend pods running"></button>
+            <figcaption>kubectl get pods — api, db and frontend running</figcaption>
+          </figure>
+        </div>
+      </div>
+      <ul class="three">
+        <li><h3>Plain YAML for the app</h3><p>Frontend, API and MSSQL are plain Kubernetes manifests — anyone on the team can read a <code>Deployment</code> without learning Helm templating first. The manifests bake in a <code>gr8-plain</code> placeholder; CI rewrites it per environment (<code>sed -i 's|gr8-plain|gr8-&lt;env&gt;|g'</code>).</p></li>
+        <li><h3>Helm for the versioned bits</h3><p>Redis (an upstream Bitnami sub-chart) and the observability glue — ServiceMonitor, PrometheusRule, and the Grafana dashboard ConfigMap — ride in a Helm chart, where templating earns its keep for release naming.</p></li>
+        <li><h3>Secrets stay out of git</h3><p>Two plain Kubernetes <code>Secret</code> objects — one for app secrets, one for the image-pull credentials — are created once with <code>kubectl create secret</code> when a namespace is bootstrapped. CI never templates them and they never land in the repo.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="split above">
+      <h2>CI/CD Pipeline (GitLab)</h2>
+      <p class="side">Every push runs one pipeline; when a merge request is open, the MR pipeline gates the merge button so deploy and smoke-test have to pass before code reaches an environment.</p>
+    </div>
+    <figure class="above">
+      <button class="zoomable" type="button" data-full="assets/mallo/ci-pipeline.png" aria-label="Enlarge: GitLab pipeline"><img src="assets/mallo/ci-pipeline.png" width="1185" height="215" loading="lazy" alt="GitLab pipeline: test → build → deploy → smoke-test"></button>
+      <figcaption>GitLab pipeline: test → build → deploy → smoke-test</figcaption>
+    </figure>
+    <div class="split">
+      <ol class="dates" role="list">
+        <li><b>test</b><p><code>check-merge-source</code> enforces that <strong>only <code>develop</code> can merge into <code>main</code></strong>, alongside the frontend/backend test jobs.</p></li>
+        <li><b>secret-detection</b><p>GitLab's built-in secret scanning runs on every pipeline.</p></li>
+        <li><b>build</b><p>Docker buildx with registry cache; images pushed to the school registry tagged per branch.</p></li>
+        <li><b>deploy</b><p>Applies the rewritten manifests, then <code>kubectl rollout restart</code> to force a fresh pull even when the tag is unchanged; <code>helm upgrade --install</code> for Redis + observability.</p></li>
+        <li><b>smoke-test</b><p>Polls <code>/api/openapi/v1.json</code> every 5s for 5 minutes — long enough to cover a cold MSSQL pod re-applying 28 EF migrations (~3–4 min) after a fresh deploy. Only gateway errors and connection failures count as down.</p></li>
+      </ol>
+      <div>
+        <h3 class="large">Branches → environments</h3>
+        <div class="table-scroll" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Branch</th><th scope="col">Tag</th><th scope="col">Deploy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>main</td><td>:latest</td><td>Manual approval gate · persistent DB</td></tr>
+              <tr><td>develop</td><td>:develop</td><td>Auto-deploy on push · persistent DB</td></tr>
+              <tr><td>feature/*</td><td>:&lt;slug&gt;</td><td>Image built, not auto-deployed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <div class="split above">
+        <h2>Observability</h2>
+        <p class="side">The school cluster already runs Prometheus + Grafana. Our Helm chart layers Mallo-specific pieces on top so the API isn't a black box in production.</p>
+      </div>
+      <figure>
+        <button class="zoomable" type="button" data-full="assets/mallo/grafana.png" aria-label="Enlarge: Grafana dashboard"><img src="assets/mallo/grafana.png" width="1614" height="717" loading="lazy" alt="Grafana dashboard — request rate, 5xx, p95 latency, requests by code"></button>
+        <figcaption>Grafana — request rate, 5xx, p95 latency, requests by status code</figcaption>
+      </figure>
+      <ul class="three">
+        <li><h3>ServiceMonitor</h3><p>Scrapes the API's <code>/metrics</code> endpoint every 15 seconds.</p></li>
+        <li><h3>PrometheusRule</h3><p>Two alerts: <code>Gr8ApiHighErrorRate</code> (5xx above 5% for 5 min) and <code>Gr8ApiNoTraffic</code> (0 req/s for 15 min).</p></li>
+        <li><h3>Grafana dashboard</h3><p>Auto-provisioned by a ConfigMap. Four panels: request rate by endpoint, 5xx rate, p95 latency by endpoint, and request count by HTTP status code.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <div class="split">
+        <h2>Team GR8</h2>
+        <div>
+          <p class="side">Eighteen cross-functional teams competed. Each team mirrors a real workplace — frontend, fullstack, DevOps, systems development, and UX/UI — and is judged by an external industry jury on how well it executes the theme. Our team, <strong>GR8</strong>, shipped Mallo end-to-end: a <strong>React 19</strong> SPA, a <strong>.NET 10</strong> API, <strong>MS SQL Server</strong>, and real-time chat over <strong>SignalR</strong>, all running on the school's <strong>Kubernetes</strong> cluster.</p>
+          <p class="side">Nine people across five competencies. I handled DevOps alongside Reza.</p>
+        </div>
+      </div>
+      <ul class="three">
+        <li><h3><a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">Anton Sätterkvist</a></h3><p>DevOps</p></li>
+        <li><h3><a href="https://www.linkedin.com/in/reza-damavandi/" target="_blank" rel="noopener">Reza Damavandi</a></h3><p>DevOps</p></li>
+        <li><h3><a href="https://www.linkedin.com/in/daniel-hultmark-666b7113a/" target="_blank" rel="noopener">Daniel Hultmark</a></h3><p>Fullstack</p></li>
+        <li><h3><a href="https://www.linkedin.com/in/elina-jonsson-904bba383/" target="_blank" rel="noopener">Elina Jonsson</a></h3><p>Fullstack</p></li>
+        <li><h3><a href="https://www.linkedin.com/in/jonna-barvsten/" target="_blank" rel="noopener">Jonna Barvsten</a></h3><p>Fullstack</p></li>
+        <li><h3><a href="https://www.linkedin.com/in/sebastian-enerstrand-393aba17b/" target="_blank" rel="noopener">Sebastian Enerstrand</a></h3><p>Fullstack</p></li>
+        <li><h3><a href="https://www.linkedin.com/in/victoria-linden/" target="_blank" rel="noopener">Victoria Lindén</a></h3><p>Fullstack</p></li>
+        <li><h3>Chipego Elikya Liambi</h3><p>Frontend</p></li>
+        <li><h3><a href="https://www.linkedin.com/in/jennifer-gahne-797321382/" target="_blank" rel="noopener">Jennifer Gahne</a></h3><p>UX</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>More to look at</h2><a class="go" href="projects.html">All projects</a></div>
+    <div class="cards">
+      <a class="card" href="chas-hack.html"><img src="assets/events/chas-hack-group.jpg" width="1200" height="536" loading="lazy" style="object-position: 14% 50%" alt=""><span>Co-organizer, January 2026<strong>Chas Hack</strong></span></a>
+      <a class="card" href="fixathon.html"><img src="assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, December 2026<strong>The robot arm</strong></span></a>
+      <a class="card" href="carbon-shift.html"><img src="assets/events/carbonshift-stage.jpg" width="490" height="556" loading="lazy" style="object-position: 60% 30%" alt=""><span>1st place, November 2025<strong>CarbonShift</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Happy at Samhall, and always up for a good conversation about DevOps, cloud, AI and security.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Say hi</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">This page runs on a small Kubernetes cluster I look after myself. The <a href="https://github.com/AntonSatt/personal-portfolio">code</a> is open.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button class="lightbox-close" type="button">Close</button>
+  <img src="" alt="">
+</div>
 </body>
-
 </html>

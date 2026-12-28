@@ -11,6 +11,11 @@ for _ in $(seq 20); do curl --fail --silent --output /dev/null "$url" && break; 
 
 grep --fixed-strings --quiet "Anton" <<<"$(curl --fail --silent --show-error "$url/")"
 missing=0 checked=0 pages=(*.html)
+curl --fail --silent --output /dev/null "$url/robots.txt"
+for page in "${pages[@]}"; do
+  [ "$page" = index.html ] && page=
+  grep --fixed-strings --quiet "<loc>https://antonsatt.com/$page</loc>" sitemap.xml || { echo "not in sitemap.xml: $page" >&2; missing=1; }
+done
 for page in "${pages[@]}"; do
   for file in "$page" $(grep --only-matching --extended-regexp '(src|href|poster)="[^"#?:]+"' "$page" | cut -d'"' -f2 | sort -u); do
     checked=$((checked + 1))

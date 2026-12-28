@@ -1,252 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
-    <title>GitLab Self-Hosted | Project Details</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-hosted GitLab, Anton Sätterkvist</title>
+  <meta name="description" content="A self-hosted GitLab on a cloud server, built by Anton Sätterkvist to learn the tools used in production.">
+  <link rel="canonical" href="https://antonsatt.com/gitlab.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:title" content="Self-hosted GitLab, Anton Sätterkvist">
+  <meta property="og:description" content="A self-hosted GitLab on a cloud server, built by Anton Sätterkvist to learn the tools used in production.">
+  <meta property="og:url" content="https://antonsatt.com/gitlab.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="article.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <a class="skip-link" href="#main">skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- console rail (desktop) -->
-    <aside class="rail">
-        <span class="rail-avatar-wrap">
-            <img class="rail-avatar" src="assets/me-96.png" srcset="assets/me-96.png 1x, assets/me-192.png 2x" width="96" height="96" alt="Anton Sätterkvist">
-            <span class="rail-avatar-led" aria-hidden="true"></span>
-        </span>
-        <a class="rail-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <span class="rail-sub">platform · devops · gitops</span>
-        <nav class="rail-nav" aria-label="Sections">
-            <a href="index.html#now">~/now</a>
-            <a href="index.html#about">~/about</a>
-            <a href="index.html#journey">~/journey</a>
-            <a href="index.html#projects" class="active">~/projects</a>
-            <a href="index.html#contact">~/contact</a>
-        </nav>
-        <div class="rail-status">
-            <span class="statusline"><span class="led" aria-hidden="true"></span> operational</span>
-            <span>stockholm <span class="clock">--:--:--</span></span>
-            <span>290+ prs · 3 podiums</span>
-        </div>
-        <div class="rail-social">
-            <a href="https://github.com/antonsatt" target="_blank" rel="noopener">github ↗</a>
-            <a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">linkedin ↗</a>
-            <a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a>
-        </div>
-        <span class="rail-meta">v2 · self-hosted on K3s</span>
-    </aside>
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#events">Events</a></li>
+      <li><a href="index.html#photos">Photos</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <!-- topbar (mobile) -->
-    <header class="topbar">
-        <a class="topbar-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">menu</button>
-    </header>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Sections">
-        <a href="index.html#now">~/now</a>
-        <a href="index.html#about">~/about</a>
-        <a href="index.html#journey">~/journey</a>
-        <a href="index.html#projects">~/projects</a>
-        <a href="index.html#contact">~/contact</a>
-        <span class="statusline"><span class="led" aria-hidden="true"></span> operational · stockholm <span
-                class="clock">--:--:--</span></span>
-    </nav>
-
-    <main class="main" id="main">
-
-        <header class="case-header">
-            <div class="section-inner">
-                <span class="crumb"><a href="index.html">~</a> / <a href="index.html#projects">projects</a> / <span
-                        class="here">gitlab</span></span>
-                <div class="chips">
-                    <span class="chip"><span class="k">type:</span> Infrastructure / DevOps</span>
-                    <span class="chip"><span class="k">when:</span> Mar 2026</span>
-                    <span class="chip chip--jade"><span class="k">status:</span> Live &amp; Running</span>
-                </div>
-                <h1>GitLab Self-Hosted</h1>
-                <p class="case-sub">Full DevOps Platform</p>
-                <p class="lede">
-                    A self-hosted GitLab CE instance running on a cloud VPS, replacing a previous Forgejo setup.
-                    Built to gain hands-on experience with production-grade DevOps tooling and infrastructure
-                    management.
-                </p>
-            </div>
-        </header>
-
-        <div class="case-body">
-            <div class="case-grid">
-                <div class="case-main">
-
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/gitlab.png"
-                            aria-label="Enlarge: GitLab Self-Hosted">
-                            <img src="assets/gitlab.png" alt="GitLab Self-Hosted">
-                        </button>
-                        <figcaption>GitLab Self-Hosted — click to enlarge</figcaption>
-                    </figure>
-
-                    <h2>Why I Built This</h2>
-                    <p>
-                        I was running Forgejo as my self-hosted Git platform &mdash; it worked great, but as a DevOps
-                        student I wanted to learn the tooling that's actually used in the industry. GitLab is one of
-                        the most widely adopted DevOps platforms, offering built-in CI/CD, issue tracking, container
-                        registries, and more &mdash; all in one place. So I decided to migrate.
-                    </p>
-                    <blockquote>
-                        "The goal wasn't just to swap one Git UI for another. GitLab CE gives me a full DevOps
-                        platform to experiment with &mdash; pipelines, runners, environments, and deployment workflows.
-                        Running it self-hosted means I own the entire stack and get hands-on experience managing a
-                        production-grade application with real resource constraints."
-                    </blockquote>
-
-                    <h2>Key Features</h2>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Dockerized Deployment</h4>
-                            </div>
-                            <p>GitLab CE running in Docker Compose for easy management, backups, and reproducibility.
-                            </p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Resource-Optimized Configuration</h4>
-                            </div>
-                            <p>Tuned for a lightweight cloud server by disabling unnecessary services (monitoring,
-                                container registry, exporters) and optimizing the web server for minimal resource
-                                usage.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>HTTPS with Auto-Renewed Certificates</h4>
-                            </div>
-                            <p>Secured with Let's Encrypt via Certbot, with Nginx as a reverse proxy handling SSL
-                                termination.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>SSH Git Access</h4>
-                            </div>
-                            <p>Configured for SSH-based Git operations on a custom port, with clone URLs automatically
-                                reflecting the correct connection details.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Swap Memory</h4>
-                            </div>
-                            <p>Added swap space as a safety net for a memory-intensive application running on a budget
-                                server.</p>
-                        </div>
-                    </div>
-
-                    <h2>Architecture</h2>
-                    <div class="steps">
-                        <div class="step">
-                            <span class="step-n step-n--num">1</span>
-                            <div>
-                                <p class="step-t">User &rarr; HTTPS</p>
-                                <p>&rarr; Nginx (SSL termination via Let's Encrypt)</p>
-                                <p>&rarr; GitLab CE (Docker) :80</p>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-n step-n--num">2</span>
-                            <div>
-                                <p class="step-t">User &rarr; SSH</p>
-                                <p>&rarr; GitLab SSH (Docker)</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h2>Tech Stack</h2>
-                    <div class="tags">
-                        <span class="tag">GitLab CE</span>
-                        <span class="tag">Docker Compose</span>
-                        <span class="tag">Nginx</span>
-                        <span class="tag">Let's Encrypt</span>
-                        <span class="tag">PostgreSQL</span>
-                        <span class="tag">Redis</span>
-                        <span class="tag">Ubuntu 24.04 LTS</span>
-                        <span class="tag">Certbot</span>
-                    </div>
-
-                </div>
-
-                <aside class="case-aside">
-                    <div class="aside-card">
-                        <h3>$ kubectl describe project</h3>
-                        <dl>
-                            <dt>Type</dt>
-                            <dd>Infrastructure / DevOps</dd>
-                            <dt>Status</dt>
-                            <dd>Live &amp; Running</dd>
-                            <dt>Hosting</dt>
-                            <dd>Cloud VPS</dd>
-                            <dt>Stack</dt>
-                            <dd>GitLab CE, Docker, Nginx, Let's Encrypt</dd>
-                            <dt>Replaces</dt>
-                            <dd>Previous Forgejo instance</dd>
-                            <dt>Access</dt>
-                            <dd>HTTPS + SSH</dd>
-                        </dl>
-                    </div>
-                    <div class="aside-card">
-                        <h3>links</h3>
-                        <ul class="link-list">
-                            <li><a href="https://git.antonsatt.com/Kaffe" target="_blank" rel="noopener">Live Instance
-                                    ↗</a></li>
-                            <li><a href="https://git.antonsatt.com/Kaffe/gitlab-self-hosted" target="_blank"
-                                    rel="noopener">Source Code (GitLab) ↗</a></li>
-                            <li><a href="https://github.com/AntonSatt/gitlab-self-host" target="_blank"
-                                    rel="noopener">Source Code (GitHub) ↗</a></li>
-                        </ul>
-                    </div>
-                    <div class="aside-card">
-                        <h3>tags</h3>
-                        <div class="tags">
-                            <span class="tag">#GitLab</span>
-                            <span class="tag">#SelfHosted</span>
-                            <span class="tag">#Docker</span>
-                            <span class="tag">#DevOps</span>
-                            <span class="tag">#CI/CD</span>
-                            <span class="tag">#Nginx</span>
-                            <span class="tag">#LetsEncrypt</span>
-                            <span class="tag">#Linux</span>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-
-        <footer class="footer">
-            <div class="footer-inner">
-                <p class="deploy-note statusline">
-                    <span class="led" aria-hidden="true"></span>
-                    <span>desired state: <a href="https://github.com/AntonSatt/personal-portfolio" target="_blank"
-                            rel="noopener">this repo</a> · running state: this page — deployed to my own HA K3s cluster
-                        via <a href="https://github.com/AntonSatt/personal-portfolio/blob/main/.github/workflows/deploy.yml"
-                            target="_blank" rel="noopener">GitHub Actions</a>.</span>
-                </p>
-                <p>&copy; 2026 Anton Sätterkvist. Built with code &amp; chaos.</p>
-            </div>
-        </footer>
-
-    </main>
-
-    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
-        <button class="lightbox-close" type="button">close ✕</button>
-        <img src="" alt="">
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">Full DevOps Platform</p>
+        <h1>GitLab Self-Hosted</h1>
+        <p class="lead">A self-hosted GitLab CE instance running on a cloud VPS, replacing a previous Forgejo setup. Built to gain hands-on experience with production-grade DevOps tooling and infrastructure management.</p>
+        <div class="actions"><a class="button" href="https://git.antonsatt.com/Kaffe" target="_blank" rel="noopener">Try it</a><a href="https://github.com/AntonSatt/gitlab-self-host" target="_blank" rel="noopener">See the code</a></div>
+      </div>
+      <figure style="max-width: 544px">
+        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="assets/gitlab.png" aria-label="Enlarge: GitLab Self-Hosted"><img src="assets/gitlab.png" width="544" height="333" alt="GitLab Self-Hosted"></button></div>
+        <figcaption>GitLab Self-Hosted</figcaption>
+      </figure>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Type</dt><dd>Infrastructure / DevOps</dd></div>
+      <div><dt>When</dt><dd>Mar 2026</dd></div>
+      <div><dt>Status</dt><dd>Live &amp; Running</dd></div>
+      <div><dt>Hosting</dt><dd>Cloud VPS</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <h2>Why I Built This</h2>
+    <p class="side">I was running Forgejo as my self-hosted Git platform — it worked great, but as a DevOps student I wanted to learn the tooling that's actually used in the industry. GitLab is one of the most widely adopted DevOps platforms, offering built-in CI/CD, issue tracking, container registries, and more — all in one place. So I decided to migrate.</p>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <blockquote class="quote">"The goal wasn't just to swap one Git UI for another. GitLab CE gives me a full DevOps platform to experiment with — pipelines, runners, environments, and deployment workflows. Running it self-hosted means I own the entire stack and get hands-on experience managing a production-grade application with real resource constraints."</blockquote>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Key Features</h2>
+    <ul class="three">
+      <li><h3>Dockerized Deployment</h3><p>GitLab CE running in Docker Compose for easy management, backups, and reproducibility.</p></li>
+      <li><h3>Resource-Optimized Configuration</h3><p>Tuned for a lightweight cloud server by disabling unnecessary services (monitoring, container registry, exporters) and optimizing the web server for minimal resource usage.</p></li>
+      <li><h3>HTTPS with Auto-Renewed Certificates</h3><p>Secured with Let's Encrypt via Certbot, with Nginx as a reverse proxy handling SSL termination.</p></li>
+      <li><h3>SSH Git Access</h3><p>Configured for SSH-based Git operations on a custom port, with clone URLs automatically reflecting the correct connection details.</p></li>
+      <li><h3>Swap Memory</h3><p>Added swap space as a safety net for a memory-intensive application running on a budget server.</p></li>
+      <li><h3>Built with</h3><p>GitLab CE, Docker Compose, Nginx, Let's Encrypt, PostgreSQL, Redis, Ubuntu 24.04 LTS, Certbot</p></li>
+    </ul>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <div class="head"><h2>Architecture</h2></div>
+      <ol class="latest">
+        <li><p class="when">1</p><h3>User → HTTPS</h3><p>→ Nginx (SSL termination via Let's Encrypt)</p><p>→ GitLab CE (Docker) :80</p></li>
+        <li><p class="when">2</p><h3>User → SSH</h3><p>→ GitLab SSH (Docker)</p></li>
+      </ol>
+      <div class="actions"><a href="https://git.antonsatt.com/Kaffe" target="_blank" rel="noopener">Live Instance</a><a href="https://git.antonsatt.com/Kaffe/gitlab-self-hosted" target="_blank" rel="noopener">Source Code (GitLab)</a><a href="https://github.com/AntonSatt/gitlab-self-host" target="_blank" rel="noopener">Source Code (GitHub)</a></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>More to look at</h2><a class="go" href="projects.html">All projects</a></div>
+    <div class="cards">
+      <a class="card" href="carbon-shift.html"><img src="assets/events/carbonshift-stage.jpg" width="490" height="556" loading="lazy" style="object-position: 60% 30%" alt=""><span>1st place, November 2025<strong>CarbonShift</strong></span></a>
+      <a class="card" href="chas-hack.html"><img src="assets/events/chas-hack-group.jpg" width="1200" height="536" loading="lazy" style="object-position: 14% 50%" alt=""><span>Co-organizer, January 2026<strong>Chas Hack</strong></span></a>
+      <a class="card" href="fixathon.html"><img src="assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, December 2026<strong>The robot arm</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Happy at Samhall, and always up for a good conversation about DevOps, cloud, AI and security.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Say hi</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">This page runs on a small Kubernetes cluster I look after myself. The <a href="https://github.com/AntonSatt/personal-portfolio">code</a> is open.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button class="lightbox-close" type="button">Close</button>
+  <img src="" alt="">
+</div>
 </body>
-
 </html>

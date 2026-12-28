@@ -1,262 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
-    <title>SSH Radar | Project Details</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH Radar, Anton Sätterkvist</title>
+  <meta name="description" content="A real-time view of failed SSH logins from bots all over the world, on a map. Built by Anton Sätterkvist with Python, PostgreSQL, Grafana and React.">
+  <link rel="canonical" href="https://antonsatt.com/ssh-radar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:title" content="SSH Radar, Anton Sätterkvist">
+  <meta property="og:description" content="A real-time view of failed SSH logins from bots all over the world, on a map. Built by Anton Sätterkvist with Python, PostgreSQL, Grafana and React.">
+  <meta property="og:url" content="https://antonsatt.com/ssh-radar.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="article.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <a class="skip-link" href="#main">skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- console rail (desktop) -->
-    <aside class="rail">
-        <span class="rail-avatar-wrap">
-            <img class="rail-avatar" src="assets/me-96.png" srcset="assets/me-96.png 1x, assets/me-192.png 2x" width="96" height="96" alt="Anton Sätterkvist">
-            <span class="rail-avatar-led" aria-hidden="true"></span>
-        </span>
-        <a class="rail-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <span class="rail-sub">platform · devops · gitops</span>
-        <nav class="rail-nav" aria-label="Sections">
-            <a href="index.html#now">~/now</a>
-            <a href="index.html#about">~/about</a>
-            <a href="index.html#journey">~/journey</a>
-            <a href="index.html#projects" class="active">~/projects</a>
-            <a href="index.html#contact">~/contact</a>
-        </nav>
-        <div class="rail-status">
-            <span class="statusline"><span class="led" aria-hidden="true"></span> operational</span>
-            <span>stockholm <span class="clock">--:--:--</span></span>
-            <span>290+ prs · 3 podiums</span>
-        </div>
-        <div class="rail-social">
-            <a href="https://github.com/antonsatt" target="_blank" rel="noopener">github ↗</a>
-            <a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">linkedin ↗</a>
-            <a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a>
-        </div>
-        <span class="rail-meta">v2 · self-hosted on K3s</span>
-    </aside>
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#events">Events</a></li>
+      <li><a href="index.html#photos">Photos</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <!-- topbar (mobile) -->
-    <header class="topbar">
-        <a class="topbar-brand" href="index.html"><span class="tilde">~</span> anton@antonsatt</a>
-        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu">menu</button>
-    </header>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Sections">
-        <a href="index.html#now">~/now</a>
-        <a href="index.html#about">~/about</a>
-        <a href="index.html#journey">~/journey</a>
-        <a href="index.html#projects">~/projects</a>
-        <a href="index.html#contact">~/contact</a>
-        <span class="statusline"><span class="led" aria-hidden="true"></span> operational · stockholm <span
-                class="clock">--:--:--</span></span>
-    </nav>
-
-    <main class="main" id="main">
-
-        <header class="case-header">
-            <div class="section-inner">
-                <span class="crumb"><a href="index.html">~</a> / <a href="index.html#projects">projects</a> / <span
-                        class="here">ssh-radar</span></span>
-                <div class="chips">
-                    <span class="chip"><span class="k">type:</span> Personal Project</span>
-                    <span class="chip"><span class="k">when:</span> Feb 2026</span>
-                    <span class="chip chip--jade"><span class="k">status:</span> Live &amp; Running</span>
-                </div>
-                <h1>SSH Radar</h1>
-                <p class="case-sub">Real-Time Attack Monitoring</p>
-                <p class="lede">
-                    A real-time monitoring and visualization platform that tracks failed SSH login attempts on a Linux server.
-                    Built after discovering thousands of brute-force login attempts from bots worldwide.
-                </p>
-            </div>
-        </header>
-
-        <div class="case-body">
-            <div class="case-grid">
-                <div class="case-main">
-
-                    <figure class="case-figure">
-                        <button class="zoomable" data-full="assets/ssh_radar/frontpage-1.png"
-                            aria-label="Enlarge: SSH Radar - World Map View">
-                            <img src="assets/ssh_radar/frontpage-1.png" alt="SSH Radar - World Map View">
-                        </button>
-                        <figcaption>SSH Radar - World Map View — click to enlarge</figcaption>
-                    </figure>
-
-                    <h2>Why I Built This</h2>
-                    <p>
-                        It started when I opened port 22 on my Oracle Cloud server and discovered thousands of brute-force
-                        login attempts from bots worldwide. Instead of just blocking them, I decided to build a full pipeline
-                        to collect, enrich with geolocation data, and visualize these attacks in real time.
-                    </p>
-                    <blockquote>
-                        "Every 5 minutes, real attack data flows through the pipeline — parsed, geolocated, and visualized.
-                        It's not simulated. It's the internet trying to break in."
-                    </blockquote>
-
-                    <h2>Key Features</h2>
-                    <div class="feature-list">
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Real-Time Live Feed</h4>
-                            </div>
-                            <p>Failed login attempts replayed with a 5-minute delay, Web Audio API blip sounds, deduplication. Shows timestamp, username, IP, and location.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Stats Dashboard</h4>
-                            </div>
-                            <p>5 live stat cards: Total Attempts, Today's Attempts, Unique IPs, Countries, and Days of Data — all auto-refreshing.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Top Targets Carousel</h4>
-                            </div>
-                            <p>Scrolling display of the 10 most attacked usernames with attempt counts.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Embedded Grafana Panels</h4>
-                            </div>
-                            <p>World map with attack markers, daily/hourly trend lines, top countries pie chart, top IPs/usernames bar charts.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>Automated Pipeline</h4>
-                            </div>
-                            <p>Host cron runs lastb every 5 minutes, Python parses and deduplicates, enriches IPs with geolocation, and bulk inserts to PostgreSQL.</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-head">
-                                <h4>45 Automated Tests</h4>
-                            </div>
-                            <p>Parser tests, geolocation tests, and integration tests with temporary Docker PostgreSQL.</p>
-                        </div>
-                    </div>
-
-                    <h2>Architecture</h2>
-                    <div class="manifest">
-                        <pre>Internet &rarr; HTTPS (Let's Encrypt)
-  &rarr; nginx-proxy
-    &rarr; Frontend (React SPA via Nginx) :80
-    &rarr; Grafana :3000
-    &rarr; PostgreSQL :5432 (localhost only)</pre>
-                    </div>
-                    <div class="manifest">
-                        <pre>Host cron (every 5 min):
-  lastb -F &rarr; Python parser &rarr; Geolocation enrichment &rarr; PostgreSQL</pre>
-                    </div>
-
-                    <h2>Tech Stack</h2>
-                    <div class="tags">
-                        <span class="tag">Python 3</span>
-                        <span class="tag">PostgreSQL 16</span>
-                        <span class="tag">Grafana OSS</span>
-                        <span class="tag">React 18</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Vite</span>
-                        <span class="tag">Docker Compose</span>
-                        <span class="tag">Nginx</span>
-                        <span class="tag">MaxMind GeoLite2</span>
-                        <span class="tag">Oracle Cloud</span>
-                        <span class="tag">Cron</span>
-                    </div>
-
-                    <h2>Screenshots</h2>
-                    <div class="shot-grid">
-                        <figure>
-                            <button class="zoomable" data-full="assets/ssh_radar/frontpage-1.png"
-                                aria-label="Enlarge: SSH Radar - World Map View">
-                                <img src="assets/ssh_radar/frontpage-1.png" alt="SSH Radar - World Map View">
-                            </button>
-                            <figcaption>SSH Radar - World Map View</figcaption>
-                        </figure>
-                        <figure>
-                            <button class="zoomable" data-full="assets/ssh_radar/frontpage-2.png"
-                                aria-label="Enlarge: SSH Radar - Dashboard Panels">
-                                <img src="assets/ssh_radar/frontpage-2.png" alt="SSH Radar - Dashboard Panels">
-                            </button>
-                            <figcaption>SSH Radar - Dashboard Panels</figcaption>
-                        </figure>
-                    </div>
-
-                </div>
-
-                <aside class="case-aside">
-                    <div class="aside-card">
-                        <h3>$ kubectl describe project</h3>
-                        <dl>
-                            <dt>Type</dt>
-                            <dd>Personal Project</dd>
-                            <dt>Status</dt>
-                            <dd>Live &amp; Running</dd>
-                            <dt>Hosting</dt>
-                            <dd>Oracle Cloud Free Tier</dd>
-                            <dt>Stack</dt>
-                            <dd>Python, PostgreSQL, Grafana, React, Docker</dd>
-                            <dt>Data</dt>
-                            <dd>Real brute-force attack data from production server</dd>
-                            <dt>Tests</dt>
-                            <dd>45 automated tests (pytest)</dd>
-                            <dt>License</dt>
-                            <dd>MIT</dd>
-                        </dl>
-                    </div>
-                    <div class="aside-card">
-                        <h3>Project Links</h3>
-                        <ul class="link-list">
-                            <li><a href="https://ssh-radar.antonsatt.com" target="_blank" rel="noopener">Live Site
-                                    ↗</a></li>
-                            <li><a href="https://github.com/AntonSatt/SSH-Radar" target="_blank" rel="noopener">GitHub
-                                    Repository ↗</a></li>
-                        </ul>
-                    </div>
-                    <div class="aside-card">
-                        <h3>Tags</h3>
-                        <div class="tags">
-                            <span class="tag">#SSHRadar</span>
-                            <span class="tag">#Cybersecurity</span>
-                            <span class="tag">#DevOps</span>
-                            <span class="tag">#Monitoring</span>
-                            <span class="tag">#Grafana</span>
-                            <span class="tag">#OpenSource</span>
-                            <span class="tag">#Linux</span>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-
-        <footer class="footer">
-            <div class="footer-inner">
-                <p class="deploy-note statusline">
-                    <span class="led" aria-hidden="true"></span>
-                    <span>desired state: <a href="https://github.com/AntonSatt/personal-portfolio" target="_blank"
-                            rel="noopener">this repo</a> · running state: this page — deployed to my own HA K3s cluster
-                        via <a href="https://github.com/AntonSatt/personal-portfolio/blob/main/.github/workflows/deploy.yml"
-                            target="_blank" rel="noopener">GitHub Actions</a>.</span>
-                </p>
-                <p>&copy; 2026 Anton Sätterkvist. Built with code &amp; chaos.</p>
-            </div>
-        </footer>
-
-    </main>
-
-    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
-        <button class="lightbox-close" type="button">close ✕</button>
-        <img src="" alt="">
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">Real-Time Attack Monitoring</p>
+        <h1>SSH Radar</h1>
+        <p class="lead">A real-time monitoring and visualization platform that tracks failed SSH login attempts on a Linux server. Built after discovering thousands of brute-force login attempts from bots worldwide.</p>
+        <div class="actions"><a class="button" href="https://ssh-radar.antonsatt.com" target="_blank" rel="noopener">Try it</a><a href="https://github.com/AntonSatt/SSH-Radar" target="_blank" rel="noopener">See the code</a></div>
+      </div>
+      <figure>
+        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="assets/ssh_radar/frontpage-1.png" aria-label="Enlarge: SSH Radar - World Map View"><img src="assets/ssh_radar/frontpage-1.png" width="1439" height="945" alt="SSH Radar - World Map View"></button></div>
+        <figcaption>SSH Radar - World Map View</figcaption>
+      </figure>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Type</dt><dd>Personal Project, Feb 2026</dd></div>
+      <div><dt>Status</dt><dd>Live &amp; Running</dd></div>
+      <div><dt>Hosting</dt><dd>Oracle Cloud Free Tier</dd></div>
+      <div><dt>Data</dt><dd>Real brute-force attack data from production server</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <h2>Why I Built This</h2>
+    <p class="side">It started when I opened port 22 on my Oracle Cloud server and discovered thousands of brute-force login attempts from bots worldwide. Instead of just blocking them, I decided to build a full pipeline to collect, enrich with geolocation data, and visualize these attacks in real time.</p>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <blockquote class="quote">"Every 5 minutes, real attack data flows through the pipeline — parsed, geolocated, and visualized. It's not simulated. It's the internet trying to break in."</blockquote>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Key Features</h2>
+    <ul class="three">
+      <li><h3>Real-Time Live Feed</h3><p>Failed login attempts replayed with a 5-minute delay, Web Audio API blip sounds, deduplication. Shows timestamp, username, IP, and location.</p></li>
+      <li><h3>Stats Dashboard</h3><p>5 live stat cards: Total Attempts, Today's Attempts, Unique IPs, Countries, and Days of Data — all auto-refreshing.</p></li>
+      <li><h3>Top Targets Carousel</h3><p>Scrolling display of the 10 most attacked usernames with attempt counts.</p></li>
+      <li><h3>Embedded Grafana Panels</h3><p>World map with attack markers, daily/hourly trend lines, top countries pie chart, top IPs/usernames bar charts.</p></li>
+      <li><h3>Automated Pipeline</h3><p>Host cron runs lastb every 5 minutes, Python parses and deduplicates, enriches IPs with geolocation, and bulk inserts to PostgreSQL.</p></li>
+      <li><h3>45 Automated Tests</h3><p>Parser tests, geolocation tests, and integration tests with temporary Docker PostgreSQL.</p></li>
+    </ul>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="above">Architecture</h2>
+        <div>
+          <h3>Built with</h3>
+          <p class="note">Python 3, PostgreSQL 16, Grafana OSS, React 18, TypeScript, Vite, Docker Compose, Nginx, MaxMind GeoLite2, Oracle Cloud, Cron, pytest</p>
+        </div>
+      </div>
+      <pre tabindex="0"><code>Internet → HTTPS (Let's Encrypt)
+  → nginx-proxy
+    → Frontend (React SPA via Nginx) :80
+    → Grafana :3000
+    → PostgreSQL :5432 (localhost only)</code></pre>
+      <pre tabindex="0"><code>Host cron (every 5 min):
+  lastb -F → Python parser → Geolocation enrichment → PostgreSQL</code></pre>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <div class="head"><h2>Screenshots</h2><p>License: MIT</p></div>
+      <figure>
+        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="assets/ssh_radar/frontpage-2.png" aria-label="Enlarge: SSH Radar - Dashboard Panels"><img src="assets/ssh_radar/frontpage-2.png" width="1440" height="934" loading="lazy" alt="SSH Radar - Dashboard Panels"></button></div>
+        <figcaption>SSH Radar - Dashboard Panels</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>More to look at</h2><a class="go" href="projects.html">All projects</a></div>
+    <div class="cards">
+      <a class="card" href="projects.html#sky-radar"><img src="assets/sky-radar.jpg" width="900" height="506" loading="lazy" style="object-position: 30% 50%" alt=""><span>Byte Me, October 2026<strong>Sky Radar</strong></span></a>
+      <a class="card" href="fixathon.html"><img src="assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, December 2026<strong>The robot arm</strong></span></a>
+      <a class="card" href="projects.html#are-you-dead"><img src="assets/events/magasinx.jpg" width="1180" height="760" loading="lazy" style="object-position: 62% 50%" alt=""><span>1st place, July 2026<strong>Are You Dead?</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Happy at Samhall, and always up for a good conversation about DevOps, cloud, AI and security.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Say hi</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">This page runs on a small Kubernetes cluster I look after myself. The <a href="https://github.com/AntonSatt/personal-portfolio">code</a> is open.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button class="lightbox-close" type="button">Close</button>
+  <img src="" alt="">
+</div>
 </body>
-
 </html>
