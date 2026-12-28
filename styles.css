@@ -75,7 +75,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Layout */
 .wrap { max-width: 78rem; margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--section); }
-.green { --ground: var(--green); }
+.green { --ground: var(--green); --line: var(--ink); }
 .stone { --ground: var(--stone); --line: #BAC3BE; }
 .dark { --ground: var(--ink); --line: #38433D; --quiet: #CDD6D1; color: var(--paper); }
 .green, .stone, .dark { background: var(--ground); }
