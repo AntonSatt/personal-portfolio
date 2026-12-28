@@ -22,10 +22,25 @@ git switch main && git pull && ../sort-my-infra/scripts/deploy-app.sh personal-p
 It waits for the build, takes a backup, deploys and checks the public pages. New
 versions of nginx come as pull requests from Renovate and are deployed the same way.
 
+## Versions
+
+A redesign is a new version: a Git tag and a [release](https://github.com/AntonSatt/personal-portfolio/releases)
+on the commit that was deployed. Small changes get no version.
+
+After the deploy of a redesign, in this repository on `main`:
+
+```bash
+gh release create v3 --target "$(git rev-parse HEAD)" --title "v3: short name" --notes "What is new"
+```
+
 ## Go back
 
-Revert the commit that wrote the tag in the infrastructure repository. The old image
-is still in GHCR.
+- **The last change:** revert the commit that wrote the tag in the infrastructure
+  repository.
+- **A whole version:** write its commit as the image tag in the infrastructure
+  repository. `git rev-parse 'v2^{commit}'` prints it.
+
+Argo CD does the rest. The old images are still in GHCR.
 
 ## When something fails
 
