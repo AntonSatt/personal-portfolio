@@ -76,14 +76,21 @@
 
   <section class="wrap section" id="projects">
     <p class="tag">Projekt</p>
-    <div class="head"><h2>Saker jag har byggt</h2><a class="go" href="projects.html">Alla projekt</a></div>
+    <div class="head"><h2>Saker jag bygger och driver</h2><a class="go" href="projects.html">Alla projekt</a></div>
     <ul class="builds" role="list">
-      <li><a href="carbon-shift.html"><div class="pic"><img src="../assets/carbonshift/map.jpg" width="1896" height="1066" loading="lazy" alt="CarbonShifts karta över Europa med bästa platsen att flytta tolv servrar från Frankfurt till."></div><h3>CarbonShift</h3></a><p>Visar var dina servrar skulle kosta mindre och släppa ut mindre. Läser Terraform-planer, och AI-assistenter kan också använda den.</p><p>Python, FastAPI, Terraform, MCP, Kubernetes</p></li>
+      <li class="servers">
+        <div class="map">
+          <ol role="list"><li><b>Pull request</b>Varje ändring börjar i Git</li><li><b>GitHub Actions</b>Bygger och testar</li><li><b>Mitt ja</b>Och en säkerhetskopia</li><li><b>Argo CD</b>Uppdaterar klustret</li></ol>
+          <div><p>Kubernetes</p><ul role="list"><li>Den här sidan</li><li>SSH Radar</li><li>CarbonShift</li><li>Where does your app live?</li><li>Sattbot</li></ul></div>
+          <div><p>Docker</p><ul role="list"><li>GitLab</li></ul></div>
+          <div><p>Hemma, bevakar allt</p><ul role="list"><li>Prometheus</li><li>Grafana</li></ul></div>
+        </div>
+        <div><h3><a href="k3s-cluster.html">Mina egna servrar</a></h3><p>Ett Kubernetes-kluster i molnet och maskiner hemma. Klustret är beskrivet i Git, och Argo CD ser till att det stämmer. Jag sköter patchar, säkerhetskopior och övervakning, och får larm när något går ner.</p><p>Kubernetes, Argo CD, Ansible, Docker, Linux, GitLab, Prometheus, Grafana</p><a class="go" href="k3s-cluster.html">Så funkar det</a></div>
+      </li>
       <li><a href="ssh-radar.html"><div class="pic"><img src="../assets/ssh_radar/map.jpg" width="1440" height="1038" loading="lazy" style="object-position: 50% 0" alt="SSH Radar: 2 051 823 inloggningsförsök från 140 länder, och en världskarta över var de kommer ifrån."></div><h3>SSH Radar</h3></a><p>Bottar försöker logga in på min server dygnet runt: två miljoner försök på ett halvår, från 140 länder, live på en karta.</p><p>Python, PostgreSQL, Grafana, React</p></li>
+      <li><a href="carbon-shift.html"><div class="pic"><img src="../assets/carbonshift/map.jpg" width="1896" height="1066" loading="lazy" alt="CarbonShifts karta över Europa med bästa platsen att flytta tolv servrar från Frankfurt till."></div><h3>CarbonShift</h3></a><p>Visar var dina servrar skulle kosta mindre och släppa ut mindre. Läser Terraform-planer, och AI-assistenter kan också använda den.</p><p>Python, FastAPI, Terraform, MCP, Kubernetes</p></li>
       <li><a href="fixathon.html"><div class="pic"><img src="../assets/fixathon/arm-camera.jpg" width="1100" height="704" loading="lazy" style="object-position: 50% 0" alt="Armkamerans vy: en mobil märkt NO, plast och metall märkta PICK."></div><h3>Robotarmen</h3></a><p>Tittar innan den tar, och säger nej till mobiler. Byggd på två dagar med Team Chaos.</p><p>Python, LeRobot, OpenCLIP, OpenCV</p></li>
-      <li><a href="https://wdyal.antonsatt.com"><div class="pic"><img src="../assets/where-does-your-app-live.png" width="1280" height="720" loading="lazy" alt="Where does your app live, med ett fält där man klistrar in en domän."></div><h3>Where does your app live?</h3></a><p>Klistra in en domän och se vem som faktiskt äger servrarna bakom den.</p><p>Python, DNS, Kubernetes, Postgres</p></li>
     </ul>
-    <p class="runs">Allt utom robotarmen körs på <a href="k3s-cluster.html">mitt eget Kubernetes-kluster</a>.</p>
   </section>
 
   <section class="dark section" id="events"><div class="wrap split team">

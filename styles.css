@@ -270,15 +270,28 @@ h2 + .side { margin-top: 1rem; }
 .three li { border-top: 2px solid var(--ink); padding-top: 1.125rem; }
 .three p { margin-top: .625rem; color: var(--quiet); }
 
-/* Projects, each with a picture of the thing itself */
-.builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem); list-style: none; }
-.builds a { display: block; text-decoration: none; }
-.builds a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+/* Projects: my own servers with a drawing first, then three with a picture of the thing itself */
+.builds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.25rem, 2.5vw, 2rem); list-style: none; }
+.builds > li > a:first-child { display: block; text-decoration: none; }
+.builds h3 a { text-decoration: none; }
+.builds :is(a:hover h3, h3 a:hover) { text-decoration: underline; text-underline-offset: .2em; }
 .builds .pic { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); }
 .builds h3 { margin-top: 1.125rem; }
 .builds p { margin-top: .5rem; }
 .builds p + p { font-size: .9375rem; color: var(--quiet); }
-.runs { margin-top: 2.5rem; }
+.servers { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 3vw, 3rem); align-items: center; }
+.servers h3 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; margin-top: 0; }
+.servers .go { margin-top: 1.5rem; }
+.map { display: grid; grid-template-columns: 3fr 1fr 1.6fr; gap: 1.25rem .75rem; padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--ink); color: var(--paper); font-size: .9375rem; line-height: 1.4; }
+.map :is(ol, ul) { list-style: none; }
+.map ol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
+.map ol li { position: relative; padding: .875rem 1rem; border: 1px solid #38433D; color: #CDD6D1; }
+.map ol li + li::before { content: "→"; position: absolute; right: 100%; top: 50%; width: 1.75rem; translate: 0 -50%; text-align: center; color: var(--green); }
+.map b { display: block; color: var(--paper); font-weight: 600; }
+.map div { padding: .875rem 1rem 1rem; border: 1px solid var(--green); }
+.map p { color: var(--green); font-weight: 600; }
+.map ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.map ul li { padding: .25rem .625rem; background: #1D2622; }
 
 /* Hackathons */
 .team { align-items: center; }
@@ -293,7 +306,9 @@ h2 + .side { margin-top: 1rem; }
 @media (max-width: 56rem) {
   .hero, .latest, .three, .builds { grid-template-columns: minmax(0, 1fr); }
   .photos { justify-self: start; }
-  .builds li { max-width: 34rem; }
+  .builds > li { max-width: 34rem; }
+  .servers { grid-template-columns: minmax(0, 1fr); }
+  .builds > .servers { max-width: none; }
   .office .pic { aspect-ratio: 3 / 2; }
   .hero .portrait { justify-self: start; }
   .hero figure { max-width: 34rem; } /* no picture larger than its own size */
@@ -307,6 +322,10 @@ h2 + .side { margin-top: 1rem; }
 @media (max-width: 44rem) {
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card { aspect-ratio: 1; max-width: 34rem; }
+}
+@media (max-width: 40rem) {
+  .map, .map ol { grid-template-columns: minmax(0, 1fr); }
+  .map ol li + li::before { content: "↓"; right: auto; left: 0; top: auto; bottom: 100%; width: 100%; height: 1.75rem; translate: none; line-height: 1.75rem; }
 }
 @media (max-width: 30rem) {
   .dates li { grid-template-columns: 5rem minmax(0, 1fr); }
