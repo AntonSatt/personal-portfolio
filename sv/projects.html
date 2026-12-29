@@ -45,7 +45,7 @@
   <div class="green page-head">
     <div class="wrap">
       <h1>Projekt</h1>
-      <p class="lead">De jag helst visar först, sedan resten som en lista. En del är jobb, en del är skola och mycket är hackathon med vänner.</p>
+      <p class="lead">De större först, med det nyaste överst, sedan resten som en lista. En del är jobb, en del är skola och mycket är hackathon med vänner.</p>
       <div class="workload-filters" role="group" aria-label="Filtrera projekt" hidden>
         <button type="button" data-filter="all" aria-pressed="true">Alla</button>
         <button type="button" data-filter="work" aria-pressed="false">Jobbet</button>
@@ -86,19 +86,6 @@
           </div>
         </div>
       </article>
-      <article class="workload" data-tags="work" id="self-service-platform">
-        <div class="shot"><img src="../assets/self-service-platform.jpg" width="1280" height="720" loading="lazy" alt="OpenTofu-loggan"></div>
-        <div class="workload-text">
-          <h2 id="title-self-service-platform">Självbetjäningsplattform</h2>
-          <p class="meta">Sedan jun 2026<br>I produktion, Samhall AB</p>
-          <p><strong>Intern utvecklarplattform.</strong> Jag designade och byggde ett självbetjäningsflöde där ett team beställer ett system och efter ett godkännande får ett repo med standarder och en säker driftmiljö i Azure. Team kan också beställa genom en AI-agent: modellen sköter samtalet, förutsägbar kod gör ändringen. I produktion sedan september och används av flera team.</p>
-          <p class="tech">Azure, OpenTofu, GitHub Actions, OIDC, Python, AI-agenter</p>
-          <div class="workload-links">
-            <a class="more" href="platform-work.html" aria-describedby="title-self-service-platform">Läs mer</a>
-            <span>Internt på Samhall</span>
-          </div>
-        </div>
-      </article>
       <article class="workload" data-tags="side" id="where-does-your-app-live">
         <a class="shot" href="https://github.com/AntonSatt/where-does-your-app-live" target="_blank" rel="noopener" aria-label="Where does your app live? på GitHub"><img src="../assets/where-does-your-app-live.png" width="1280" height="720" loading="lazy" alt="Where does your app live? Klistra in en domän och se vem som äger servrarna bakom den"></a>
         <div class="workload-text">
@@ -109,30 +96,6 @@
           <div class="workload-links">
             <a class="more" href="https://wdyal.antonsatt.com" target="_blank" rel="noopener" aria-describedby="title-where-does-your-app-live">Testa live</a>
             <a class="more" href="https://github.com/AntonSatt/where-does-your-app-live" target="_blank" rel="noopener" aria-describedby="title-where-does-your-app-live">Kod</a>
-          </div>
-        </div>
-      </article>
-      <article class="workload" data-tags="hackathon podium" id="are-you-dead">
-        <button class="shot zoomable" type="button" data-full="../assets/are-you-dead-win.jpg" aria-label="Förstora: vinnarlaget på MagasinX"><img src="../assets/are-you-dead-win.jpg" width="1600" height="1205" loading="lazy" alt="Anton och hans lag med priset efter vinsten i Arduino-tävlingen på MagasinX"></button>
-        <div class="workload-text">
-          <h2 id="title-are-you-dead">Are You Dead?</h2>
-          <p class="meta">Jul 2026<br>1:a plats, Arduino-tävlingen på MagasinX</p>
-          <p><strong>Vinst på hårdvaruhackathon.</strong> Ett dödmansgrepp där lägenhetens eget wifi märker om du lever. Två ESP32-S3-kort läser wifi-signalen (CSI), en Arduino UNO Q är hjärna och kör MQTT, och efter en minut utan livstecken skickar den ett sms. Vann Arduino-tävlingen på hårdvaruhackathonet MagasinX, och priset var Arduino UNO Q-kort.</p>
-          <p class="tech">ESP32-S3, Arduino UNO Q, wifi-CSI, MQTT, Python</p>
-          <div class="workload-links">
-            <a class="more" href="https://github.com/AntonSatt/echo-atech/tree/main/areyoudead" target="_blank" rel="noopener" aria-describedby="title-are-you-dead">Kod</a>
-          </div>
-        </div>
-      </article>
-      <article class="workload" data-tags="side">
-        <a class="shot" href="k3s-cluster.html" aria-label="Läs mer om Kubernetes-klustret"><img src="../assets/k3s-services.jpg" width="1280" height="776" loading="lazy" alt="Fyra av sidorna som körs på klustret"></a>
-        <div class="workload-text">
-          <h2 id="title-k3s-kubernetes-cluster"><a href="k3s-cluster.html">Kubernetes-kluster med K3s</a></h2>
-          <p class="meta">Sedan mar 2026<br>I drift</p>
-          <p><strong>Eget projekt.</strong> Klustret som den här sidan körs på. Sju utspridda servrar blev ett K3s-kluster, med GitOps genom Argo CD, automatiska certifikat och Ansible.</p>
-          <p class="tech">K3s, Argo CD, Ansible, GitOps</p>
-          <div class="workload-links">
-            <a class="more" href="k3s-cluster.html" aria-describedby="title-k3s-kubernetes-cluster">Läs mer</a>
           </div>
         </div>
       </article>
@@ -149,6 +112,31 @@
           </div>
         </div>
       </article>
+      <article class="workload" data-tags="hackathon podium" id="are-you-dead">
+        <button class="shot zoomable" type="button" data-full="../assets/are-you-dead-win.jpg" aria-label="Förstora: vinnarlaget på MagasinX"><img src="../assets/are-you-dead-win.jpg" width="1600" height="1205" loading="lazy" alt="Anton och hans lag med priset efter vinsten i Arduino-tävlingen på MagasinX"></button>
+        <div class="workload-text">
+          <h2 id="title-are-you-dead">Are You Dead?</h2>
+          <p class="meta">Jul 2026<br>1:a plats, Arduino-tävlingen på MagasinX</p>
+          <p><strong>Vinst på hårdvaruhackathon.</strong> Ett dödmansgrepp där lägenhetens eget wifi märker om du lever. Två ESP32-S3-kort läser wifi-signalen (CSI), en Arduino UNO Q är hjärna och kör MQTT, och efter en minut utan livstecken skickar den ett sms. Vann Arduino-tävlingen på hårdvaruhackathonet MagasinX, och priset var Arduino UNO Q-kort.</p>
+          <p class="tech">ESP32-S3, Arduino UNO Q, wifi-CSI, MQTT, Python</p>
+          <div class="workload-links">
+            <a class="more" href="https://github.com/AntonSatt/echo-atech/tree/main/areyoudead" target="_blank" rel="noopener" aria-describedby="title-are-you-dead">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="work" id="self-service-platform">
+        <div class="shot"><img src="../assets/self-service-platform.jpg" width="1280" height="720" loading="lazy" alt="OpenTofu-loggan"></div>
+        <div class="workload-text">
+          <h2 id="title-self-service-platform">Självbetjäningsplattform</h2>
+          <p class="meta">Sedan jun 2026<br>I produktion, Samhall AB</p>
+          <p><strong>Intern utvecklarplattform.</strong> Jag designade och byggde ett självbetjäningsflöde där ett team beställer ett system och efter ett godkännande får ett repo med standarder och en säker driftmiljö i Azure. Team kan också beställa genom en AI-agent: modellen sköter samtalet, förutsägbar kod gör ändringen. I produktion sedan september och används av flera team.</p>
+          <p class="tech">Azure, OpenTofu, GitHub Actions, OIDC, Python, AI-agenter</p>
+          <div class="workload-links">
+            <a class="more" href="platform-work.html" aria-describedby="title-self-service-platform">Läs mer</a>
+            <span>Internt på Samhall</span>
+          </div>
+        </div>
+      </article>
       <article class="workload" data-tags="school">
         <a class="shot" href="mallo.html" aria-label="Läs mer om Mallo"><picture><source srcset="../assets/mallo/mallo-still.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/mallo/mallo-wave.webp" width="720" height="405" loading="lazy" alt="Mallo, community-plattform från Chas Challenge 2026"></picture></a>
         <div class="workload-text">
@@ -158,6 +146,32 @@
           <p class="tech">Kubernetes, GitLab CI, Helm, övervakning</p>
           <div class="workload-links">
             <a class="more" href="mallo.html" aria-describedby="title-mallo">Läs mer</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="side">
+        <a class="shot" href="k3s-cluster.html" aria-label="Läs mer om Kubernetes-klustret"><img src="../assets/k3s-services.jpg" width="1280" height="776" loading="lazy" alt="Fyra av sidorna som körs på klustret"></a>
+        <div class="workload-text">
+          <h2 id="title-k3s-kubernetes-cluster"><a href="k3s-cluster.html">Kubernetes-kluster med K3s</a></h2>
+          <p class="meta">Sedan mar 2026<br>I drift</p>
+          <p><strong>Eget projekt.</strong> Klustret som den här sidan körs på. Sju utspridda servrar blev ett K3s-kluster, med GitOps genom Argo CD, automatiska certifikat och Ansible.</p>
+          <p class="tech">K3s, Argo CD, Ansible, GitOps</p>
+          <div class="workload-links">
+            <a class="more" href="k3s-cluster.html" aria-describedby="title-k3s-kubernetes-cluster">Läs mer</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload workload--large" data-tags="side" id="ssh-radar">
+        <a class="shot" href="ssh-radar.html" aria-label="Läs mer om SSH Radar"><img src="../assets/ssh_radar/map.jpg" width="1440" height="1038" loading="lazy" style="object-position: 50% 0" alt="SSH Radar: 2 051 823 inloggningsförsök från 140 länder, och en världskarta över var de kommer ifrån."></a>
+        <div class="workload-text">
+          <h2 id="title-ssh-radar"><a href="ssh-radar.html">SSH Radar</a></h2>
+          <p class="meta">Feb 2026<br>I drift, öppen källkod</p>
+          <p><strong>Internet som försöker bryta sig in.</strong> Jag öppnade port 22 på en server och hittade tusentals inloggningsförsök från bottar. Nu samlar en kedja in dem, tar reda på var de kommer ifrån och ritar ut dem på en karta. Andra halvåret 2026 räknade den till mer än två miljoner försök från 140 länder.</p>
+          <p class="tech">Python, PostgreSQL, Grafana, React, K3s</p>
+          <div class="workload-links">
+            <a class="more" href="ssh-radar.html" aria-describedby="title-ssh-radar">Läs mer</a>
+            <a class="more" href="https://ssh-radar.antonsatt.com" target="_blank" rel="noopener" aria-describedby="title-ssh-radar">Testa live</a>
+            <a class="more" href="https://github.com/AntonSatt/SSH-Radar" target="_blank" rel="noopener" aria-describedby="title-ssh-radar">Kod</a>
           </div>
         </div>
       </article>
@@ -175,7 +189,6 @@
         <li data-tags="hackathon" id="doom-meme-edition"><span>Apr 2026</span><p><b><a href="https://www.youtube.com/watch?v=XC7VqmSKQOw" target="_blank" rel="noopener">DOOM Meme Edition</a></b>, ett skjutspel i webbläsaren med memes på väggarna</p></li>
         <li data-tags="side"><span>Mar 2026</span><p><b><a href="gitlab.html">Egen GitLab</a></b>, i drift på en molnserver</p></li>
         <li data-tags="side"><span>Mar 2026</span><p><b><a href="https://github.com/AntonSatt/are-we-up" target="_blank" rel="noopener">Are We Up</a></b>, övervakning du kör själv</p></li>
-        <li data-tags="side"><span>Feb 2026</span><p><b><a href="ssh-radar.html">SSH Radar</a></b>, misslyckade SSH-inloggningar på en server, i realtid</p></li>
         <li data-tags="hackathon"><span>Jan 2026</span><p><b><a href="chas-hack.html">Chas Hack</a></b>, medarrangör för det första studenthackathonet på Chas Academy</p></li>
         <li data-tags="hackathon podium"><span>Nov 2025</span><p><b><a href="carbon-shift.html#hackathon">CarbonShift, hackathonet</a></b>, 1:a plats hos AWS, HiQ och Grafana</p></li>
         <li data-tags="hackathon podium"><span>Okt 2025</span><p><b><a href="https://www.youtube.com/watch?v=1GaqWt-A5fk" target="_blank" rel="noopener">Theodor</a></b>, en AI som hjälper nyanställda att komma igång, 3:e plats på AWS kontor</p></li>

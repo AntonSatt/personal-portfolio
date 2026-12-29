@@ -79,9 +79,11 @@
     <div class="head"><h2>Things I've built</h2><a class="go" href="projects.html">All projects</a></div>
     <ul class="builds" role="list">
       <li><a href="carbon-shift.html"><div class="pic"><img src="assets/carbonshift/map.jpg" width="1896" height="1066" loading="lazy" alt="CarbonShift map of Europe with the best place to move twelve servers from Frankfurt."></div><h3>CarbonShift</h3></a><p>Shows where your servers would cost less and emit less. Reads Terraform plans, and AI assistants can use it too.</p><p>Python, FastAPI, Terraform, MCP, Kubernetes</p></li>
-      <li><a href="https://wdyal.antonsatt.com"><div class="pic"><img src="assets/where-does-your-app-live.png" width="1280" height="720" loading="lazy" alt="Where does your app live, with a field to paste a domain in."></div><h3>Where does your app live?</h3></a><p>Paste a domain and see who really owns the servers behind it.</p><p>Python, DNS, Kubernetes, Postgres</p></li>
+      <li><a href="ssh-radar.html"><div class="pic"><img src="assets/ssh_radar/map.jpg" width="1440" height="1038" loading="lazy" style="object-position: 50% 0" alt="SSH Radar: 2,051,823 login attempts from 140 countries, and a world map of where they come from."></div><h3>SSH Radar</h3></a><p>Bots try to log in to my server around the clock: two million attempts in six months, from 140 countries, live on a map.</p><p>Python, PostgreSQL, Grafana, React</p></li>
       <li><a href="fixathon.html"><div class="pic"><img src="assets/fixathon/arm-camera.jpg" width="1100" height="704" loading="lazy" style="object-position: 50% 0" alt="The arm camera's view: a phone marked NO, plastic and metal marked PICK."></div><h3>The robot arm</h3></a><p>Looks before it grabs, and says no to phones. Built in two days with Team Chaos.</p><p>Python, LeRobot, OpenCLIP, OpenCV</p></li>
+      <li><a href="https://wdyal.antonsatt.com"><div class="pic"><img src="assets/where-does-your-app-live.png" width="1280" height="720" loading="lazy" alt="Where does your app live, with a field to paste a domain in."></div><h3>Where does your app live?</h3></a><p>Paste a domain and see who really owns the servers behind it.</p><p>Python, DNS, Kubernetes, Postgres</p></li>
     </ul>
+    <p class="runs">Everything except the robot arm runs on <a href="k3s-cluster.html">my own Kubernetes cluster</a>.</p>
   </section>
 
   <section class="dark section" id="events"><div class="wrap split team">
@@ -97,7 +99,10 @@
       </ol>
       <a class="go" href="about.html#events">All events and photos</a>
     </div>
-    <figure><div class="pic"><img src="assets/events/team-trophy.jpg" width="1200" height="1748" loading="lazy" style="object-position: 50% 51%" alt="Team Chaos with the trophy after winning with CarbonShift."></div><figcaption>Team Chaos, November 2025</figcaption></figure>
+    <div class="photos">
+      <figure><img src="assets/events/grafana-stage.jpg" width="1200" height="705" loading="lazy" alt="The final of the Grafana hackathon, with the trophy, November 2025."><figcaption>Winning with CarbonShift, November 2025</figcaption></figure>
+      <figure><img src="assets/events/chas-challenge-team.jpg" width="1200" height="900" loading="lazy" alt="Anton kneeling in front of Team Mallo, who hold up Chas Challenge 2026 T-shirts."><figcaption>Chas Challenge final, June 2026</figcaption></figure>
+    </div>
   </div></section>
 </main>
 

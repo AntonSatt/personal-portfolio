@@ -299,19 +299,19 @@ h2 + .side { margin-top: 1rem; }
 .cells a:hover { background: var(--green); }
 .cells a:hover p { color: var(--ink); }
 
-/* Three projects, each with a picture of the thing itself */
-.builds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem); list-style: none; }
+/* Projects, each with a picture of the thing itself */
+.builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem); list-style: none; }
 .builds a { display: block; text-decoration: none; }
 .builds a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
 .builds .pic { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); }
 .builds h3 { margin-top: 1.125rem; }
 .builds p { margin-top: .5rem; }
 .builds p + p { font-size: .9375rem; color: var(--quiet); }
+.runs { margin-top: 2.5rem; }
 
 /* Hackathons */
 .team { align-items: center; }
-.team figure { width: 100%; max-width: 27rem; justify-self: end; }
-.team .pic { aspect-ratio: 4 / 5; }
+.photos { width: 100%; max-width: 30rem; justify-self: end; display: grid; gap: 1.5rem; }
 .team .go { margin-top: 2rem; }
 
 /* Contact */
@@ -321,7 +321,7 @@ h2 + .side { margin-top: 1rem; }
 
 @media (max-width: 56rem) {
   .hero, .latest, .three, .places, .builds { grid-template-columns: minmax(0, 1fr); }
-  .team figure { justify-self: start; }
+  .photos { justify-self: start; }
   .builds li { max-width: 34rem; }
   .office .pic { aspect-ratio: 3 / 2; }
   .hero .portrait { justify-self: start; }
