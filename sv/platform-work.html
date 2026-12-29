@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plattformsarbete på Samhall, Anton Sätterkvist</title>
+  <meta name="description" content="Hur Anton Sätterkvist bygger och driver en intern utvecklarplattform på Samhall AB: självbetjäning i Azure, en utvecklarportal i Backstage och AI-agenter som kontrolleras.">
+  <link rel="canonical" href="https://antonsatt.com/sv/platform-work.html">
+  <link rel="alternate" hreflang="en" href="https://antonsatt.com/platform-work.html">
+  <link rel="alternate" hreflang="sv" href="https://antonsatt.com/sv/platform-work.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Plattformsarbete på Samhall, Anton Sätterkvist">
+  <meta property="og:description" content="Hur Anton Sätterkvist bygger och driver en intern utvecklarplattform på Samhall AB: självbetjäning i Azure, en utvecklarportal i Backstage och AI-agenter som kontrolleras.">
+  <meta property="og:url" content="https://antonsatt.com/sv/platform-work.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Huvudmeny">
+    <ul>
+      <li><a href="about.html">Om mig</a></li>
+      <li><a href="index.html#work" aria-current="page">Jobbet</a></li>
+      <li><a href="index.html#events">Event</a></li>
+      <li><a href="index.html#photos">Bilder</a></li>
+      <li><a href="projects.html">Projekt</a></li>
+      <li><a href="index.html#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="lang" href="../platform-work.html" hreflang="en" lang="en"><img src="../assets/flags/en.svg" width="24" height="15" alt="">English</a>
+</header>
+
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">En intern utvecklarplattform, byggd och driven inifrån</p>
+        <h1>Plattforms&shy;arbete på Samhall AB</h1>
+        <p class="lead">Samhall är ett statligt bolag med mer än 20&nbsp;000 anställda. Sedan juni 2026 bygger och driver jag den interna utvecklarplattformen på Azure och GitHub. Det här är den längre versionen: vad plattformen gör, idéerna den bygger på och vilka delar som är mina.</p>
+        <p class="note">Koden och systemen tillhör Samhall, så här finns ingen kod, inga skärmbilder och inga systemnamn. Det jag kan berätta är hur det fungerar i stora drag och hur vi har tänkt.</p>
+        <div class="actions"><a class="button" href="projects.html">Alla projekt</a><a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank" rel="noopener">Mergad rättning i guardrails-md</a></div>
+      </div>
+      <ol class="dates" role="list">
+        <li><b>Beställ</b><p>Ett team fyller i ett formulär, eller berättar för en AI-agent vad de behöver.</p></li>
+        <li><b>Godkänn</b><p>Beställningen blir en ändring som en människa läser och godkänner. Innan dess byggs ingenting.</p></li>
+        <li><b>Klart</b><p>Ungefär sju minuter senare finns ett repo med våra standarder och en säker miljö i Azure.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Roll</dt><dd>DevOps-systemutvecklare</dd></div>
+      <div><dt>Status</dt><dd>I drift, sedan jun 2026</dd></div>
+      <div><dt>Ansvarar för</dt><dd>Självbetjäningen och utvecklarportalen</dd></div>
+      <div><dt>Levererat</dt><dd>290+ mergade PR:ar, 75+ granskningar</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <h2>Vad plattformen gör</h2>
+    <div>
+      <p class="side">Ett team som behöver ett nytt system lägger en beställning, i ett formulär eller i en chatt med en AI-agent. Efter ett godkännande skapar plattformen ett repo med våra standarder och en säker miljö i Azure: identitet, nätverk, behörigheter, ett valv för hemligheter och en plats att köra containrar. Samma flöde ändrar ett system senare, ansluter repon som redan finns och tar ned ett system när det inte behövs längre.</p>
+      <p class="side">I dag går <strong>26 system</strong> genom plattformen, två har varit i produktion sedan september och flera team beställer utan att blanda in mig. Ett nytt system är klart på ungefär <strong>sju minuter</strong>.</p>
+    </div>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <h2 class="above">Månad för månad</h2>
+      <div class="split">
+        <ol class="dates" role="list">
+          <li><span>Löpande</span><div><p><b>Utvecklare beställer infrastruktur i ett samtal.</b> En AI-agent ställer frågorna och testad kod gör ändringen, så inget hänger på att modellen får alla detaljer rätt.</p><p class="meta">Claude Code, Agent Skills, Python</p></div></li>
+          <li><span>Nov 2026</span><div><p><b>Visade utvecklarportalen för hela teknikavdelningen.</b> Ungefär hundra system med ägare och dokumentation bredvid koden.</p><p class="meta">Backstage, TypeScript, Entra ID, TechDocs</p></div></li>
+          <li><span>Nov 2026</span><div><p><b>Inloggning till en ny tjänst på en dag,</b> från önskemål till en testmiljö i drift.</p><p class="meta">Keycloak, Entra ID, OIDC</p></div></li>
+        </ol>
+        <ol class="dates" role="list">
+          <li><span>Okt 2026</span><div><p><b>En mergad rättning i öppen källkod.</b> När jag utvärderade AI-agenter för kodning hittade och rättade jag ett paketeringsfel i ett verktyg som gör agenter säkrare. <a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank" rel="noopener">Pull requesten</a></p><p class="meta">TypeScript, OpenCode, npm</p></div></li>
+          <li><span>Sep 2026</span><div><p><b>Självbetjäningen i produktion.</b> De två första systemen gick live genom flödet. I dag går 26 system genom det.</p><p class="meta">Azure, OpenTofu, Bicep, GitHub Actions, OIDC</p></div></li>
+          <li><span>Jul 2026</span><div><p><b>Startade utvecklarportalen från noll</b> och öppnade den första av vad som nu är 290+ mergade pull requests i 27 repon.</p><p class="meta">Backstage, GitHub</p></div></li>
+          <li><span>Jun 2026</span><p><b>Började i plattformsteamet</b> på Samhall AB som DevOps-systemutvecklare.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <h2>Idéerna den bygger på</h2>
+      <ul class="three">
+        <li><h3>Git säger hur det ska se ut</h3><p>Varje system beskrivs i Git som det ska se ut. En motor jämför det med vad som faktiskt finns i Azure och GitHub och rättar skillnaden, samma princip som Kubernetes och Argo CD bygger på. Har inget ändrats så händer inget, så det är alltid säkert att köra igen.</p></li>
+        <li><h3>Inget byggs utan ett ja</h3><p>En beställning blir en pull request, och inget byggs förrän en människa har godkänt den. Historiken över vem som bad om vad, och vem som sa ja, får vi på köpet.</p></li>
+        <li><h3>Inga sparade hemligheter i pipelines</h3><p>Pipelines loggar in i Azure med kortlivade OIDC-tokens och hanterade identiteter i stället för nycklar som sparats i CI-inställningarna. Det finns inget långlivat som kan läcka eller behöver bytas.</p></li>
+        <li><h3>Standarder inbyggda, inte nedskrivna</h3><p>Ett nytt repo börjar med organisationens standarder på plats, så det rätta sättet är också det enkla. Kostnadstaggar följer med, så att kostnaden per team och system syns.</p></li>
+        <li><h3>Dokumentation som kod</h3><p>Dokumentationen ligger bredvid koden i Markdown och syns i utvecklarportalen, där varje komponent har en ägare. Är den fel rättas den med en pull request som allt annat.</p></li>
+        <li><h3>AI som kontrolleras</h3><p>I första versionen av beställningsagenten fick modellen skriva ändringen själv. I testerna tappade den värden, så nu är jobbet uppdelat med flit: modellen pratar, testad kod gör jobbet. Jag använder Claude Code varje dag, och vanan är densamma överallt: låt agenten jobba, kontrollera sedan.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <h2>Utvecklarportalen</h2>
+    <p class="side">Jag satte upp Backstage från noll i juli 2026 och är teknisk förvaltare. Där finns en katalog med ungefär hundra system och integrationer, med ägare och dokumentation som kod. Användare och team kommer från Entra ID och ägarskapet från GitHub. Den har varit i test sedan november, då jag visade den live för hela teknikavdelningen.</p>
+  </section>
+
+  <section class="green section">
+    <div class="wrap split">
+      <div>
+        <h2>Min del</h2>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="side">Jag gjorde planen, designade självbetjäningsflödet och skrev det mesta av koden. Designen av Azure-miljöerna kommer från en kollega, och nätverk och brandvägg hör till infrastrukturteamet. Sedan min första pull request i juli 2026 har jag mergat <strong>290+</strong> i 27 repon och granskat <strong>75+</strong> från andra, en del av dem öppnade av plattformen själv.</p>
+        <p class="side">I dag är jag teknisk förvaltare av självbetjäningen och utvecklarportalen, så jag ansvarar för att de fungerar och för hur de ska utvecklas.</p>
+        <p class="note"><strong>Byggt med</strong> Azure, OpenTofu, Bicep, GitHub Actions, OIDC, Python, Backstage, TypeScript, Entra ID, Keycloak, Claude Code</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>Mer att titta på</h2><a class="go" href="projects.html">Alla projekt</a></div>
+    <div class="cards">
+      <a class="card" href="fixathon.html"><img src="../assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, december 2026<strong>Robotarmen</strong></span></a>
+      <a class="card" href="carbon-shift.html"><img src="../assets/events/carbonshift-stage.jpg" width="490" height="556" loading="lazy" style="object-position: 60% 30%" alt=""><span>1:a plats, november 2025<strong>CarbonShift</strong></span></a>
+      <a class="card" href="projects.html#are-you-dead"><img src="../assets/events/magasinx.jpg" width="1180" height="760" loading="lazy" style="object-position: 62% 50%" alt=""><span>1:a plats, juli 2026<strong>Are You Dead?</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Jag tar gärna ett snack om DevOps, moln, AI och säkerhet.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Säg hej</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">Den här sidan körs på ett litet Kubernetes-kluster som jag sköter själv. <a href="https://github.com/AntonSatt/personal-portfolio">Koden</a> är öppen.</p>
+  </div>
+</footer>
+</body>
+</html>

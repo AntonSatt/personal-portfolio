@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>En robotarm som tittar innan den tar, Anton Sätterkvist</title>
+  <meta name="description" content="Team Chaos på Norrskens Fixathon 2026: en robotarm av typen SO-101 som känner igen plast, metall och elektronik med OpenCLIP, sorterar plasten och skakar på huvudet åt elektronik, helt utan internet.">
+  <link rel="canonical" href="https://antonsatt.com/sv/fixathon.html">
+  <link rel="alternate" hreflang="en" href="https://antonsatt.com/fixathon.html">
+  <link rel="alternate" hreflang="sv" href="https://antonsatt.com/sv/fixathon.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="En robotarm som tittar innan den tar, Anton Sätterkvist">
+  <meta property="og:description" content="Team Chaos på Norrskens Fixathon 2026: en robotarm av typen SO-101 som känner igen plast, metall och elektronik med OpenCLIP, sorterar plasten och skakar på huvudet åt elektronik, helt utan internet.">
+  <meta property="og:url" content="https://antonsatt.com/sv/fixathon.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/fixathon/arm-camera.jpg">
+  <meta property="og:image:width" content="1100">
+  <meta property="og:image:height" content="704">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Huvudmeny">
+    <ul>
+      <li><a href="about.html">Om mig</a></li>
+      <li><a href="index.html#work">Jobbet</a></li>
+      <li><a href="index.html#events">Event</a></li>
+      <li><a href="index.html#photos">Bilder</a></li>
+      <li><a href="projects.html" aria-current="page">Projekt</a></li>
+      <li><a href="index.html#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="lang" href="../fixathon.html" hreflang="en" lang="en"><img src="../assets/flags/en.svg" width="24" height="15" alt="">English</a>
+</header>
+
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">Team Chaos på Norrskens Fixathon, spåret Physical AI</p>
+        <h1>En robotarm som tittar innan den tar</h1>
+        <p class="lead">Den 4 och 5 december 2026 var Theo, Victoria och jag på Fixathon hos Norrsken i Stockholm och lärde en robotarm att sortera återvinning. Den tittar på bordet, avgör om varje sak är plast, metall eller elektronik, plockar upp plasten och släpper den i lådan. Elektroniken får ligga kvar, och armen skakar på "huvudet".</p>
+        <div class="actions"><a class="button" href="#demo">Se demon</a><a href="projects.html">Alla projekt</a></div>
+      </div>
+      <figure>
+        <div class="pic media">
+          <video src="../assets/fixathon/outside-view.mp4" poster="../assets/fixathon/outside-view-poster.jpg" width="396" height="704" muted loop playsinline controls preload="none" aria-label="Armen plockar upp en plastbit och släpper den i en låda"></video>
+        </div>
+        <figcaption>Utifrån: titta, ta, släpp i lådan</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Event</dt><dd>Norrsken Fixathon Stockholm</dd></div>
+      <div><dt>När</dt><dd>4-5 december 2026</dd></div>
+      <div><dt>Spår</dt><dd>Physical AI, Robots for Good, låt en agent styra</dd></div>
+      <div><dt>Resultat</dt><dd>Inlämnat, väntar på juryn</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <h2>Problemet</h2>
+    <p class="side">Ett enda felsorterat föremål kan förstöra en hel omgång återvinning. Sorteringen hänger fortfarande på att folk gör den för hand, och batterier gömda i elektronik som hamnar i fel tunna är en växande orsak till bränder på återvinningsanläggningar. Stora optiska sorterare finns, men de är byggda för stora anläggningar och transportband. En liten arm måste både känna igen materialet och greppa former som aldrig ser likadana ut två gånger.</p>
+  </section>
+
+  <section class="dark section" id="demo">
+    <figure class="wrap">
+      <video src="../assets/fixathon/team-chaos-demo.mp4" poster="../assets/fixathon/team-chaos-demo-poster.jpg" width="1280" height="720" controls playsinline preload="none"></video>
+      <figcaption>Demovideon, klippt av Victoria. Ingen styr armen: den kör på egen hand.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <h2>Vad vi byggde</h2>
+      <ul class="three">
+        <li><h3>Armen</h3><p>En SO-101, en arm med öppen källkod, med en kamera på gripklon, styrd genom Hugging Faces LeRobot.</p></li>
+        <li><h3>Se</h3><p>Armen jämför bordet med ett foto av det tomt för att hitta sakerna, och OpenCLIP märker varje sak som plast, metall eller elektronik och anger hur säker den är i procent. Zero-shot, alltså inga träningsbilder alls.</p></li>
+        <li><h3>Bestämma</h3><p>Plast och metall märks för att plockas. Elektronik får ett nej.</p></li>
+        <li><h3>Sikta</h3><p>Kryss på pappret gör om pixlar till centimeter, och invers kinematik gör om centimeter till ledvinklar.</p></li>
+        <li><h3>Köra</h3><p>Allt på en laptop bredvid armen, utan internet.</p></li>
+        <li><h3>Byggt med</h3><p>Python, LeRobot, SO-101, OpenCLIP, OpenCV, ikpy, Claude Code</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="above">Genom armens egna ögon</h2>
+    <div class="split split--middle">
+      <figure>
+        <div class="media">
+          <video src="../assets/fixathon/arm-camera.mp4" poster="../assets/fixathon/arm-camera-poster.jpg" width="916" height="704" muted loop playsinline controls preload="none" aria-label="Armkameran märker föremål, plockar plasten och låter mobilen ligga"></video>
+        </div>
+        <figcaption>Armkameran: vad den ser och vad den bestämmer</figcaption>
+      </figure>
+      <div>
+        <h3 class="large">Ett "nej" som syns</h3>
+        <p class="side">I stället för att tyst hoppa över elektroniken skakar armen på huvudet. Det började som min idé för att ge demon lite personlighet, men visade sig vara det tydligaste sättet att visa dem som stod bredvid vad armen hade bestämt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <div class="head"><h2>Vad vi lärde oss</h2></div>
+      <ul class="latest">
+        <li><h3>En agent i loopen är för långsam för en robot</h3><p>Vårt spår gick ut på att låta en AI-agent styra armen. Dag ett satt en kodagent i loopen och skrev ett nytt skript för varje rörelse, 20 till 60 sekunder per steg. Matematiken var aldrig problemet: invers kinematik tog under 4 ms. Så dag två vände vi på det. Agenten skriver en färdighet en gång, och armen kör den utan språkmodell.</p></li>
+        <li><h3>En kamera ser riktning, inte avstånd</h3><p>Gripklon stängde sig hela tiden några centimeter från plasten. I sidled var det alltid rätt, för det rättar kameran medan armen rör sig. Avstånd och höjd kom från modellen av armen, och den stämde inte: när vi förde spetsen till ett kryss för hand och jämförde låg siktet 5 cm för långt ut. Efter den rättningen tog den plasten.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>Helgen</h2></div>
+    <div class="wall">
+      <figure class="wide"><div class="pic"><button class="zoomable" type="button" data-full="../assets/fixathon/team.jpg" aria-label="Förstora: Team Chaos på fredagskvällen"><img src="../assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 50% 45%" alt="Anton, Theo och Victoria i lagets rum med laptops och armen"></button></div><figcaption>Team Chaos på fredagskvällen: jag, Theo och Victoria</figcaption></figure>
+      <figure><div class="pic" style="aspect-ratio: 4 / 5"><button class="zoomable" type="button" data-full="../assets/fixathon/norrsken-hall.jpg" aria-label="Förstora: Norrsken efter mörkrets inbrott"><img src="../assets/fixathon/norrsken-hall.jpg" width="1205" height="1600" loading="lazy" alt="Norrskens långa glashall på kvällen"></button></div><figcaption>Norrsken efter mörkrets inbrott</figcaption></figure>
+      <figure><div class="pic"><button class="zoomable" type="button" data-full="../assets/fixathon/opening.jpg" aria-label="Förstora: öppningskvällen på Norrsken"><img src="../assets/fixathon/opening.jpg" width="1600" height="1205" loading="lazy" alt="En full sal vänd mot scenen på öppningskvällen"></button></div><figcaption>Öppningskvällen på Norrsken</figcaption></figure>
+      <figure><div class="pic"><button class="zoomable" type="button" data-full="../assets/fixathon/servo-board.jpg" aria-label="Förstora: servoadaptern som drev armen"><img src="../assets/fixathon/servo-board.jpg" width="1600" height="1205" loading="lazy" alt="En servoadapter från Waveshare kopplad till armen"></button></div><figcaption>Servoadaptern som drev armen</figcaption></figure>
+      <figure><div class="pic"><button class="zoomable" type="button" data-full="../assets/fixathon/coffee.jpg" aria-label="Förstora: kaffemaskinen vi kommer att sakna"><img src="../assets/fixathon/coffee.jpg" width="1205" height="1600" loading="lazy" style="object-position: 50% 22%" alt="Menyn på en kaffemaskin med pekskärm"></button></div><figcaption>Kaffemaskinen vi kommer att sakna</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap split">
+      <div>
+        <h2>Vem gjorde vad</h2>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/victoria-linden/" target="_blank" rel="noopener">Victoria Lindén</a></li>
+          <li><a href="https://www.linkedin.com/in/theolillieskold/" target="_blank" rel="noopener">Theo Lilliesköld</a></li>
+          <li><a href="https://www.linkedin.com/in/anton-satterkvist/" target="_blank" rel="noopener">Anton Sätterkvist</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="side">Victoria byggde det första greppet med handledskameran och invers kinematik, och gjorde presentationen och videon. Theo skrev vår referensdokumentation för SO-101. Jag satte upp armen med LeRobot och byggde igenkänningen, gesterna och sorteringsloopen, och Claude Code skrev en stor del av koden.</p>
+        <p class="note">Juryn hade inte sagt något om resultatet när det här skrevs. Koden ligger i lagets privata repo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>Mer att titta på</h2><a class="go" href="projects.html">Alla projekt</a></div>
+    <div class="cards">
+      <a class="card" href="carbon-shift.html"><img src="../assets/events/carbonshift-stage.jpg" width="490" height="556" loading="lazy" style="object-position: 60% 30%" alt=""><span>1:a plats, november 2025<strong>CarbonShift</strong></span></a>
+      <a class="card" href="chas-hack.html"><img src="../assets/events/chas-hack-group.jpg" width="1200" height="536" loading="lazy" style="object-position: 14% 50%" alt=""><span>Medarrangör, januari 2026<strong>Chas Hack</strong></span></a>
+      <a class="card" href="projects.html#are-you-dead"><img src="../assets/events/magasinx.jpg" width="1180" height="760" loading="lazy" style="object-position: 62% 50%" alt=""><span>1:a plats, juli 2026<strong>Are You Dead?</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Jag tar gärna ett snack om DevOps, moln, AI och säkerhet.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Säg hej</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">Den här sidan körs på ett litet Kubernetes-kluster som jag sköter själv. <a href="https://github.com/AntonSatt/personal-portfolio">Koden</a> är öppen.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Förstorad bild">
+  <button class="lightbox-close" type="button">Stäng</button>
+  <img src="" alt="">
+</div>
+</body>
+</html>

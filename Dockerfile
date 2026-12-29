@@ -7,6 +7,7 @@ LABEL org.opencontainers.image.source="https://github.com/AntonSatt/personal-por
       org.opencontainers.image.revision="${VCS_REF}"
 
 COPY *.html /usr/share/nginx/html/
+COPY sv/ /usr/share/nginx/html/sv/
 COPY *.css script.js robots.txt sitemap.xml /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
 
