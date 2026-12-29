@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projekt, Anton Sätterkvist</title>
+  <meta name="description" content="Allt jag har byggt, nyast först. En del är jobb, en del är skola och mycket är hackathon med vänner.">
+  <link rel="canonical" href="https://antonsatt.com/sv/projects.html">
+  <link rel="alternate" hreflang="en" href="https://antonsatt.com/projects.html">
+  <link rel="alternate" hreflang="sv" href="https://antonsatt.com/sv/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Projekt, Anton Sätterkvist">
+  <meta property="og:description" content="Allt jag har byggt, nyast först. En del är jobb, en del är skola och mycket är hackathon med vänner.">
+  <meta property="og:url" content="https://antonsatt.com/sv/projects.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../catalog.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Huvudmeny">
+    <ul>
+      <li><a href="about.html">Om mig</a></li>
+      <li><a href="index.html#work">Jobbet</a></li>
+      <li><a href="index.html#events">Event</a></li>
+      <li><a href="index.html#photos">Bilder</a></li>
+      <li><a href="projects.html" aria-current="page">Projekt</a></li>
+      <li><a href="index.html#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="lang" href="../projects.html" hreflang="en" lang="en"><img src="../assets/flags/en.svg" width="24" height="15" alt="">English</a>
+</header>
+
+<main id="main">
+  <div class="green page-head">
+    <div class="wrap">
+      <h1>Projekt</h1>
+      <p class="lead">Allt jag har byggt, nyast först. En del är jobb, en del är skola och mycket är hackathon med vänner.</p>
+      <div class="workload-filters" role="group" aria-label="Filtrera projekt" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">Alla</button>
+        <button type="button" data-filter="work" aria-pressed="false">Jobbet</button>
+        <button type="button" data-filter="hackathon" aria-pressed="false">Hackathon</button>
+        <button type="button" data-filter="school" aria-pressed="false">Skolan</button>
+        <button type="button" data-filter="side" aria-pressed="false">Sidoprojekt</button>
+        <button type="button" data-filter="podium" aria-pressed="false">Pallplatser</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="workloads" id="workloads">
+      <article class="workload workload--large" data-tags="side" id="carbonshift">
+        <a class="shot" href="carbon-shift.html" aria-label="Läs mer om CarbonShift"><img src="../assets/carbonshift/map.jpg" width="1896" height="1066" alt="CarbonShift: en karta över Europa färgad efter hur ren elen är, bredvid bästa platsen att flytta tolv servrar från Frankfurt till"></a>
+        <div class="workload-text">
+          <h2 id="title-carbonshift-2"><a href="carbon-shift.html">CarbonShift 2</a></h2>
+          <p class="meta">Dec 2026<br>I drift, öppen källkod</p>
+          <p><strong>Var borde dina servrar stå?</strong> Berätta vad du kör i dag, så visar kartan var samma servrar skulle släppa ut mindre och kosta mindre, hos AWS, Azure, Google, Scaleway och OVHcloud. Den läser Terraform-planer utan att dina hemligheter lämnar webbläsaren, och AI-assistenter kan använda samma motor genom MCP. Hackathonvinnaren, ombyggd från grunden ett år senare.</p>
+          <p class="tech">Python, FastAPI, Terraform, MCP, K3s</p>
+          <div class="workload-links">
+            <a class="more" href="carbon-shift.html" aria-describedby="title-carbonshift-2">Läs mer</a>
+            <a class="more" href="https://carbonshift.antonsatt.com/" target="_blank" rel="noopener" aria-describedby="title-carbonshift-2">Testa live</a>
+            <a class="more" href="https://github.com/AntonSatt/CarbonShift" target="_blank" rel="noopener" aria-describedby="title-carbonshift-2">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload workload--large" data-tags="hackathon" id="fixathon">
+        <a class="shot" href="fixathon.html" aria-label="Läs mer om robotarmen"><img src="../assets/fixathon/arm-camera.jpg" width="1100" height="704" loading="lazy" alt="Armkamerans vy: en mobil märkt NO, plast och metall märkta PICK med hur säker den är i procent"></a>
+        <div class="workload-text">
+          <h2 id="title-a-robot-arm-that-looks-before-it-grabs">En robotarm som tittar innan den tar</h2>
+          <p class="meta">Dec 2026<br>Inlämnat, Norrsken Fixathon, Physical AI, privat</p>
+          <p><strong>Team Chaos på Norrskens Fixathon.</strong> En kamera sitter på gripklon, OpenCLIP känner igen varje föremål som plast, metall eller elektronik utan träningsbilder, och en SO-101-arm plockar upp plasten och släpper den i lådan. Elektronik får ett tydligt nej: armen skakar på "huvudet". Allt körs utan internet. En kodagent skrev armens färdigheter, och armen kör dem utan språkmodell. Byggt med Theo och Victoria.</p>
+          <p class="tech">Python, LeRobot, OpenCLIP, OpenCV, robotik</p>
+          <div class="workload-links">
+            <a class="more" href="fixathon.html" aria-describedby="title-a-robot-arm-that-looks-before-it-grabs">Läs mer</a>
+            <span>Privat repo</span>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="side" id="where-does-your-app-live">
+        <a class="shot" href="https://github.com/AntonSatt/where-does-your-app-live" target="_blank" rel="noopener" aria-label="Where does your app live? på GitHub"><img src="../assets/where-does-your-app-live.png" width="1280" height="720" loading="lazy" alt="Where does your app live? Klistra in en domän och se vem som äger servrarna bakom den"></a>
+        <div class="workload-text">
+          <h2 id="title-where-does-your-app-live">Where does your app live?</h2>
+          <p class="meta">Nov 2026<br>I drift, öppen källkod, Platform Engineering Stockholm</p>
+          <p><strong>Datasuveränitet, kontrollerad.</strong> Klistra in en domän så följer appen den genom DNS till näten som faktiskt levererar den, och berättar vem som äger dem. "Våra servrar står i Stockholm" och "vår data finns i Europa" är inte samma sak. Byggd till Platform Engineering Stockholms kväll "Ship your app on European Kubernetes" och först i drift på UpCloud med Ankra. Nu körs den på mitt eget K3s-kluster, så testa gärna.</p>
+          <p class="tech">Python, DNS, RIPEstat, Kubernetes, Postgres, öppen källkod</p>
+          <div class="workload-links">
+            <a class="more" href="https://wdyal.antonsatt.com" target="_blank" rel="noopener" aria-describedby="title-where-does-your-app-live">Testa live</a>
+            <a class="more" href="https://github.com/AntonSatt/where-does-your-app-live" target="_blank" rel="noopener" aria-describedby="title-where-does-your-app-live">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="school" id="advanced-devops">
+        <a class="shot" href="https://github.com/AntonSatt/chas-devops-slutprojekt" target="_blank" rel="noopener" aria-label="Slutprojektet i Avancerad DevOps på GitHub"><img src="../assets/advanced-devops.jpg" width="1280" height="720" loading="lazy" alt="Argo CD:s bläckfisk med loggorna för K3s, Helm och Prometheus"></a>
+        <div class="workload-text">
+          <h2 id="title-advanced-devops-gitops-platform">Avancerad DevOps: GitOps-plattform</h2>
+          <p class="meta">Okt 2026<br>Klart, godkänt Final Lab, öppen källkod</p>
+          <p><strong>Slutprojekt i grupp.</strong> En GitOps-plattform på Kubernetes hos Hetzner (tre control planes och en fysisk server som worker), byggd helt från GitLab CI med Terraform, Ansible och Argo CD, med ett nytt kluster för varje merge request. På examinationen rev läraren allt och vi byggde upp det igen från pipelinen. Min del: GitOps med Argo CD, övervakning och larm till Mattermost, en Helm-chart för Synapse och Element, och dokumentationen.</p>
+          <p class="tech">K3s, Terraform, Ansible, Argo CD, GitLab CI, Prometheus, Helm</p>
+          <div class="workload-links">
+            <a class="more" href="https://github.com/AntonSatt/chas-devops-slutprojekt" target="_blank" rel="noopener" aria-describedby="title-advanced-devops-gitops-platform">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="hackathon" id="sky-radar">
+        <a class="shot" href="https://antonsatt.github.io/sky-radar/" target="_blank" rel="noopener" aria-label="Projektsida för Sky Radar"><img src="../assets/sky-radar.jpg" width="900" height="506" loading="lazy" alt="Sky Radars OLED-skärm visar ett plan i närheten med höjd, avstånd och riktning"></a>
+        <div class="workload-text">
+          <h2 id="title-sky-radar">Sky Radar</h2>
+          <p class="meta">Okt 2026<br>Öppen källkod, Byte Me CyberDeck</p>
+          <p><strong>Hårdvaruhack.</strong> En flygradar byggd på en dag på Byte Mes hackathon CyberDeck: en ESP32-C3 med MicroPython hämtar ADS-B-data i realtid och styr en ring med 24 lysdioder, en 8x8-matris och en OLED-skärm med ratt, som visar planen ovanför. Lödd på plats.</p>
+          <p class="tech">ESP32-C3, MicroPython, ADS-B, hårdvara, öppen källkod</p>
+          <div class="workload-links">
+            <a class="more" href="https://antonsatt.github.io/sky-radar/" target="_blank" rel="noopener" aria-describedby="title-sky-radar">Projektsida</a>
+            <a class="more" href="https://github.com/AntonSatt/sky-radar" target="_blank" rel="noopener" aria-describedby="title-sky-radar">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="hackathon" id="sales-package-engine">
+        <button class="shot zoomable" type="button" data-full="../assets/vivicta-team-chaos.jpg" aria-label="Förstora: Team Chaos på Vivicta-hackathonet"><img src="../assets/vivicta-team-chaos.jpg" width="1600" height="1200" loading="lazy" alt="Team Chaos jobbar runt ett bord under Vivicta-hackathonet"></button>
+        <div class="workload-text">
+          <h2 id="title-sales-package-engine">Sales Package Engine</h2>
+          <p class="meta">Sep 2026<br>Klart, Vivicta-hackathonet, privat</p>
+          <p><strong>Team Chaos på Vivicta-hackathonet.</strong> Ett organisationsnummer går in, ett paket med finansiella tjänster kommer ut, med en motivering som går att följa: reglerna bestämmer, modellen väljer ut. Byggt med Theo, Victoria och Vincent.</p>
+          <p class="tech">Python, LLM, regelmotor, Docker</p>
+          <div class="workload-links">
+            <span>Privat repo</span>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="work" id="developer-portal">
+        <div class="shot"><img src="../assets/developer-portal.jpg" width="1280" height="720" loading="lazy" alt="Backstage-loggan"></div>
+        <div class="workload-text">
+          <h2 id="title-developer-portal">Utvecklarportal</h2>
+          <p class="meta">Sedan jul 2026<br>I test, Samhall AB</p>
+          <p><strong>Backstage från noll.</strong> Organisationens utvecklarportal: en katalog med ägarskap och dokumentation som kod för ungefär hundra komponenter, med användare från Entra ID. Visad live för hela teknikavdelningen i november.</p>
+          <p class="tech">Backstage, TypeScript, Entra ID, TechDocs</p>
+          <div class="workload-links">
+            <a class="more" href="platform-work.html" aria-describedby="title-developer-portal">Läs mer</a>
+            <span>Internt på Samhall</span>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="hackathon podium" id="are-you-dead">
+        <button class="shot zoomable" type="button" data-full="../assets/are-you-dead-win.jpg" aria-label="Förstora: vinnarlaget på MagasinX"><img src="../assets/are-you-dead-win.jpg" width="1600" height="1205" loading="lazy" alt="Anton och hans lag med priset efter vinsten i Arduino-tävlingen på MagasinX"></button>
+        <div class="workload-text">
+          <h2 id="title-are-you-dead">Are You Dead?</h2>
+          <p class="meta">Jul 2026<br>1:a plats, Arduino-tävlingen på MagasinX</p>
+          <p><strong>Vinst på hårdvaruhackathon.</strong> Ett dödmansgrepp där lägenhetens eget wifi märker om du lever. Två ESP32-S3-kort läser wifi-signalen (CSI), en Arduino UNO Q är hjärna och kör MQTT, och efter en minut utan livstecken skickar den ett sms. Vann Arduino-tävlingen på hårdvaruhackathonet MagasinX, och priset var Arduino UNO Q-kort.</p>
+          <p class="tech">ESP32-S3, Arduino UNO Q, wifi-CSI, MQTT, Python</p>
+          <div class="workload-links">
+            <a class="more" href="https://github.com/AntonSatt/echo-atech/tree/main/areyoudead" target="_blank" rel="noopener" aria-describedby="title-are-you-dead">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="work" id="self-service-platform">
+        <div class="shot"><img src="../assets/self-service-platform.jpg" width="1280" height="720" loading="lazy" alt="OpenTofu-loggan"></div>
+        <div class="workload-text">
+          <h2 id="title-self-service-platform">Självbetjäningsplattform</h2>
+          <p class="meta">Sedan jun 2026<br>I produktion, Samhall AB</p>
+          <p><strong>Intern utvecklarplattform.</strong> Jag designade och byggde ett självbetjäningsflöde där ett team beställer ett system och efter ett godkännande får ett repo med standarder och en säker driftmiljö i Azure. Team kan också beställa genom en AI-agent: modellen sköter samtalet, förutsägbar kod gör ändringen. I produktion sedan september och används av flera team.</p>
+          <p class="tech">Azure, OpenTofu, GitHub Actions, OIDC, Python, AI-agenter</p>
+          <div class="workload-links">
+            <a class="more" href="platform-work.html" aria-describedby="title-self-service-platform">Läs mer</a>
+            <span>Internt på Samhall</span>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="side">
+        <div class="shot"><img src="../assets/platform-lab.jpg" width="1280" height="720" loading="lazy" alt="K3s-loggan med loggorna för Argo CD, cert-manager och Helm"></div>
+        <div class="workload-text">
+          <h2 id="title-platform-lab">Platform Lab</h2>
+          <p class="meta">Jun – dec 2026<br>Nedtagen dec 2026, privat</p>
+          <p><strong>Kubernetes-plattform i hemlabbet.</strong> En intern plattform på egen hårdvara: K3s med hög tillgänglighet, GitOps med Argo CD från en egen Git-server, och cert-manager och Traefik som Helm-releaser med låsta versioner.</p>
+          <p class="tech">K3s, Argo CD, Helm, Forgejo, cert-manager, Traefik, GitOps</p>
+          <div class="workload-links">
+            <span>Privat</span>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="hackathon" id="doom-meme-edition">
+        <a class="shot" href="https://www.youtube.com/watch?v=XC7VqmSKQOw" target="_blank" rel="noopener" aria-label="Se DOOM Meme Edition på YouTube"><img src="../assets/doom-meme-edition.jpg" width="1280" height="720" loading="lazy" alt="DOOM Meme Edition: ett skjutspel med memes på väggarna, en minikarta och en hälsomätare"></a>
+        <div class="workload-text">
+          <h2 id="title-doom-meme-edition">DOOM Meme Edition</h2>
+          <p class="meta">Apr 2026<br>Öppen källkod, Byte Me Pixel &amp; Punch</p>
+          <p><strong>Bara för skojs skull.</strong> Ett skjutspel i DOOM-stil i webbläsaren med memes på väggarna, byggt på en dag i Uppsala på Byte Mes hackathon Pixel &amp; Punch. Samma dag blev det också 3D Pinball Gigachad Edition och GigaPet 98.</p>
+          <p class="tech">JavaScript, raycasting, Canvas, öppen källkod</p>
+          <div class="workload-links">
+            <a class="more" href="https://www.youtube.com/watch?v=XC7VqmSKQOw" target="_blank" rel="noopener" aria-describedby="title-doom-meme-edition">Video</a>
+            <a class="more" href="https://github.com/AntonSatt/uppsala-hack/tree/main/3-project" target="_blank" rel="noopener" aria-describedby="title-doom-meme-edition">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="school">
+        <a class="shot" href="mallo.html" aria-label="Läs mer om Mallo"><picture><source srcset="../assets/mallo/mallo-still.jpg" media="(prefers-reduced-motion: reduce)"><img src="../assets/mallo/mallo-wave.webp" width="720" height="405" loading="lazy" alt="Mallo, community-plattform från Chas Challenge 2026"></picture></a>
+        <div class="workload-text">
+          <h2 id="title-mallo"><a href="mallo.html">Mallo</a></h2>
+          <p class="meta">Mar – jun 2026<br>Klart, Chas Challenge 2026</p>
+          <p><strong>Chas Challenge 2026.</strong> En svensk community-plattform byggd av ett tvärfunktionellt team på nio personer på temat "Tech for Good". Jag höll i DevOps: driften i Kubernetes, CI/CD-pipelinen i GitLab och övervakningen.</p>
+          <p class="tech">Kubernetes, GitLab CI, Helm, övervakning</p>
+          <div class="workload-links">
+            <a class="more" href="mallo.html" aria-describedby="title-mallo">Läs mer</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="side">
+        <a class="shot" href="k3s-cluster.html" aria-label="Läs mer om Kubernetes-klustret"><img src="../assets/k3s-services.jpg" width="1280" height="776" loading="lazy" alt="Fyra av sidorna som körs på klustret"></a>
+        <div class="workload-text">
+          <h2 id="title-k3s-kubernetes-cluster"><a href="k3s-cluster.html">Kubernetes-kluster med K3s</a></h2>
+          <p class="meta">Sedan mar 2026<br>I drift</p>
+          <p><strong>Eget projekt.</strong> Klustret som den här sidan körs på. Sju utspridda servrar blev ett K3s-kluster, med GitOps genom Argo CD, automatiska certifikat och Ansible.</p>
+          <p class="tech">K3s, Argo CD, Ansible, GitOps</p>
+          <div class="workload-links">
+            <a class="more" href="k3s-cluster.html" aria-describedby="title-k3s-kubernetes-cluster">Läs mer</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="side">
+        <a class="shot" href="gitlab.html" aria-label="Läs mer om min egen GitLab"><img src="../assets/gitlab.png" width="544" height="333" loading="lazy" alt="Egen GitLab"></a>
+        <div class="workload-text">
+          <h2 id="title-gitlab-self-hosted"><a href="gitlab.html">Egen GitLab</a></h2>
+          <p class="meta">Mar 2026<br>I drift</p>
+          <p><strong>Eget projekt.</strong> En egen GitLab CE i Docker på en molnserver. Inställd för att dra lite resurser, med HTTPS genom Let's Encrypt och Nginx som reverse proxy.</p>
+          <p class="tech">GitLab CE, Docker, Nginx, egen drift, Linux</p>
+          <div class="workload-links">
+            <a class="more" href="gitlab.html" aria-describedby="title-gitlab-self-hosted">Läs mer</a>
+            <a class="more" href="https://git.antonsatt.com/Kaffe" target="_blank" rel="noopener" aria-describedby="title-gitlab-self-hosted">Testa live</a>
+            <a class="more" href="https://git.antonsatt.com/Kaffe/gitlab-self-hosted" target="_blank" rel="noopener" aria-describedby="title-gitlab-self-hosted">GitLab</a>
+            <a class="more" href="https://github.com/AntonSatt/gitlab-self-host" target="_blank" rel="noopener" aria-describedby="title-gitlab-self-hosted">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="side">
+        <a class="shot" href="https://github.com/AntonSatt/are-we-up" target="_blank" rel="noopener" aria-label="Are We Up på GitHub"><img src="../assets/are-we-up.png" width="1087" height="779" loading="lazy" alt="Are We Up"></a>
+        <div class="workload-text">
+          <h2 id="title-are-we-up">Are We Up</h2>
+          <p class="meta">Mar 2026<br>Öppen källkod</p>
+          <p><strong>Eget projekt.</strong> Ett övervakningsverktyg du kör själv, som håller koll på att dina projekt är uppe. Öppen källkod och lätt att sätta upp.</p>
+          <p class="tech">Prometheus, Grafana, Docker, Alertmanager, öppen källkod</p>
+          <div class="workload-links">
+            <a class="more" href="https://github.com/AntonSatt/are-we-up" target="_blank" rel="noopener" aria-describedby="title-are-we-up">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="side">
+        <a class="shot" href="ssh-radar.html" aria-label="Läs mer om SSH Radar"><img src="../assets/ssh_radar/frontpage-1.png" width="1439" height="945" loading="lazy" alt="SSH Radar"></a>
+        <div class="workload-text">
+          <h2 id="title-ssh-radar"><a href="ssh-radar.html">SSH Radar</a></h2>
+          <p class="meta">Feb 2026<br>I drift, öppen källkod</p>
+          <p><strong>Eget projekt.</strong> Följer misslyckade inloggningsförsök över SSH på en Linux-server i realtid. Med liveflöde, Grafana-paneler och platsdata från riktiga attacker.</p>
+          <p class="tech">Python, PostgreSQL, Grafana, React, Docker, öppen källkod, Linux</p>
+          <div class="workload-links">
+            <a class="more" href="ssh-radar.html" aria-describedby="title-ssh-radar">Läs mer</a>
+            <a class="more" href="https://ssh-radar.antonsatt.com" target="_blank" rel="noopener" aria-describedby="title-ssh-radar">Testa live</a>
+            <a class="more" href="https://github.com/AntonSatt/SSH-Radar" target="_blank" rel="noopener" aria-describedby="title-ssh-radar">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="hackathon">
+        <a class="shot" href="chas-hack.html" aria-label="Läs mer om Chas Hack"><img src="../assets/chas_hack/group_photo.jpg" width="1216" height="543" loading="lazy" alt="Chas Hack"></a>
+        <div class="workload-text">
+          <h2 id="title-chas-hack"><a href="chas-hack.html">Chas Hack</a></h2>
+          <p class="meta">Jan 2026<br>Klart, medarrangör</p>
+          <p><strong>Medarrangör.</strong> Var med och ordnade det första studenthackathonet på Chas Academy, på temat "Simplify". Höll i planering, lagindelning och Discord, och hjälpte deltagarna under hela dagen.</p>
+          <p class="tech">Hackathon, event, ledarskap</p>
+          <div class="workload-links">
+            <a class="more" href="chas-hack.html" aria-describedby="title-chas-hack">Läs mer</a>
+            <a class="more" href="https://www.chashack.se/" target="_blank" rel="noopener" aria-describedby="title-chas-hack">Webbplats</a>
+            <a class="more" href="https://www.linkedin.com/posts/anton-satterkvist_chasacademy-chashack-hackathon-activity-7423983610501910528-yqIe" target="_blank" rel="noopener" aria-describedby="title-chas-hack">Inlägg</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="hackathon podium">
+        <a class="shot" href="carbon-shift.html#hackathon" aria-label="Läs mer om CarbonShift"><img src="../assets/carbon-shift-1.jpeg" width="1251" height="586" loading="lazy" alt="CarbonShift"></a>
+        <div class="workload-text">
+          <h2 id="title-carbonshift-the-hackathon"><a href="carbon-shift.html#hackathon">CarbonShift, hackathonet</a></h2>
+          <p class="meta">Nov 2025<br>1:a plats, AWS, HiQ och Grafana</p>
+          <p><strong>Team Chaos (1:a plats).</strong> En Grafana-panel som följer koldioxidutsläpp och elkostnader för molnservrar. Hjälper företag att hitta billigare regioner med lägre utsläpp, för både plånboken och planeten.</p>
+          <p class="tech">Grafana, AWS Bedrock, Terraform</p>
+          <div class="workload-links">
+            <a class="more" href="carbon-shift.html#hackathon" aria-describedby="title-carbonshift-the-hackathon">Läs mer</a>
+            <a class="more" href="#carbonshift" aria-describedby="title-carbonshift-the-hackathon">Version 2</a>
+            <a class="more" href="https://github.com/AntonSatt/carbonswift" target="_blank" rel="noopener" aria-describedby="title-carbonshift-the-hackathon">Kod</a>
+            <a class="more" href="https://www.youtube.com/watch?v=okWQFswGp1A" target="_blank" rel="noopener" aria-describedby="title-carbonshift-the-hackathon">Demo</a>
+            <a class="more" href="https://www.linkedin.com/posts/anton-satterkvist_grafana-aws-stockholm-activity-7397530767989305344-KSw9" target="_blank" rel="noopener" aria-describedby="title-carbonshift-the-hackathon">Inlägg</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="hackathon podium">
+        <div class="shot"><img src="../assets/hackathon-start.png" width="596" height="490" loading="lazy" alt="Theodor AI"></div>
+        <div class="workload-text">
+          <h2 id="title-theodor-ai-onboarding">Theodor, AI för introduktion av nyanställda</h2>
+          <p class="meta">Okt 2025<br>3:e plats, Cillers hackathon på AWS kontor</p>
+          <p><strong>Team Chaos (3:e plats).</strong> En chattbaserad AI-assistent som hjälper nyanställda att komma igång. Byggd på Cillers hackathon på AWS kontor.</p>
+          <p class="tech">AI, Team Chaos</p>
+          <div class="workload-links">
+            <a class="more" href="https://www.youtube.com/watch?v=1GaqWt-A5fk" target="_blank" rel="noopener" aria-describedby="title-theodor-ai-onboarding">Demo</a>
+            <a class="more" href="https://www.linkedin.com/posts/anton-satterkvist_hackathon-teamchaos-chasacademy-activity-7385940401699913729-muiW" target="_blank" rel="noopener" aria-describedby="title-theodor-ai-onboarding">Inlägg</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="school">
+        <div class="shot"><img src="../assets/discord-bot.png" width="891" height="497" loading="lazy" alt="Discord-bot med CI/CD"></div>
+        <div class="workload-text">
+          <h2 id="title-ci-cd-discord-bot">Discord-bot med CI/CD</h2>
+          <p class="meta">Okt 2025 – nu<br>Underhålls</p>
+          <p>En komplett DevOps-pipeline för en Discord-bot. Automatiska tester, byggen och utrullning med GitHub Actions.</p>
+          <p class="tech">GitHub Actions, Python</p>
+          <div class="workload-links">
+            <a class="more" href="https://github.com/AntonSatt/discord-botty-doe25" target="_blank" rel="noopener" aria-describedby="title-ci-cd-discord-bot">Kod</a>
+          </div>
+        </div>
+      </article>
+      <article class="workload" data-tags="school">
+        <div class="shot shot--logo"><img src="../assets/NextCloud.jpg" width="1024" height="1024" loading="lazy" alt="NextCloud i Docker"></div>
+        <div class="workload-text">
+          <h2 id="title-nextcloud-docker">NextCloud i Docker</h2>
+          <p class="meta">Okt 2025<br>Klart, guide</p>
+          <p>Egen molnlagring med Docker Compose. Fokus på beständig lagring, nätverk och enkel uppsättning.</p>
+          <p class="tech">Docker, Compose</p>
+          <div class="workload-links">
+            <a class="more" href="https://github.com/AntonSatt/nextcloud-guide" target="_blank" rel="noopener" aria-describedby="title-nextcloud-docker">Kod</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Jag tar gärna ett snack om DevOps, moln, AI och säkerhet.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Säg hej</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">Den här sidan körs på ett litet Kubernetes-kluster som jag sköter själv. <a href="https://github.com/AntonSatt/personal-portfolio">Koden</a> är öppen.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Förstorad bild">
+  <button class="lightbox-close" type="button">Stäng</button>
+  <img src="" alt="">
+</div>
+</body>
+</html>

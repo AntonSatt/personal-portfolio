@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH Radar, Anton Sätterkvist</title>
+  <meta name="description" content="Misslyckade SSH-inloggningar från bottar över hela världen, i realtid på en karta. Byggd av Anton Sätterkvist med Python, PostgreSQL, Grafana och React.">
+  <link rel="canonical" href="https://antonsatt.com/sv/ssh-radar.html">
+  <link rel="alternate" hreflang="en" href="https://antonsatt.com/ssh-radar.html">
+  <link rel="alternate" hreflang="sv" href="https://antonsatt.com/sv/ssh-radar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="SSH Radar, Anton Sätterkvist">
+  <meta property="og:description" content="Misslyckade SSH-inloggningar från bottar över hela världen, i realtid på en karta. Byggd av Anton Sätterkvist med Python, PostgreSQL, Grafana och React.">
+  <meta property="og:url" content="https://antonsatt.com/sv/ssh-radar.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Huvudmeny">
+    <ul>
+      <li><a href="about.html">Om mig</a></li>
+      <li><a href="index.html#work">Jobbet</a></li>
+      <li><a href="index.html#events">Event</a></li>
+      <li><a href="index.html#photos">Bilder</a></li>
+      <li><a href="projects.html" aria-current="page">Projekt</a></li>
+      <li><a href="index.html#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="lang" href="../ssh-radar.html" hreflang="en" lang="en"><img src="../assets/flags/en.svg" width="24" height="15" alt="">English</a>
+</header>
+
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">Attacker i realtid</p>
+        <h1>SSH Radar</h1>
+        <p class="lead">En plattform som följer och visar misslyckade SSH-inloggningar på en Linux-server i realtid. Byggd efter att jag upptäckt tusentals inloggningsförsök från bottar över hela världen.</p>
+        <div class="actions"><a class="button" href="https://ssh-radar.antonsatt.com" target="_blank" rel="noopener">Testa</a><a href="https://github.com/AntonSatt/SSH-Radar" target="_blank" rel="noopener">Se koden</a></div>
+      </div>
+      <figure>
+        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="../assets/ssh_radar/frontpage-1.png" aria-label="Förstora: SSH Radar, världskartan"><img src="../assets/ssh_radar/frontpage-1.png" width="1439" height="945" alt="SSH Radar, världskartan"></button></div>
+        <figcaption>SSH Radar, världskartan</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Typ</dt><dd>Eget projekt, feb 2026</dd></div>
+      <div><dt>Status</dt><dd>I drift</dd></div>
+      <div><dt>Körs på</dt><dd>Mitt eget <a href="k3s-cluster.html">K3s-kluster</a></dd></div>
+      <div><dt>Data</dt><dd>Riktiga attacker mot en server i produktion</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <h2>Varför jag byggde den</h2>
+    <p class="side">Det började när jag öppnade port 22 på min server hos Oracle Cloud och upptäckte tusentals inloggningsförsök från bottar över hela världen. I stället för att bara blockera dem bestämde jag mig för att bygga en hel kedja som samlar in attackerna, lägger till platsdata och visar dem i realtid.</p>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <blockquote class="quote">"Var femte minut går riktig attackdata genom kedjan: tolkas, får en plats och ritas ut. Det är inte simulerat. Det är internet som försöker bryta sig in."</blockquote>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Det här kan den</h2>
+    <ul class="three">
+      <li><h3>Liveflöde i realtid</h3><p>Misslyckade inloggningar spelas upp med 5 minuters fördröjning, med blippljud och utan dubbletter. Visar tid, användarnamn, IP och plats.</p></li>
+      <li><h3>Siffror</h3><p>Fem rutor som uppdateras själva: antal försök, dagens försök, unika IP-adresser, länder och antal dagar med data.</p></li>
+      <li><h3>De mest utsatta namnen</h3><p>En rullande lista med de 10 mest attackerade användarnamnen och antal försök.</p></li>
+      <li><h3>Inbyggda Grafana-paneler</h3><p>Världskarta med attacker, trender per dag och timme, cirkeldiagram över länder och staplar för IP-adresser och användarnamn.</p></li>
+      <li><h3>Automatisk kedja</h3><p>Ett cron-jobb kör lastb var femte minut, Python tolkar och tar bort dubbletter, lägger till platsdata och skriver allt till PostgreSQL.</p></li>
+      <li><h3>45 automatiska tester</h3><p>Tester av tolkningen och platsdatan, och integrationstester med en tillfällig PostgreSQL i Docker.</p></li>
+    </ul>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="above">Arkitektur</h2>
+        <div>
+          <h3>Byggt med</h3>
+          <p class="note">Python 3, PostgreSQL 16, Grafana OSS, React 18, TypeScript, Vite, Docker Compose, Nginx, MaxMind GeoLite2, Oracle Cloud, Cron, pytest</p>
+        </div>
+      </div>
+      <pre tabindex="0"><code>Internet → HTTPS (Let's Encrypt)
+  → nginx-proxy
+    → Frontend (React SPA via Nginx) :80
+    → Grafana :3000
+    → PostgreSQL :5432 (localhost only)</code></pre>
+      <pre tabindex="0"><code>Host cron (every 5 min):
+  lastb -F → Python parser → Geolocation enrichment → PostgreSQL</code></pre>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <div class="head"><h2>Skärmbilder</h2><p>Licens: MIT</p></div>
+      <figure>
+        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="../assets/ssh_radar/frontpage-2.png" aria-label="Förstora: SSH Radar, panelerna"><img src="../assets/ssh_radar/frontpage-2.png" width="1440" height="934" loading="lazy" alt="SSH Radar, panelerna"></button></div>
+        <figcaption>SSH Radar, panelerna</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>Mer att titta på</h2><a class="go" href="projects.html">Alla projekt</a></div>
+    <div class="cards">
+      <a class="card" href="projects.html#sky-radar"><img src="../assets/sky-radar.jpg" width="900" height="506" loading="lazy" style="object-position: 30% 50%" alt=""><span>Byte Me, oktober 2026<strong>Sky Radar</strong></span></a>
+      <a class="card" href="fixathon.html"><img src="../assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, december 2026<strong>Robotarmen</strong></span></a>
+      <a class="card" href="projects.html#are-you-dead"><img src="../assets/events/magasinx.jpg" width="1180" height="760" loading="lazy" style="object-position: 62% 50%" alt=""><span>1:a plats, juli 2026<strong>Are You Dead?</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Jag tar gärna ett snack om DevOps, moln, AI och säkerhet.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Säg hej</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">Den här sidan körs på ett litet Kubernetes-kluster som jag sköter själv. <a href="https://github.com/AntonSatt/personal-portfolio">Koden</a> är öppen.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Förstorad bild">
+  <button class="lightbox-close" type="button">Stäng</button>
+  <img src="" alt="">
+</div>
+</body>
+</html>

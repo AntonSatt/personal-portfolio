@@ -6,8 +6,11 @@
   <title>Projects, Anton Sätterkvist</title>
   <meta name="description" content="Everything I&#x27;ve built, newest first. Some of it is work, some is school, and a lot of it is hackathons with friends.">
   <link rel="canonical" href="https://antonsatt.com/projects.html">
+  <link rel="alternate" hreflang="en" href="https://antonsatt.com/projects.html">
+  <link rel="alternate" hreflang="sv" href="https://antonsatt.com/sv/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Projects, Anton Sätterkvist">
   <meta property="og:description" content="Everything I&#x27;ve built, newest first. Some of it is work, some is school, and a lot of it is hackathons with friends.">
   <meta property="og:url" content="https://antonsatt.com/projects.html">
@@ -29,13 +32,14 @@
   <nav aria-label="Main">
     <ul>
       <li><a href="about.html">About</a></li>
+      <li><a href="index.html#work">Work</a></li>
       <li><a href="index.html#events">Events</a></li>
       <li><a href="index.html#photos">Photos</a></li>
-      <li><a href="index.html#work">Work</a></li>
       <li><a href="projects.html" aria-current="page">Projects</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
+  <a class="lang" href="sv/projects.html" hreflang="sv" lang="sv"><img src="assets/flags/sv.svg" width="24" height="15" alt="">Svenska</a>
 </header>
 
 <main id="main">
@@ -209,12 +213,12 @@
         </div>
       </article>
       <article class="workload" data-tags="side">
-        <a class="shot" href="k3s-cluster.html" aria-label="K3s Kubernetes Cluster case study"><img src="assets/argocd.png" width="1138" height="690" loading="lazy" alt="K3s Kubernetes Cluster - ArgoCD Dashboard"></a>
+        <a class="shot" href="k3s-cluster.html" aria-label="K3s Kubernetes Cluster case study"><img src="assets/k3s-services.jpg" width="1280" height="776" loading="lazy" alt="Four of the sites that run on the cluster"></a>
         <div class="workload-text">
           <h2 id="title-k3s-kubernetes-cluster"><a href="k3s-cluster.html">K3s Kubernetes Cluster</a></h2>
-          <p class="meta">Mar 2026 – ongoing<br>Running, 6 services</p>
-          <p><strong>Personal Project.</strong> Production K3s cluster on Oracle Cloud (within Oracle's always-free resource limits) with ArgoCD GitOps, automatic SSL, and Ansible provisioning. Hosts 6 services.</p>
-          <p class="tech">K3s, ArgoCD, Ansible, GitOps</p>
+          <p class="meta">Since Mar 2026<br>Running</p>
+          <p><strong>Personal Project.</strong> The cluster this page runs on. Seven scattered servers became one K3s cluster, with GitOps through Argo CD, automatic certificates and Ansible.</p>
+          <p class="tech">K3s, Argo CD, Ansible, GitOps</p>
           <div class="workload-links">
             <a class="more" href="k3s-cluster.html" aria-describedby="title-k3s-kubernetes-cluster">Case study</a>
           </div>

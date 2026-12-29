@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes-kluster med K3s, Anton Sätterkvist</title>
+  <meta name="description" content="Hur Anton Sätterkvist flyttade sju utspridda servrar till ett Kubernetes-kluster, med Argo CD, automatiska certifikat och Ansible.">
+  <link rel="canonical" href="https://antonsatt.com/sv/k3s-cluster.html">
+  <link rel="alternate" hreflang="en" href="https://antonsatt.com/k3s-cluster.html">
+  <link rel="alternate" hreflang="sv" href="https://antonsatt.com/sv/k3s-cluster.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Kubernetes-kluster med K3s, Anton Sätterkvist">
+  <meta property="og:description" content="Hur Anton Sätterkvist flyttade sju utspridda servrar till ett Kubernetes-kluster, med Argo CD, automatiska certifikat och Ansible.">
+  <meta property="og:url" content="https://antonsatt.com/sv/k3s-cluster.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Huvudmeny">
+    <ul>
+      <li><a href="about.html">Om mig</a></li>
+      <li><a href="index.html#work">Jobbet</a></li>
+      <li><a href="index.html#events">Event</a></li>
+      <li><a href="index.html#photos">Bilder</a></li>
+      <li><a href="projects.html" aria-current="page">Projekt</a></li>
+      <li><a href="index.html#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="lang" href="../k3s-cluster.html" hreflang="en" lang="en"><img src="../assets/flags/en.svg" width="24" height="15" alt="">English</a>
+</header>
+
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">Sju servrar blev ett kluster</p>
+        <h1>Kubernetes-kluster med K3s</h1>
+        <p class="lead">Jag flyttade sju utspridda servrar till ett Kubernetes-kluster, och den här sidan körs på det. Git beskriver hur allt ska se ut, och Argo CD ser till att det blir så.</p>
+        <div class="actions"><a class="button" href="#live">Testa live</a><a href="projects.html">Alla projekt</a></div>
+      </div>
+      <figure>
+        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="../assets/k3s-services.jpg" aria-label="Förstora: fyra av sidorna som körs på klustret"><img src="../assets/k3s-services.jpg" width="1280" height="776" alt="antonsatt.com, CarbonShift, Where does your app live? och SSH Radar"></button></div>
+        <figcaption>Fyra av sidorna som körs på klustret</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Typ</dt><dd>Infrastruktur, Kubernetes, GitOps</dd></div>
+      <div><dt>Status</dt><dd>I drift, sedan mars 2026</dd></div>
+      <div><dt>Kör</dt><dd>Fyra sidor, GitLab och en Discord-bot</dd></div>
+      <div><dt>Beskrivet i</dt><dd>Git, alltihop</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <h2>Problemet</h2>
+    <p class="side">Jag hade sju servrar utspridda på DigitalOcean, Oracle Cloud, AWS, en Raspberry Pi och ett hemlabb, var och en uppsatt för hand. Webbplatser kördes på PM2 och nginx, en Discord-bot som en systemd-tjänst, och en betalserver för bitcoin åt upp 40 GB disk. Inga säkerhetskopior. Ingen orkestrering. Hade en server dött hade jag fått bygga upp den ur minnet.</p>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <blockquote class="quote">"Min egen infrastruktur ska spegla det jag lär mig. Kubernetes, GitOps, infrastruktur som kod. Inte utspridda servrar med nginx-filer skrivna för hand."</blockquote>
+    </div>
+  </section>
+
+  <section class="stone section">
+    <div class="wrap">
+      <h2>Så går en ändring live</h2>
+      <ol class="three">
+        <li><p class="when">1</p><h3>En pull request</h3><p>Varje ändring börjar i Git. GitHub Actions bygger imagen en gång och testar den.</p></li>
+        <li><p class="when">2</p><h3>Ett ja</h3><p>Inget rullas ut förrän jag har godkänt det. En säkerhetskopia tas först.</p></li>
+        <li><p class="when">3</p><h3>Argo CD gör jobbet</h3><p>Den ser att Git har ändrats och uppdaterar klustret. Nya poddar är uppe innan de gamla försvinner, så ingen märker något.</p></li>
+        <li><p class="when">4</p><h3>Traefik och cert-manager</h3><p>Traefik skickar varje adress till rätt app. cert-manager hämtar certifikaten från Let's Encrypt och förnyar dem.</p></li>
+        <li><p class="when">5</p><h3>Det lagar sig självt</h3><p>Kraschar en pod startar Kubernetes en ny. Ändrar någon något för hand ändrar Argo CD tillbaka.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Det här körs</h2>
+    <ul class="three">
+      <li><h3>antonsatt.com</h3><p class="meta">nginx</p><p>Sidan du läser nu. Statiska filer, ingen databas.</p></li>
+      <li><h3>CarbonShift</h3><p class="meta">FastAPI</p><p>Visar var servrar skulle släppa ut mindre och kosta mindre, i fem moln. En enda container som inte sparar något.</p></li>
+      <li><h3>Where does your app live?</h3><p class="meta">Python, PostgreSQL</p><p>Klistra in en domän och se vem som äger servrarna bakom den.</p></li>
+      <li><h3>SSH Radar</h3><p class="meta">React, Grafana, PostgreSQL</p><p>Inloggningsattacker från bottar, live på en karta. Mer än 280&nbsp;000 försök hittills.</p></li>
+      <li><h3>GitLab CE</h3><p class="meta">Docker</p><p>Min egen GitLab. Den körs bredvid klustret i Docker och får sin adress och sitt certifikat från det.</p></li>
+      <li><h3>Sattbot</h3><p class="meta">Python, discord.py</p><p>En Discord-bot med moderering, nyhetsflöden och några fåniga kommandon.</p></li>
+    </ul>
+    <div class="split" id="live">
+      <h3 class="large">Testa live</h3>
+      <ul class="links">
+        <li><a href="https://carbonshift.antonsatt.com" target="_blank" rel="noopener">CarbonShift</a></li>
+        <li><a href="https://wdyal.antonsatt.com" target="_blank" rel="noopener">Where does your app live?</a></li>
+        <li><a href="https://ssh-radar.antonsatt.com" target="_blank" rel="noopener">SSH Radar</a></li>
+        <li><a href="https://git.antonsatt.com" target="_blank" rel="noopener">GitLab</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <h2>Vad jag bestämde</h2>
+      <ul class="three">
+        <li><p class="large">7→1</p><h3>Ett kluster, beskrivet i Git</h3><p>Sju servrar som jag hade satt upp för hand blev ett kluster som går att bygga igen från kod.</p></li>
+        <li><p class="large">0</p><h3>Nycklar till klustret i CI</h3><p>GitHub Actions bygger och testar men når aldrig servern. Argo CD hämtar ändringen själv.</p></li>
+        <li><p class="large">1</p><h3>Godkännande innan något ändras</h3><p>Uppdateringar kommer som pull requests. Efter ett ja rullas de ut och kontrolleras.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="split">
+      <h2>Övervakat utifrån</h2>
+      <p class="side">Övervakningen körs hemma, inte i klustret. Den som vakar ska inte stå på samma infrastruktur som den vakar över.</p>
+    </div>
+    <ul class="three">
+      <li><h3><a href="https://github.com/AntonSatt/are-we-up" target="_blank" rel="noopener">Are We Up</a></h3><p>Mitt eget verktyg, byggt på Prometheus och Alertmanager. Det frågar varje sida om den är uppe och larmar när någon inte är det.</p></li>
+      <li><h3>Grafana</h3><p>Visar drifttid, svarstider och hur servrarna mår.</p></li>
+      <li><h3>Byggt med</h3><p>K3s, Argo CD, Traefik, cert-manager, Ansible, Docker, GitHub Actions, Renovate, Prometheus, Grafana, PostgreSQL</p></li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>Mer att titta på</h2><a class="go" href="projects.html">Alla projekt</a></div>
+    <div class="cards">
+      <a class="card" href="fixathon.html"><img src="../assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, december 2026<strong>Robotarmen</strong></span></a>
+      <a class="card" href="carbon-shift.html"><img src="../assets/events/carbonshift-stage.jpg" width="490" height="556" loading="lazy" style="object-position: 60% 30%" alt=""><span>1:a plats, november 2025<strong>CarbonShift</strong></span></a>
+      <a class="card" href="projects.html#sky-radar"><img src="../assets/sky-radar.jpg" width="900" height="506" loading="lazy" style="object-position: 30% 50%" alt=""><span>Byte Me, oktober 2026<strong>Sky Radar</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Jag tar gärna ett snack om DevOps, moln, AI och säkerhet.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Säg hej</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">Den här sidan körs på ett litet Kubernetes-kluster som jag sköter själv. <a href="https://github.com/AntonSatt/personal-portfolio">Koden</a> är öppen.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Förstorad bild">
+  <button class="lightbox-close" type="button">Stäng</button>
+  <img src="" alt="">
+</div>
+</body>
+</html>

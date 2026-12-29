@@ -2,6 +2,23 @@
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+const text = document.documentElement.lang === 'sv' ? {
+    pause: 'Pausa videon', play: 'Spela videon', enlarged: 'Förstorad bild',
+    sending: 'Skickar…', sent: 'Skickat', thanks: 'Tack för ditt meddelande! Jag hör av mig snart.',
+    error: 'Fel: ', failed: 'Det gick inte att skicka. Försök igen.',
+    offline: 'Ingen kontakt med nätet. Kontrollera anslutningen och försök igen.',
+} : {
+    pause: 'Pause video', play: 'Play video', enlarged: 'Enlarged image',
+    sending: 'Sending…', sent: 'Message sent', thanks: "Message sent successfully! I'll get back to you soon.",
+    error: 'Error: ', failed: 'Failed to send message. Please try again.',
+    offline: 'Network error. Please check your connection and try again.',
+};
+
+/* ------------------------------------------------------------
+   Changing language keeps the place on the page.
+   ------------------------------------------------------------ */
+document.querySelector('.lang')?.addEventListener('click', e => { e.currentTarget.hash = location.hash; });
+
 /* ------------------------------------------------------------
    Old links to parts of the home page that now have their own page.
    ------------------------------------------------------------ */
@@ -27,13 +44,13 @@ function setUpVideo(video) {
     let visible = false;
 
     function update() {
-        button.textContent = wanted ? 'Pause video' : 'Play video';
+        button.textContent = wanted ? text.pause : text.play;
         if (wanted && visible) {
             video.play().catch(error => {
                 // AbortError only means that pause() came first.
                 if (error.name === 'AbortError') return;
                 wanted = false;
-                button.textContent = 'Play video';
+                button.textContent = text.play;
             });
         } else {
             video.pause();
@@ -137,7 +154,7 @@ function showToast(message, type = 'success') {
         const payload = new FormData(form);
         submitButton.disabled = true;
         formInputs.forEach(input => { input.disabled = true; });
-        submitButton.textContent = 'Sending…';
+        submitButton.textContent = text.sending;
 
         function restore() {
             submitButton.textContent = originalLabel;
@@ -153,21 +170,21 @@ function showToast(message, type = 'success') {
             });
 
             if (response.ok) {
-                submitButton.textContent = 'Message sent';
-                showToast("Message sent successfully! I'll get back to you soon.", 'success');
+                submitButton.textContent = text.sent;
+                showToast(text.thanks, 'success');
                 form.reset();
                 setTimeout(restore, 3000);
             } else {
                 const data = await response.json();
                 if (data.errors) {
-                    showToast('Error: ' + data.errors.map(error => error.message).join(', '), 'error');
+                    showToast(text.error + data.errors.map(error => error.message).join(', '), 'error');
                 } else {
-                    showToast('Failed to send message. Please try again.', 'error');
+                    showToast(text.failed, 'error');
                 }
                 restore();
             }
         } catch (error) {
-            showToast('Network error. Please check your connection and try again.', 'error');
+            showToast(text.offline, 'error');
             console.error('Form submission error:', error);
             restore();
         }
@@ -187,7 +204,7 @@ function showToast(message, type = 'success') {
 
     function open(src, alt, trigger) {
         img.src = src;
-        img.alt = alt || 'Enlarged image';
+        img.alt = alt || text.enlarged;
         box.classList.add('open');
         lastTrigger = trigger;
         const closeBtn = box.querySelector('.lightbox-close');

@@ -33,6 +33,7 @@ Then open <http://localhost:8080>.
 | Path | Purpose |
 |------|---------|
 | `index.html`, `projects.html`, `about.html` | The three main pages. The others are one project or job each |
+| `sv/` | The same pages in Swedish. Change both languages: the smoke test compares their parts and links |
 | `styles.css` | Shared look, with a list of its parts at the top. `catalog.css` and `article.css` add to it |
 | `script.js` | Small extras. Every page can be read without it |
 | `sitemap.xml` | Every page must be listed, the smoke test checks it |

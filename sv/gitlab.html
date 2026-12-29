@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Egen GitLab, Anton Sätterkvist</title>
+  <meta name="description" content="En egen GitLab på en molnserver, uppsatt av Anton Sätterkvist för att lära sig verktygen som används på riktigt.">
+  <link rel="canonical" href="https://antonsatt.com/sv/gitlab.html">
+  <link rel="alternate" hreflang="en" href="https://antonsatt.com/gitlab.html">
+  <link rel="alternate" hreflang="sv" href="https://antonsatt.com/sv/gitlab.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Egen GitLab, Anton Sätterkvist">
+  <meta property="og:description" content="En egen GitLab på en molnserver, uppsatt av Anton Sätterkvist för att lära sig verktygen som används på riktigt.">
+  <meta property="og:url" content="https://antonsatt.com/sv/gitlab.html">
+  <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <link rel="preload" href="../assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+<header class="wrap top">
+  <a class="name" href="index.html">Anton Sätterkvist</a>
+  <nav aria-label="Huvudmeny">
+    <ul>
+      <li><a href="about.html">Om mig</a></li>
+      <li><a href="index.html#work">Jobbet</a></li>
+      <li><a href="index.html#events">Event</a></li>
+      <li><a href="index.html#photos">Bilder</a></li>
+      <li><a href="projects.html" aria-current="page">Projekt</a></li>
+      <li><a href="index.html#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="lang" href="../gitlab.html" hreflang="en" lang="en"><img src="../assets/flags/en.svg" width="24" height="15" alt="">English</a>
+</header>
+
+<main id="main" class="case">
+  <div class="green">
+    <div class="wrap hero">
+      <div>
+        <p class="tag">En hel DevOps-plattform</p>
+        <h1>Egen GitLab</h1>
+        <p class="lead">En egen GitLab CE på en molnserver, som ersatte en tidigare Forgejo. Uppsatt för att få praktisk erfarenhet av DevOps-verktyg och drift på riktigt.</p>
+        <div class="actions"><a class="button" href="https://git.antonsatt.com/Kaffe" target="_blank" rel="noopener">Testa</a><a href="https://github.com/AntonSatt/gitlab-self-host" target="_blank" rel="noopener">Se koden</a></div>
+      </div>
+      <figure style="max-width: 544px">
+        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="../assets/gitlab.png" aria-label="Förstora: Egen GitLab"><img src="../assets/gitlab.png" width="544" height="333" alt="Egen GitLab"></button></div>
+        <figcaption>Egen GitLab</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats stats--words">
+      <div><dt>Typ</dt><dd>Infrastruktur, DevOps</dd></div>
+      <div><dt>När</dt><dd>Mar 2026</dd></div>
+      <div><dt>Status</dt><dd>I drift</dd></div>
+      <div><dt>Körs på</dt><dd>Molnserver</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section split">
+    <h2>Varför jag byggde den</h2>
+    <p class="side">Jag körde Forgejo som min egen Git-plattform. Den fungerade jättebra, men som DevOps-student ville jag lära mig verktygen som faktiskt används i branschen. GitLab är en av de mest använda DevOps-plattformarna, med CI/CD, ärenden, containerregister och mer på ett ställe. Så jag bestämde mig för att flytta.</p>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <blockquote class="quote">"Målet var inte bara att byta ett Git-gränssnitt mot ett annat. GitLab CE ger mig en hel DevOps-plattform att experimentera med: pipelines, runners, miljöer och utrullningar. När jag kör den själv äger jag hela kedjan och får praktisk erfarenhet av att driva ett stort system med riktiga resursgränser."</blockquote>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Det här kan den</h2>
+    <ul class="three">
+      <li><h3>Körs i Docker</h3><p>GitLab CE i Docker Compose, så att det är lätt att sköta, säkerhetskopiera och bygga upp igen.</p></li>
+      <li><h3>Inställd för att dra lite resurser</h3><p>Anpassad för en liten molnserver: tjänster som inte behövs är avstängda (övervakning, containerregister, exporters) och webbservern är inställd för att använda så lite som möjligt.</p></li>
+      <li><h3>HTTPS med certifikat som förnyas själva</h3><p>Säkrad med Let's Encrypt genom Certbot, med Nginx som reverse proxy som sköter TLS.</p></li>
+      <li><h3>Git över SSH</h3><p>Git fungerar över SSH på en egen port, och kloningsadresserna visar rätt uppgifter automatiskt.</p></li>
+      <li><h3>Växlingsminne</h3><p>Växlingsutrymme som skyddsnät för ett minneskrävande program på en billig server.</p></li>
+      <li><h3>Byggt med</h3><p>GitLab CE, Docker Compose, Nginx, Let's Encrypt, PostgreSQL, Redis, Ubuntu 24.04 LTS, Certbot</p></li>
+    </ul>
+  </section>
+
+  <section class="green section">
+    <div class="wrap">
+      <div class="head"><h2>Arkitektur</h2></div>
+      <ol class="latest">
+        <li><p class="when">1</p><h3>Användare → HTTPS</h3><p>→ Nginx (TLS med Let's Encrypt)</p><p>→ GitLab CE (Docker) :80</p></li>
+        <li><p class="when">2</p><h3>Användare → SSH</h3><p>→ GitLab SSH (Docker)</p></li>
+      </ol>
+      <div class="actions"><a href="https://git.antonsatt.com/Kaffe" target="_blank" rel="noopener">Öppna GitLab</a><a href="https://git.antonsatt.com/Kaffe/gitlab-self-hosted" target="_blank" rel="noopener">Källkod (GitLab)</a><a href="https://github.com/AntonSatt/gitlab-self-host" target="_blank" rel="noopener">Källkod (GitHub)</a></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head"><h2>Mer att titta på</h2><a class="go" href="projects.html">Alla projekt</a></div>
+    <div class="cards">
+      <a class="card" href="carbon-shift.html"><img src="../assets/events/carbonshift-stage.jpg" width="490" height="556" loading="lazy" style="object-position: 60% 30%" alt=""><span>1:a plats, november 2025<strong>CarbonShift</strong></span></a>
+      <a class="card" href="chas-hack.html"><img src="../assets/events/chas-hack-group.jpg" width="1200" height="536" loading="lazy" style="object-position: 14% 50%" alt=""><span>Medarrangör, januari 2026<strong>Chas Hack</strong></span></a>
+      <a class="card" href="fixathon.html"><img src="../assets/fixathon/team.jpg" width="1600" height="1200" loading="lazy" style="object-position: 8% 50%" alt=""><span>Norrsken, december 2026<strong>Robotarmen</strong></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="green section">
+  <div class="wrap">
+    <p class="closing">Jag tar gärna ett snack om DevOps, moln, AI och säkerhet.</p>
+    <div class="say-hi">
+      <a class="button" href="index.html#contact">Säg hej</a>
+      <ul class="links">
+        <li><a class="js-mail" data-u="anton" data-d="antonsatt.com" href="index.html#contact">anton [at] antonsatt.com</a></li>
+        <li><a href="https://www.linkedin.com/in/anton-satterkvist/">LinkedIn</a></li>
+        <li><a href="https://github.com/antonsatt">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="colophon">Den här sidan körs på ett litet Kubernetes-kluster som jag sköter själv. <a href="https://github.com/AntonSatt/personal-portfolio">Koden</a> är öppen.</p>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Förstorad bild">
+  <button class="lightbox-close" type="button">Stäng</button>
+  <img src="" alt="">
+</div>
+</body>
+</html>

@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>K3s Kubernetes cluster, Anton Sätterkvist</title>
-  <meta name="description" content="How Anton Sätterkvist moved 7 scattered servers into one Kubernetes cluster on Oracle Cloud&#x27;s free tier, with Argo CD, automatic SSL and Ansible.">
+  <meta name="description" content="How Anton Sätterkvist moved seven scattered servers into one Kubernetes cluster, with Argo CD, automatic certificates and Ansible.">
   <link rel="canonical" href="https://antonsatt.com/k3s-cluster.html">
+  <link rel="alternate" hreflang="en" href="https://antonsatt.com/k3s-cluster.html">
+  <link rel="alternate" hreflang="sv" href="https://antonsatt.com/sv/k3s-cluster.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Anton Sätterkvist">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="K3s Kubernetes cluster, Anton Sätterkvist">
-  <meta property="og:description" content="How Anton Sätterkvist moved 7 scattered servers into one Kubernetes cluster on Oracle Cloud&#x27;s free tier, with Argo CD, automatic SSL and Ansible.">
+  <meta property="og:description" content="How Anton Sätterkvist moved seven scattered servers into one Kubernetes cluster, with Argo CD, automatic certificates and Ansible.">
   <meta property="og:url" content="https://antonsatt.com/k3s-cluster.html">
   <meta property="og:image" content="https://antonsatt.com/assets/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -29,140 +32,107 @@
   <nav aria-label="Main">
     <ul>
       <li><a href="about.html">About</a></li>
+      <li><a href="index.html#work">Work</a></li>
       <li><a href="index.html#events">Events</a></li>
       <li><a href="index.html#photos">Photos</a></li>
-      <li><a href="index.html#work">Work</a></li>
       <li><a href="projects.html" aria-current="page">Projects</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
+  <a class="lang" href="sv/k3s-cluster.html" hreflang="sv" lang="sv"><img src="assets/flags/sv.svg" width="24" height="15" alt="">Svenska</a>
 </header>
 
 <main id="main" class="case">
   <div class="green">
     <div class="wrap hero">
       <div>
-        <p class="tag">with GitOps &amp; Zero Cost</p>
+        <p class="tag">Seven servers became one cluster</p>
         <h1>K3s Kubernetes Cluster</h1>
-        <p class="lead">Consolidated 7 scattered servers into a production-grade Kubernetes cluster running on Oracle Cloud's free tier. Fully automated deployments with ArgoCD, automatic SSL, and Infrastructure as Code with Ansible. Monthly cost: $0.</p>
+        <p class="lead">I moved seven scattered servers into one Kubernetes cluster, and this page runs on it. Git describes how everything should look, and Argo CD makes it so.</p>
         <div class="actions"><a class="button" href="#live">Live services</a><a href="projects.html">All projects</a></div>
       </div>
       <figure>
-        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="assets/argocd.png" aria-label="Enlarge: ArgoCD Dashboard — Cluster Health"><img src="assets/argocd.png" width="1138" height="690" alt="ArgoCD Dashboard — Cluster Health"></button></div>
-        <figcaption>ArgoCD Dashboard — Cluster Health</figcaption>
+        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="assets/k3s-services.jpg" aria-label="Enlarge: four of the sites that run on the cluster"><img src="assets/k3s-services.jpg" width="1280" height="776" alt="antonsatt.com, CarbonShift, Where does your app live? and SSH Radar"></button></div>
+        <figcaption>Four of the sites that run on the cluster</figcaption>
       </figure>
     </div>
   </div>
 
   <div class="wrap">
     <dl class="stats stats--words">
-      <div><dt>Type</dt><dd>Infrastructure / Kubernetes / GitOps</dd></div>
-      <div><dt>Status</dt><dd>Live &amp; Running, March 2026 - Ongoing</dd></div>
-      <div><dt>Monthly cost</dt><dd>$0 (Oracle Cloud Free Tier)</dd></div>
-      <div><dt>Compute</dt><dd>2x ARM64 VMs (4 CPU, 24GB RAM total)</dd></div>
+      <div><dt>Type</dt><dd>Infrastructure, Kubernetes, GitOps</dd></div>
+      <div><dt>Status</dt><dd>Running, since March 2026</dd></div>
+      <div><dt>Runs</dt><dd>Four sites, GitLab and a Discord bot</dd></div>
+      <div><dt>Described in</dt><dd>Git, all of it</dd></div>
     </dl>
   </div>
 
   <section class="wrap section split">
-    <h2>The Problem</h2>
-    <p class="side">I had 7 different servers spread across DigitalOcean, Oracle Cloud, AWS, a Raspberry Pi, and a homelab — each configured manually with no standardization. Websites ran via PM2 and nginx, a Discord bot ran as a systemd service, and a Bitcoin payment server ate 40GB of disk space. No backups. No orchestration. If any server died, I'd have to rebuild from memory.</p>
-  </section>
-
-  <section class="stone section">
-    <div class="wrap">
-      <blockquote class="quote">"I'm a DevOps student — my own infrastructure should reflect what I'm learning. Kubernetes, GitOps, Infrastructure as Code. Not scattered VMs with manual nginx configs."</blockquote>
-    </div>
-  </section>
-
-  <section class="wrap section split">
-    <h2>The Solution</h2>
-    <p class="side">Consolidated everything into a 2-node K3s Kubernetes cluster on Oracle Cloud's always-free ARM64 VMs (24GB RAM total), with a full GitOps pipeline.</p>
+    <h2>The problem</h2>
+    <p class="side">I had seven servers spread across DigitalOcean, Oracle Cloud, AWS, a Raspberry Pi and a homelab, each one set up by hand. Websites ran on PM2 and nginx, a Discord bot ran as a systemd service, and a Bitcoin payment server ate 40 GB of disk space. No backups. No orchestration. If a server died, I would have had to rebuild it from memory.</p>
   </section>
 
   <section class="dark section">
     <div class="wrap">
-      <h2 class="above">Architecture Overview</h2>
-      <figure>
-        <div class="pic pic--whole"><button class="zoomable" type="button" data-full="assets/k3s-cluster.svg" aria-label="Enlarge: Infrastructure Architecture Diagram"><img src="assets/k3s-cluster.svg" width="800" height="580" loading="lazy" alt="Infrastructure Architecture Diagram"></button></div>
-        <figcaption>Infrastructure Architecture Diagram</figcaption>
-      </figure>
+      <blockquote class="quote">"My own infrastructure should reflect what I'm learning. Kubernetes, GitOps, Infrastructure as Code. Not scattered VMs with manual nginx configs."</blockquote>
     </div>
   </section>
 
   <section class="stone section">
     <div class="wrap">
-      <h2>How Deployments Work</h2>
+      <h2>How a change goes live</h2>
       <ol class="three">
-        <li><p class="when">1</p><h3>Push to GitHub</h3><p>Edit a Kubernetes manifest in the IaC repository and push. That's the only manual step.</p></li>
-        <li><p class="when">2</p><h3>ArgoCD detects the change</h3><p>ArgoCD polls the GitHub repo every 3 minutes. When it sees a diff, it calculates what needs to change on the cluster.</p></li>
-        <li><p class="when">3</p><h3>Kubernetes applies the update</h3><p>ArgoCD runs <code>kubectl apply</code> automatically. Old pods are replaced with new ones via rolling updates — zero downtime.</p></li>
-        <li><p class="when">4</p><h3>Traefik routes traffic, cert-manager handles SSL</h3><p>Traefik reads Ingress rules and routes requests by hostname. cert-manager automatically issues and renews Let's Encrypt certificates.</p></li>
-        <li><p class="when">5</p><h3>Self-healing</h3><p>If a pod crashes, Kubernetes restarts it. If someone manually changes something on the cluster, ArgoCD reverts it to match git. Git is the single source of truth.</p></li>
+        <li><p class="when">1</p><h3>A pull request</h3><p>Every change starts in Git. GitHub Actions builds the image once and tests it.</p></li>
+        <li><p class="when">2</p><h3>A yes</h3><p>Nothing is rolled out before I approve it. A backup is taken first.</p></li>
+        <li><p class="when">3</p><h3>Argo CD does the work</h3><p>It sees that Git has changed and updates the cluster. New pods are up before the old ones go away, so nobody notices.</p></li>
+        <li><p class="when">4</p><h3>Traefik and cert-manager</h3><p>Traefik sends each address to the right app. cert-manager gets the certificates from Let's Encrypt and renews them.</p></li>
+        <li><p class="when">5</p><h3>It heals itself</h3><p>If a pod crashes, Kubernetes starts a new one. If someone changes something by hand, Argo CD changes it back.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="wrap section">
-    <h2>What's Running</h2>
+    <h2>What's running</h2>
     <ul class="three">
-      <li><h3>antonsatt.com</h3><p>nginx:alpine</p><p>Portfolio site. Static HTML served by nginx. Auto-deployed via GitHub Actions on every push.</p></li>
-      <li><h3>CarbonShift</h3><p>FastAPI</p><p>Shows where servers would emit less and cost less, across five clouds. One read-only container that stores nothing.</p></li>
-      <li><h3>SSH Radar</h3><p>React + Grafana + PostgreSQL</p><p>Real-time SSH attack monitoring with 280,000+ recorded login attempts. Grafana dashboards with world map visualization.</p></li>
-      <li><h3>GitLab CE</h3><p>Docker (proxied via K3s)</p><p>Self-hosted GitLab instance for private repositories. Runs in Docker, proxied through K3s Traefik ingress with auto-SSL.</p></li>
-      <li><h3>Sattbot</h3><p>Python + discord.py</p><p>Custom Discord bot with moderation, RSS feeds, and fun commands. Runs as a headless pod with no web UI.</p></li>
-      <li><h3>Services hosted</h3><p>6 apps + ArgoCD + cert-manager</p></li>
+      <li><h3>antonsatt.com</h3><p class="meta">nginx</p><p>The page you are reading. Static files, no database.</p></li>
+      <li><h3>CarbonShift</h3><p class="meta">FastAPI</p><p>Shows where servers would emit less and cost less, across five clouds. One read-only container that stores nothing.</p></li>
+      <li><h3>Where does your app live?</h3><p class="meta">Python, PostgreSQL</p><p>Paste a domain and see who owns the servers behind it.</p></li>
+      <li><h3>SSH Radar</h3><p class="meta">React, Grafana, PostgreSQL</p><p>Login attacks from bots, live on a map. More than 280,000 attempts so far.</p></li>
+      <li><h3>GitLab CE</h3><p class="meta">Docker</p><p>My own GitLab. It runs beside the cluster in Docker and gets its address and certificate from it.</p></li>
+      <li><h3>Sattbot</h3><p class="meta">Python, discord.py</p><p>A Discord bot with moderation, news feeds and a few silly commands.</p></li>
     </ul>
     <div class="split" id="live">
       <h3 class="large">Live services</h3>
       <ul class="links">
-        <li><a href="https://antonsatt.com" target="_blank" rel="noopener">antonsatt.com</a></li>
-        <li><a href="https://carbonshift.antonsatt.com" target="_blank" rel="noopener">carbonshift.antonsatt.com</a></li>
-        <li><a href="https://ssh-radar.antonsatt.com" target="_blank" rel="noopener">ssh-radar.antonsatt.com</a></li>
-        <li><a href="https://git.antonsatt.com" target="_blank" rel="noopener">git.antonsatt.com (GitLab)</a></li>
-        <li><a href="https://argocd.antonsatt.com" target="_blank" rel="noopener">argocd.antonsatt.com</a></li>
+        <li><a href="https://carbonshift.antonsatt.com" target="_blank" rel="noopener">CarbonShift</a></li>
+        <li><a href="https://wdyal.antonsatt.com" target="_blank" rel="noopener">Where does your app live?</a></li>
+        <li><a href="https://ssh-radar.antonsatt.com" target="_blank" rel="noopener">SSH Radar</a></li>
+        <li><a href="https://git.antonsatt.com" target="_blank" rel="noopener">GitLab</a></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="stone section">
-    <div class="wrap">
-      <div class="split">
-        <h2>External Monitoring (Raspberry Pi)</h2>
-        <p class="side">A Raspberry Pi 4 at home runs independently from the cluster, monitoring everything from the outside — because your monitoring shouldn't run on the same infrastructure it's watching.</p>
-      </div>
-      <ul class="three">
-        <li><h3>are-we-up</h3><p>Prometheus + Blackbox</p><p>Uptime monitoring with Prometheus, Blackbox Exporter, and Alertmanager. Sends Discord alerts when any site goes down.</p></li>
-        <li><h3>Grafana Dashboards</h3><p>grafana/grafana</p><p>Visualizes uptime, response times, and node metrics (CPU, memory, disk) across all servers via node-exporter and cAdvisor.</p></li>
-        <li><h3>Nextcloud</h3><p>linuxserver/nextcloud</p><p>Self-hosted file storage and sync. Personal data stays at home, not on a cloud provider.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="dark section">
-    <div class="wrap split">
-      <div>
-        <h2 class="above">Infrastructure Layers</h2>
-        <h3>Built with</h3>
-        <p class="note">K3s, ArgoCD, Traefik, cert-manager, Ansible, Docker, Let's Encrypt, GitHub Actions, Oracle Cloud, ARM64 (Ampere), Grafana, PostgreSQL</p>
-      </div>
-      <ol class="dates">
-        <li><span>Layer 1</span><div><h3>Server Provisioning (Ansible)</h3><p>Ansible playbooks handle SSH hardening, fail2ban, Docker, and iptables configuration. If a server dies, one command rebuilds it: <code>ansible-playbook site.yml</code></p></div></li>
-        <li><span>Layer 2</span><div><h3>Container Orchestration (K3s)</h3><p>K3s is a lightweight, production-grade Kubernetes distribution. Two ARM64 nodes connected via VXLAN overlay network. Comes with Traefik for ingress and CoreDNS for service discovery.</p></div></li>
-        <li><span>Layer 3</span><div><h3>GitOps (ArgoCD)</h3><p>ArgoCD watches the GitHub repository and automatically syncs Kubernetes manifests to the cluster. Every change is tracked in git history. Self-healing ensures the cluster always matches the desired state.</p></div></li>
-        <li><span>Layer 4</span><div><h3>SSL (cert-manager + Let's Encrypt)</h3><p>Fully automated certificate lifecycle. Add an annotation to an Ingress resource and cert-manager handles issuance, validation, and renewal. Zero manual certificate management.</p></div></li>
-      </ol>
     </div>
   </section>
 
   <section class="green section">
     <div class="wrap">
-      <h2>Key Decisions</h2>
+      <h2>What I decided</h2>
       <ul class="three">
-        <li><p class="large">$0</p><h3>Monthly infrastructure cost</h3><p>Oracle Cloud Always Free tier provides 2 ARM64 VMs with 12GB RAM each — enough for all services with room to grow.</p></li>
-        <li><p class="large">7→2</p><h3>Servers consolidated</h3><p>From 7 manually configured servers across 4 providers down to 2 nodes in a single K3s cluster with full IaC.</p></li>
-        <li><p class="large">0</p><h3>Manual deployment steps</h3><p>Push to git and ArgoCD handles the rest. GitHub Actions builds container images on push for the portfolio site.</p></li>
+        <li><p class="large">7→1</p><h3>One cluster, described in Git</h3><p>Seven servers I had set up by hand became one cluster that can be built again from code.</p></li>
+        <li><p class="large">0</p><h3>Keys to the cluster in CI</h3><p>GitHub Actions builds and tests, but never reaches the server. Argo CD fetches the change itself.</p></li>
+        <li><p class="large">1</p><h3>Approval before anything changes</h3><p>Updates arrive as pull requests. After a yes they are rolled out and checked.</p></li>
       </ul>
     </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="split">
+      <h2>Watched from the outside</h2>
+      <p class="side">The monitoring runs at home, not in the cluster. Your monitoring shouldn't run on the same infrastructure it's watching.</p>
+    </div>
+    <ul class="three">
+      <li><h3><a href="https://github.com/AntonSatt/are-we-up" target="_blank" rel="noopener">Are We Up</a></h3><p>My own tool, built on Prometheus and Alertmanager. It asks every site if it is up and sends an alert when one is not.</p></li>
+      <li><h3>Grafana</h3><p>Shows uptime, response times and how the servers are doing.</p></li>
+      <li><h3>Built with</h3><p>K3s, Argo CD, Traefik, cert-manager, Ansible, Docker, GitHub Actions, Renovate, Prometheus, Grafana, PostgreSQL</p></li>
+    </ul>
   </section>
 
   <section class="wrap section">
