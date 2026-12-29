@@ -211,6 +211,8 @@ pre code { font: inherit; }
 /* First screen */
 .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--gap); align-items: center; padding-block: clamp(2.25rem, 4.5vw, 4rem); }
 .hero .pic { aspect-ratio: 4 / 5; }
+.hero .portrait { width: 100%; max-width: 22rem; justify-self: end; }
+.portrait .pic { aspect-ratio: 765 / 1125; }
 
 /* Numbers */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
@@ -299,6 +301,7 @@ h2 + .side { margin-top: 1rem; }
 @media (max-width: 56rem) {
   .hero, .latest, .three, .places { grid-template-columns: minmax(0, 1fr); }
   .office .pic { aspect-ratio: 3 / 2; }
+  .hero .portrait { justify-self: start; }
   .hero figure { max-width: 34rem; } /* no picture larger than its own size */
   .stats, .cells { grid-template-columns: 1fr 1fr; }
   .stats div:nth-child(3) { border-left: 0; padding-left: 0; }
