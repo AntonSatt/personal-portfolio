@@ -275,6 +275,8 @@ h2 + .side { margin-top: 1rem; }
 .places li { font-size: clamp(1.25rem, 2vw, 1.625rem); letter-spacing: -.025em; }
 
 /* Work */
+.office { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.office .pic { aspect-ratio: 20 / 9; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.25rem, 2.5vw, 2rem); margin-block: clamp(2.25rem, 4vw, 3.25rem) 2.25rem; list-style: none; }
 .three li { border-top: 2px solid var(--ink); padding-top: 1.125rem; }
 .three p { margin-top: .625rem; color: var(--quiet); }
@@ -296,6 +298,7 @@ h2 + .side { margin-top: 1rem; }
 
 @media (max-width: 56rem) {
   .hero, .latest, .three, .places { grid-template-columns: minmax(0, 1fr); }
+  .office .pic { aspect-ratio: 3 / 2; }
   .hero figure { max-width: 34rem; } /* no picture larger than its own size */
   .stats, .cells { grid-template-columns: 1fr 1fr; }
   .stats div:nth-child(3) { border-left: 0; padding-left: 0; }
