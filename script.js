@@ -29,6 +29,8 @@ document.querySelector('.lang')?.addEventListener('click', e => { e.currentTarge
         'sky-radar', 'sales-package-engine', 'developer-portal', 'are-you-dead',
         'self-service-platform', 'doom-meme-edition'];
     if (id === 'now') location.replace('#work');
+    else if (id === 'about') location.replace('about.html');
+    else if (id === 'photos') location.replace('about.html#evidence');
     else if (id === 'journey' || id === 'evidence') location.replace('about.html#' + id);
     else if (projects.includes(id)) location.replace('projects.html#' + id);
 })();

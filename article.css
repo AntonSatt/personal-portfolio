@@ -16,7 +16,6 @@
 
 /* Text */
 .case .lead + .lead { margin-top: 1rem; }
-.case .side + .side { margin-top: 1.125rem; }
 .note { margin-top: 1rem; }
 .dark .note { color: var(--quiet); }
 .meta { font-size: .9375rem; line-height: 1.45; color: var(--quiet); }

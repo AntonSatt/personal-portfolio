@@ -214,6 +214,10 @@ pre code { font: inherit; }
 .hero .portrait { width: 100%; max-width: 22rem; justify-self: end; }
 .portrait .pic { aspect-ratio: 765 / 1125; }
 
+/* The job title is the first thing after the heading */
+.role { font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); font-weight: 600; margin-top: 1.5rem; }
+.role + .lead { margin-top: .75rem; }
+
 /* Numbers */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
 .stats div { padding: 1.75rem 1.5rem 2rem 0; }
@@ -240,6 +244,7 @@ pre code { font: inherit; }
 .side { font-size: 1.1875rem; }
 h2 + .side { margin-top: 1rem; }
 .split > .side { margin-top: 0; }
+:is(.side, figure) + .side { margin-top: 1.125rem; }
 .dates { border-top: 1px solid var(--line); margin-top: 2rem; list-style: none; }
 .dates li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-block: .8125rem; border-bottom: 1px solid var(--line); }
 .dates span { color: var(--quiet); }
@@ -294,13 +299,30 @@ h2 + .side { margin-top: 1rem; }
 .cells a:hover { background: var(--green); }
 .cells a:hover p { color: var(--ink); }
 
+/* Three projects, each with a picture of the thing itself */
+.builds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem); list-style: none; }
+.builds a { display: block; text-decoration: none; }
+.builds a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+.builds .pic { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); }
+.builds h3 { margin-top: 1.125rem; }
+.builds p { margin-top: .5rem; }
+.builds p + p { font-size: .9375rem; color: var(--quiet); }
+
+/* Hackathons */
+.team { align-items: center; }
+.team figure { width: 100%; max-width: 27rem; justify-self: end; }
+.team .pic { aspect-ratio: 4 / 5; }
+.team .go { margin-top: 2rem; }
+
 /* Contact */
 .contact .actions { font-size: 1.1875rem; }
 .contact details { margin-top: 2rem; }
 .contact .note { margin-top: 1rem; }
 
 @media (max-width: 56rem) {
-  .hero, .latest, .three, .places { grid-template-columns: minmax(0, 1fr); }
+  .hero, .latest, .three, .places, .builds { grid-template-columns: minmax(0, 1fr); }
+  .team figure { justify-self: start; }
+  .builds li { max-width: 34rem; }
   .office .pic { aspect-ratio: 3 / 2; }
   .hero .portrait { justify-self: start; }
   .hero figure { max-width: 34rem; } /* no picture larger than its own size */
