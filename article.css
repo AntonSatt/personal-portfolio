@@ -2,7 +2,7 @@
    from the same bands as the home page: .hero, .stats, .split, .three, .latest,
    .dates, .wall and .cards. <main class="case"> makes the bands a little tighter.
 
-     .stats--words (styles.css)   facts right under the green band
+     .stats (styles.css)          facts right under the green band
      .pic--whole                  a screenshot or diagram, never cropped
      .quote .large                a quote, a large heading beside a picture
      .pair                        two pictures at the same height (--ratio is width / height)

@@ -201,7 +201,7 @@ pre code { font: inherit; }
    ========================================================== */
 
 /* Pictures that fill the box around them */
-:is(.pic, .trio, .duo, .card) :is(img, video) { height: 100%; object-fit: cover; }
+:is(.pic, .card) :is(img, video) { height: 100%; object-fit: cover; }
 .pic .zoomable { height: 100%; }
 
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 2rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
@@ -218,21 +218,16 @@ pre code { font: inherit; }
 .role { font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); font-weight: 600; margin-top: 1.5rem; }
 .role + .lead { margin-top: .75rem; }
 
-/* Numbers */
+/* Facts in a row */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
 .stats div { padding: 1.75rem 1.5rem 2rem 0; }
 .stats div + div { border-left: 1px solid var(--line); padding-left: 1.5rem; }
-.stats dt { font-size: clamp(2.25rem, 4vw, 3.375rem); line-height: 1; letter-spacing: -.045em; }
-.stats dd { font-size: .9375rem; color: var(--quiet); margin-top: .5rem; }
-.stats--words dt { font-size: .9375rem; line-height: 1.5; letter-spacing: 0; color: var(--quiet); }
-.stats--words dd { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -.015em; color: inherit; margin-top: .25rem; }
-.stats--words dd + dd { font-size: .9375rem; line-height: 1.5; letter-spacing: 0; color: var(--quiet); margin-top: .5rem; }
+.stats dt { font-size: .9375rem; line-height: 1.5; letter-spacing: 0; color: var(--quiet); }
+.stats dd { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -.015em; color: inherit; margin-top: .25rem; }
+.stats dd + dd { font-size: .9375rem; line-height: 1.5; letter-spacing: 0; color: var(--quiet); margin-top: .5rem; }
 
-/* Large text next to three pictures */
+/* Large text */
 .big { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 2rem; text-wrap: balance; }
-.trio { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tile); }
-.trio > * { aspect-ratio: 1; }
-.trio > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9.4; }
 
 /* Latest */
 .latest { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.5rem, 3vw, 2.5rem); list-style: none; }
@@ -249,14 +244,6 @@ h2 + .side { margin-top: 1rem; }
 .dates li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-block: .8125rem; border-bottom: 1px solid var(--line); }
 .dates span { color: var(--quiet); }
 .dates b { font-weight: 600; }
-
-/* The team */
-.duo { display: grid; grid-template-columns: 4fr 5fr; gap: var(--tile); align-items: start; }
-.duo > :first-child { aspect-ratio: 3 / 4; }
-.duo > :last-child { aspect-ratio: 4 / 5.6; }
-.marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-block: 1px solid var(--line); padding-block: 1.375rem; margin-block: 2rem; }
-.marks dt { color: var(--green); font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
-.marks dd { margin-top: .375rem; font-size: .9375rem; color: var(--quiet); }
 
 /* Highlights */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--tile); }
@@ -276,28 +263,12 @@ h2 + .side { margin-top: 1rem; }
 .wall .wide .pic { flex: 1; min-height: 0; aspect-ratio: auto; position: relative; }
 .wall .wide :is(img, .zoomable) { position: absolute; inset: 0; }
 
-/* Where we may have met */
-.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem); }
-.places h3 { color: var(--green); border-top: 1px solid var(--line); padding-top: 1.125rem; margin-bottom: .875rem; }
-.places ul { list-style: none; }
-.places li { font-size: clamp(1.25rem, 2vw, 1.625rem); letter-spacing: -.025em; }
-
 /* Work */
 .office { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
 .office .pic { aspect-ratio: 20 / 9; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.25rem, 2.5vw, 2rem); margin-block: clamp(2.25rem, 4vw, 3.25rem) 2.25rem; list-style: none; }
 .three li { border-top: 2px solid var(--ink); padding-top: 1.125rem; }
 .three p { margin-top: .625rem; color: var(--quiet); }
-
-/* Projects */
-.cells { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.cells a {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; min-height: 10.5rem; padding: 1.25rem;
-  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none;
-}
-.cells p { font-size: .9688rem; line-height: 1.4; color: var(--quiet); }
-.cells a:hover { background: var(--green); }
-.cells a:hover p { color: var(--ink); }
 
 /* Projects, each with a picture of the thing itself */
 .builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem); list-style: none; }
@@ -320,13 +291,13 @@ h2 + .side { margin-top: 1rem; }
 .contact .note { margin-top: 1rem; }
 
 @media (max-width: 56rem) {
-  .hero, .latest, .three, .places, .builds { grid-template-columns: minmax(0, 1fr); }
+  .hero, .latest, .three, .builds { grid-template-columns: minmax(0, 1fr); }
   .photos { justify-self: start; }
   .builds li { max-width: 34rem; }
   .office .pic { aspect-ratio: 3 / 2; }
   .hero .portrait { justify-self: start; }
   .hero figure { max-width: 34rem; } /* no picture larger than its own size */
-  .stats, .cells { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
   .stats div:nth-child(3) { border-left: 0; padding-left: 0; }
   .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .wall figure { grid-column: span 6; }
@@ -338,7 +309,5 @@ h2 + .side { margin-top: 1rem; }
   .card { aspect-ratio: 1; max-width: 34rem; }
 }
 @media (max-width: 30rem) {
-  .cells { grid-template-columns: 1fr; }
-  .cells a { min-height: 0; }
   .dates li { grid-template-columns: 5rem minmax(0, 1fr); }
 }
