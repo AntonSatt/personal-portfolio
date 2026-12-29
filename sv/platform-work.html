@@ -48,9 +48,9 @@
       <div>
         <p class="tag">En intern utvecklarplattform, byggd och driven inifrån</p>
         <h1>Plattforms&shy;arbete på Samhall AB</h1>
-        <p class="lead">Samhall är ett statligt bolag med mer än 20&nbsp;000 anställda. Sedan juni 2026 bygger och driver jag den interna utvecklarplattformen på Azure och GitHub. Det här är den längre versionen: vad plattformen gör, idéerna den bygger på och vilka delar som är mina.</p>
-        <p class="note">Koden och systemen tillhör Samhall, så här finns ingen kod, inga skärmbilder och inga systemnamn. Det jag kan berätta är hur det fungerar i stora drag och hur vi har tänkt.</p>
-        <div class="actions"><a class="button" href="projects.html">Alla projekt</a><a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank" rel="noopener">Mergad rättning i guardrails-md</a></div>
+        <p class="lead">Samhall är ett statligt bolag med mer än 20&nbsp;000 anställda. Sedan juni 2026 bygger och driver jag den interna utvecklarplattformen på Azure och GitHub.</p>
+        <p class="note">Koden och systemen tillhör Samhall, så här finns ingen kod, inga skärmbilder och inga systemnamn.</p>
+        <div class="actions"><a class="button" href="projects.html">Alla projekt</a></div>
       </div>
       <ol class="dates" role="list">
         <li><b>Beställ</b><p>Ett team fyller i ett formulär, eller berättar för en AI-agent vad de behöver.</p></li>
@@ -63,56 +63,42 @@
   <div class="wrap">
     <dl class="stats stats--words">
       <div><dt>Roll</dt><dd>DevOps-systemutvecklare</dd></div>
-      <div><dt>Status</dt><dd>I drift, sedan jun 2026</dd></div>
-      <div><dt>Ansvarar för</dt><dd>Självbetjäningen och utvecklarportalen</dd></div>
-      <div><dt>Levererat</dt><dd>290+ mergade PR:ar, 75+ granskningar</dd></div>
+      <div><dt>Sedan</dt><dd>Juni 2026</dd></div>
+      <div><dt>Bygger och sköter</dt><dd>Självbetjäningen och utvecklarportalen</dd></div>
+      <div><dt>Resultat</dt><dd>Ett nytt system på ungefär sju minuter</dd></div>
     </dl>
   </div>
 
-  <section class="wrap section split">
-    <h2>Vad plattformen gör</h2>
-    <div>
-      <p class="side">Ett team som behöver ett nytt system lägger en beställning, i ett formulär eller i en chatt med en AI-agent. Efter ett godkännande skapar plattformen ett repo med våra standarder och en säker miljö i Azure: identitet, nätverk, behörigheter, ett valv för hemligheter och en plats att köra containrar. Samma flöde ändrar ett system senare, ansluter repon som redan finns och tar ned ett system när det inte behövs längre.</p>
-      <p class="side">I dag går <strong>26 system</strong> genom plattformen, två har varit i produktion sedan september och flera team beställer utan att blanda in mig. Ett nytt system är klart på ungefär <strong>sju minuter</strong>.</p>
-    </div>
+  <section class="wrap section">
+    <h2>Det här har jag byggt</h2>
+    <ul class="three">
+      <li><h3>Självbetjäningen</h3><p>Ett team beställer ett nytt system och får ett repo och en säker miljö i Azure. I dag går 42 system och repon genom den, och sex system har nått produktion. En kollega utan utvecklarbakgrund fick i gång sin app i test på drygt två timmar.</p></li>
+      <li><h3>Utvecklarportalen</h3><p>Backstage, uppsatt från noll. Den visar ungefär hundra system, vem som äger dem och var dokumentationen finns. I test sedan november 2026.</p></li>
+      <li><h3>Beställ genom att chatta</h3><p>En AI-agent ställer frågorna och testad kod gör ändringen. I första versionen fick modellen skriva ändringen själv, och i testerna tappade den värden.</p></li>
+    </ul>
   </section>
 
   <section class="dark section">
-    <div class="wrap">
-      <h2 class="above">Månad för månad</h2>
-      <div class="split">
-        <ol class="dates" role="list">
-          <li><span>Löpande</span><div><p><b>Utvecklare beställer infrastruktur i ett samtal.</b> En AI-agent ställer frågorna och testad kod gör ändringen, så inget hänger på att modellen får alla detaljer rätt.</p><p class="meta">Claude Code, Agent Skills, Python</p></div></li>
-          <li><span>Nov 2026</span><div><p><b>Visade utvecklarportalen för hela teknikavdelningen.</b> Ungefär hundra system med ägare och dokumentation bredvid koden.</p><p class="meta">Backstage, TypeScript, Entra ID, TechDocs</p></div></li>
-          <li><span>Nov 2026</span><div><p><b>Inloggning till en ny tjänst på en dag,</b> från önskemål till en testmiljö i drift.</p><p class="meta">Keycloak, Entra ID, OIDC</p></div></li>
-        </ol>
-        <ol class="dates" role="list">
-          <li><span>Okt 2026</span><div><p><b>En mergad rättning i öppen källkod.</b> När jag utvärderade AI-agenter för kodning hittade och rättade jag ett paketeringsfel i ett verktyg som gör agenter säkrare. <a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank" rel="noopener">Pull requesten</a></p><p class="meta">TypeScript, OpenCode, npm</p></div></li>
-          <li><span>Sep 2026</span><div><p><b>Självbetjäningen i produktion.</b> De två första systemen gick live genom flödet. I dag går 26 system genom det.</p><p class="meta">Azure, OpenTofu, Bicep, GitHub Actions, OIDC</p></div></li>
-          <li><span>Jul 2026</span><div><p><b>Startade utvecklarportalen från noll</b> och öppnade den första av vad som nu är 290+ mergade pull requests i 27 repon.</p><p class="meta">Backstage, GitHub</p></div></li>
-          <li><span>Jun 2026</span><p><b>Började i plattformsteamet</b> på Samhall AB som DevOps-systemutvecklare.</p></li>
-        </ol>
-      </div>
+    <div class="wrap split">
+      <h2>På vägen</h2>
+      <ol class="dates" role="list">
+        <li><span>Dec 2026</span><p><b>Inloggning till en ny tjänst i produktion,</b> två veckor efter första demon.</p></li>
+        <li><span>Okt 2026</span><p><b>En mergad rättning i öppen källkod,</b> i <a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank" rel="noopener">guardrails-md</a> från Berget AI.</p></li>
+        <li><span>Sep 2026</span><p><b>Självbetjäningen i produktion.</b> De två första systemen gick live genom den.</p></li>
+        <li><span>Jul 2026</span><p><b>Började bygga utvecklarportalen</b> från noll.</p></li>
+      </ol>
     </div>
   </section>
 
   <section class="stone section">
     <div class="wrap">
-      <h2>Idéerna den bygger på</h2>
+      <h2>Tre idéer den bygger på</h2>
       <ul class="three">
-        <li><h3>Git säger hur det ska se ut</h3><p>Varje system beskrivs i Git som det ska se ut. En motor jämför det med vad som faktiskt finns i Azure och GitHub och rättar skillnaden, samma princip som Kubernetes och Argo CD bygger på. Har inget ändrats så händer inget, så det är alltid säkert att köra igen.</p></li>
-        <li><h3>Inget byggs utan ett ja</h3><p>En beställning blir en pull request, och inget byggs förrän en människa har godkänt den. Historiken över vem som bad om vad, och vem som sa ja, får vi på köpet.</p></li>
-        <li><h3>Inga sparade hemligheter i pipelines</h3><p>Pipelines loggar in i Azure med kortlivade OIDC-tokens och hanterade identiteter i stället för nycklar som sparats i CI-inställningarna. Det finns inget långlivat som kan läcka eller behöver bytas.</p></li>
-        <li><h3>Standarder inbyggda, inte nedskrivna</h3><p>Ett nytt repo börjar med organisationens standarder på plats, så det rätta sättet är också det enkla. Kostnadstaggar följer med, så att kostnaden per team och system syns.</p></li>
-        <li><h3>Dokumentation som kod</h3><p>Dokumentationen ligger bredvid koden i Markdown och syns i utvecklarportalen, där varje komponent har en ägare. Är den fel rättas den med en pull request som allt annat.</p></li>
-        <li><h3>AI som kontrolleras</h3><p>I första versionen av beställningsagenten fick modellen skriva ändringen själv. I testerna tappade den värden, så nu är jobbet uppdelat med flit: modellen pratar, testad kod gör jobbet. Jag använder Claude Code varje dag, och vanan är densamma överallt: låt agenten jobba, kontrollera sedan.</p></li>
+        <li><h3>Git säger hur det ska se ut</h3><p>Varje system beskrivs i Git som det ska se ut. En motor jämför det med vad som finns i Azure och GitHub och rättar skillnaden, samma princip som Kubernetes och Argo CD bygger på.</p></li>
+        <li><h3>Inga sparade hemligheter i pipelines</h3><p>Pipelines loggar in i Azure med kortlivade OIDC-tokens och hanterade identiteter, så det finns inga sparade nycklar som kan läcka eller behöver bytas.</p></li>
+        <li><h3>Standarder inbyggda, inte nedskrivna</h3><p>Ett nytt repo börjar med organisationens standarder på plats, så det rätta sättet är också det enkla.</p></li>
       </ul>
     </div>
-  </section>
-
-  <section class="wrap section split">
-    <h2>Utvecklarportalen</h2>
-    <p class="side">Jag satte upp Backstage från noll i juli 2026 och är teknisk förvaltare. Där finns en katalog med ungefär hundra system och integrationer, med ägare och dokumentation som kod. Användare och team kommer från Entra ID och ägarskapet från GitHub. Den har varit i test sedan november, då jag visade den live för hela teknikavdelningen.</p>
   </section>
 
   <section class="green section">
@@ -124,8 +110,7 @@
         </ul>
       </div>
       <div>
-        <p class="side">Jag gjorde planen, designade självbetjäningsflödet och skrev det mesta av koden. Designen av Azure-miljöerna kommer från en kollega, och nätverk och brandvägg hör till infrastrukturteamet. Sedan min första pull request i juli 2026 har jag mergat <strong>290+</strong> i 27 repon och granskat <strong>75+</strong> från andra, en del av dem öppnade av plattformen själv.</p>
-        <p class="side">I dag är jag teknisk förvaltare av självbetjäningen och utvecklarportalen, så jag ansvarar för att de fungerar och för hur de ska utvecklas.</p>
+        <p class="side">Jag gjorde planen, designade självbetjäningsflödet och skrev det mesta av koden. Jag satte också upp utvecklarportalen från noll, och jag sköter båda. Designen av Azure-miljöerna kommer från en kollega, och nätverk och brandvägg hör till infrastrukturteamet.</p>
         <p class="note"><strong>Byggt med</strong> Azure, OpenTofu, Bicep, GitHub Actions, OIDC, Python, Backstage, TypeScript, Entra ID, Keycloak, Claude Code</p>
       </div>
     </div>

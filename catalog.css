@@ -41,7 +41,7 @@
 
 /* About: AI */
 .points {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--gap);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 .points > * { border-top: 1px solid var(--line); padding-top: 1.125rem; }

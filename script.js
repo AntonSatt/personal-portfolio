@@ -115,9 +115,8 @@ function showToast(message, type = 'success') {
    ------------------------------------------------------------ */
 (function workloadFilters() {
     const bar = document.querySelector('.workload-filters');
-    const grid = document.getElementById('workloads');
-    if (!bar || !grid) return;
-    const cards = [...grid.querySelectorAll('.workload')];
+    if (!bar) return;
+    const cards = [...document.querySelectorAll('[data-tags]')];
     const has = (card, tag) => (card.dataset.tags || '').split(' ').includes(tag);
 
     bar.querySelectorAll('[data-filter]').forEach(btn => {
