@@ -201,7 +201,7 @@ pre code { font: inherit; }
    ========================================================== */
 
 /* Pictures that fill the box around them */
-:is(.pic, .trio, .duo, .card) :is(img, video) { height: 100%; object-fit: cover; }
+:is(.pic, .card) :is(img, video) { height: 100%; object-fit: cover; }
 .pic .zoomable { height: 100%; }
 
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 2rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
@@ -214,20 +214,20 @@ pre code { font: inherit; }
 .hero .portrait { width: 100%; max-width: 22rem; justify-self: end; }
 .portrait .pic { aspect-ratio: 765 / 1125; }
 
-/* Numbers */
+/* The job title is the first thing after the heading */
+.role { font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); font-weight: 600; margin-top: 1.5rem; }
+.role + .lead { margin-top: .75rem; }
+
+/* Facts in a row */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
 .stats div { padding: 1.75rem 1.5rem 2rem 0; }
 .stats div + div { border-left: 1px solid var(--line); padding-left: 1.5rem; }
-.stats dt { font-size: clamp(2.25rem, 4vw, 3.375rem); line-height: 1; letter-spacing: -.045em; }
-.stats dd { font-size: .9375rem; color: var(--quiet); margin-top: .5rem; }
-.stats--words dt { font-size: .9375rem; line-height: 1.5; letter-spacing: 0; color: var(--quiet); }
-.stats--words dd { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -.015em; color: inherit; margin-top: .25rem; }
+.stats dt { font-size: .9375rem; line-height: 1.5; letter-spacing: 0; color: var(--quiet); }
+.stats dd { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -.015em; color: inherit; margin-top: .25rem; }
+.stats dd + dd { font-size: .9375rem; line-height: 1.5; letter-spacing: 0; color: var(--quiet); margin-top: .5rem; }
 
-/* Large text next to three pictures */
+/* Large text */
 .big { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 2rem; text-wrap: balance; }
-.trio { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tile); }
-.trio > * { aspect-ratio: 1; }
-.trio > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9.4; }
 
 /* Latest */
 .latest { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.5rem, 3vw, 2.5rem); list-style: none; }
@@ -239,18 +239,11 @@ pre code { font: inherit; }
 .side { font-size: 1.1875rem; }
 h2 + .side { margin-top: 1rem; }
 .split > .side { margin-top: 0; }
+:is(.side, figure) + .side { margin-top: 1.125rem; }
 .dates { border-top: 1px solid var(--line); margin-top: 2rem; list-style: none; }
 .dates li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-block: .8125rem; border-bottom: 1px solid var(--line); }
 .dates span { color: var(--quiet); }
 .dates b { font-weight: 600; }
-
-/* The team */
-.duo { display: grid; grid-template-columns: 4fr 5fr; gap: var(--tile); align-items: start; }
-.duo > :first-child { aspect-ratio: 3 / 4; }
-.duo > :last-child { aspect-ratio: 4 / 5.6; }
-.marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-block: 1px solid var(--line); padding-block: 1.375rem; margin-block: 2rem; }
-.marks dt { color: var(--green); font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
-.marks dd { margin-top: .375rem; font-size: .9375rem; color: var(--quiet); }
 
 /* Highlights */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--tile); }
@@ -270,12 +263,6 @@ h2 + .side { margin-top: 1rem; }
 .wall .wide .pic { flex: 1; min-height: 0; aspect-ratio: auto; position: relative; }
 .wall .wide :is(img, .zoomable) { position: absolute; inset: 0; }
 
-/* Where we may have met */
-.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem); }
-.places h3 { color: var(--green); border-top: 1px solid var(--line); padding-top: 1.125rem; margin-bottom: .875rem; }
-.places ul { list-style: none; }
-.places li { font-size: clamp(1.25rem, 2vw, 1.625rem); letter-spacing: -.025em; }
-
 /* Work */
 .office { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
 .office .pic { aspect-ratio: 20 / 9; }
@@ -283,15 +270,33 @@ h2 + .side { margin-top: 1rem; }
 .three li { border-top: 2px solid var(--ink); padding-top: 1.125rem; }
 .three p { margin-top: .625rem; color: var(--quiet); }
 
-/* Projects */
-.cells { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.cells a {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; min-height: 10.5rem; padding: 1.25rem;
-  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none;
-}
-.cells p { font-size: .9688rem; line-height: 1.4; color: var(--quiet); }
-.cells a:hover { background: var(--green); }
-.cells a:hover p { color: var(--ink); }
+/* Projects: my own servers with a drawing first, then three with a picture of the thing itself */
+.builds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.25rem, 2.5vw, 2rem); list-style: none; }
+.builds > li > a:first-child { display: block; text-decoration: none; }
+.builds h3 a { text-decoration: none; }
+.builds :is(a:hover h3, h3 a:hover) { text-decoration: underline; text-underline-offset: .2em; }
+.builds .pic { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); }
+.builds h3 { margin-top: 1.125rem; }
+.builds p { margin-top: .5rem; }
+.builds p + p { font-size: .9375rem; color: var(--quiet); }
+.servers { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 3vw, 3rem); align-items: center; }
+.servers h3 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; margin-top: 0; }
+.servers .go { margin-top: 1.5rem; }
+.map { display: grid; grid-template-columns: 3fr 1fr 1.6fr; gap: 1.25rem .75rem; padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--ink); color: var(--paper); font-size: .9375rem; line-height: 1.4; }
+.map :is(ol, ul) { list-style: none; }
+.map ol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
+.map ol li { position: relative; padding: .875rem 1rem; border: 1px solid #38433D; color: #CDD6D1; }
+.map ol li + li::before { content: "→"; position: absolute; right: 100%; top: 50%; width: 1.75rem; translate: 0 -50%; text-align: center; color: var(--green); }
+.map b { display: block; color: var(--paper); font-weight: 600; }
+.map div { padding: .875rem 1rem 1rem; border: 1px solid var(--green); }
+.map p { color: var(--green); font-weight: 600; }
+.map ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.map ul li { padding: .25rem .625rem; background: #1D2622; }
+
+/* Hackathons */
+.team { align-items: center; }
+.photos { width: 100%; max-width: 30rem; justify-self: end; display: grid; gap: 1.5rem; }
+.team .go { margin-top: 2rem; }
 
 /* Contact */
 .contact .actions { font-size: 1.1875rem; }
@@ -299,11 +304,15 @@ h2 + .side { margin-top: 1rem; }
 .contact .note { margin-top: 1rem; }
 
 @media (max-width: 56rem) {
-  .hero, .latest, .three, .places { grid-template-columns: minmax(0, 1fr); }
+  .hero, .latest, .three, .builds { grid-template-columns: minmax(0, 1fr); }
+  .photos { justify-self: start; }
+  .builds > li { max-width: 34rem; }
+  .servers { grid-template-columns: minmax(0, 1fr); }
+  .builds > .servers { max-width: none; }
   .office .pic { aspect-ratio: 3 / 2; }
   .hero .portrait { justify-self: start; }
   .hero figure { max-width: 34rem; } /* no picture larger than its own size */
-  .stats, .cells { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
   .stats div:nth-child(3) { border-left: 0; padding-left: 0; }
   .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .wall figure { grid-column: span 6; }
@@ -314,8 +323,10 @@ h2 + .side { margin-top: 1rem; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card { aspect-ratio: 1; max-width: 34rem; }
 }
+@media (max-width: 40rem) {
+  .map, .map ol { grid-template-columns: minmax(0, 1fr); }
+  .map ol li + li::before { content: "↓"; right: auto; left: 0; top: auto; bottom: 100%; width: 100%; height: 1.75rem; translate: none; line-height: 1.75rem; }
+}
 @media (max-width: 30rem) {
-  .cells { grid-template-columns: 1fr; }
-  .cells a { min-height: 0; }
   .dates li { grid-template-columns: 5rem minmax(0, 1fr); }
 }

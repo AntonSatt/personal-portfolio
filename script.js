@@ -29,6 +29,8 @@ document.querySelector('.lang')?.addEventListener('click', e => { e.currentTarge
         'sky-radar', 'sales-package-engine', 'developer-portal', 'are-you-dead',
         'self-service-platform', 'doom-meme-edition'];
     if (id === 'now') location.replace('#work');
+    else if (id === 'about') location.replace('about.html');
+    else if (id === 'photos') location.replace('about.html#evidence');
     else if (id === 'journey' || id === 'evidence') location.replace('about.html#' + id);
     else if (projects.includes(id)) location.replace('projects.html#' + id);
 })();
@@ -115,9 +117,8 @@ function showToast(message, type = 'success') {
    ------------------------------------------------------------ */
 (function workloadFilters() {
     const bar = document.querySelector('.workload-filters');
-    const grid = document.getElementById('workloads');
-    if (!bar || !grid) return;
-    const cards = [...grid.querySelectorAll('.workload')];
+    if (!bar) return;
+    const cards = [...document.querySelectorAll('[data-tags]')];
     const has = (card, tag) => (card.dataset.tags || '').split(' ').includes(tag);
 
     bar.querySelectorAll('[data-filter]').forEach(btn => {

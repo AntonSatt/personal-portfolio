@@ -34,7 +34,6 @@
       <li><a href="about.html">About</a></li>
       <li><a href="index.html#work" aria-current="page">Work</a></li>
       <li><a href="index.html#events">Events</a></li>
-      <li><a href="index.html#photos">Photos</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
@@ -48,9 +47,9 @@
       <div>
         <p class="tag">An internal developer platform, built and run from the inside</p>
         <h1>Platform Engineering at Samhall AB</h1>
-        <p class="lead">Samhall is a Swedish state-owned company with more than 20,000 employees. Since June 2026 I build and run its internal developer platform on Azure and GitHub. This is the longer version: what the platform does, the ideas it is built on, and which parts are mine.</p>
-        <p class="note">The code and the systems belong to Samhall, so there is no code, no screenshots and no system names here. What I can share is the shape of it and the thinking behind it.</p>
-        <div class="actions"><a class="button" href="projects.html">All projects</a><a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank" rel="noopener">Merged fix in guardrails-md</a></div>
+        <p class="lead">Samhall is a Swedish state-owned company with more than 20,000 employees. Since June 2026 I build and run its internal developer platform on Azure and GitHub.</p>
+        <p class="note">The code and the systems belong to Samhall, so there is no code, no screenshots and no system names here.</p>
+        <div class="actions"><a class="button" href="projects.html">All projects</a></div>
       </div>
       <ol class="dates" role="list">
         <li><b>Ask</b><p>A team fills in a form, or tells an AI agent what they need.</p></li>
@@ -61,58 +60,44 @@
   </div>
 
   <div class="wrap">
-    <dl class="stats stats--words">
+    <dl class="stats">
       <div><dt>Role</dt><dd>DevOps Engineer (Swedish title: DevOps Systemutvecklare)</dd></div>
-      <div><dt>Status</dt><dd>Running, since Jun 2026</dd></div>
-      <div><dt>Owns</dt><dd>Self-service and developer portal</dd></div>
-      <div><dt>Shipped</dt><dd>290+ merged PRs, 75+ reviews</dd></div>
+      <div><dt>Since</dt><dd>June 2026</dd></div>
+      <div><dt>Builds and runs</dt><dd>Self-service and the developer portal</dd></div>
+      <div><dt>Result</dt><dd>What took weeks now takes seven minutes</dd></div>
     </dl>
   </div>
 
-  <section class="wrap section split">
-    <h2>What the platform does</h2>
-    <div>
-      <p class="side">A team that needs a new system places an order, through a form or a chat with an AI agent. After one approval the platform creates a repository with our standards and a secure environment in Azure: identity, network, permissions, a secret store and a place to run containers. The same flow changes a system later, connects repositories that already exist, and tears a system down when it is no longer needed.</p>
-      <p class="side">Today <strong>26 systems</strong> run through it, two have been in production since September, and several teams order without involving me. A new system is ready in about <strong>seven minutes</strong>.</p>
-    </div>
+  <section class="wrap section">
+    <h2>What I've built</h2>
+    <ul class="three">
+      <li><h3>Self-service</h3><p>A team orders a new system and gets a repository and a secure environment in Azure. Today 42 systems and repositories go through it, and six systems have reached production. A colleague with no developer background had an app running in test in just over two hours.</p></li>
+      <li><h3>The developer portal</h3><p>Backstage, set up from scratch. It shows about a hundred systems, who owns them and where the documentation is. In test since November 2026.</p></li>
+      <li><h3>Order by chatting</h3><p>An AI agent asks the questions and tested code makes the change. The first version let the model write the change itself, and in testing it dropped values.</p></li>
+    </ul>
   </section>
 
   <section class="dark section">
-    <div class="wrap">
-      <h2 class="above">Month by month</h2>
-      <div class="split">
-        <ol class="dates" role="list">
-          <li><span>Ongoing</span><div><p><b>Developers order infrastructure in a conversation.</b> An AI agent skill asks the questions and tested code makes the change, so nothing depends on the model getting the details right.</p><p class="meta">Claude Code, Agent Skills, Python</p></div></li>
-          <li><span>Nov 2026</span><div><p><b>Demoed the developer portal to the whole technology department.</b> About a hundred systems with owners and documentation next to the code.</p><p class="meta">Backstage, TypeScript, Entra ID, TechDocs</p></div></li>
-          <li><span>Nov 2026</span><div><p><b>Sign-in for a new service in one day,</b> from request to a running test environment.</p><p class="meta">Keycloak, Entra ID, OIDC</p></div></li>
-        </ol>
-        <ol class="dates" role="list">
-          <li><span>Oct 2026</span><div><p><b>A merged fix in open source.</b> While evaluating AI coding agents I found and fixed a packaging bug in an agent-safety tool. <a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank" rel="noopener">The pull request</a></p><p class="meta">TypeScript, OpenCode, npm</p></div></li>
-          <li><span>Sep 2026</span><div><p><b>Self-service platform in production.</b> The first two systems went live through the flow. Today 26 systems run through it.</p><p class="meta">Azure, OpenTofu, Bicep, GitHub Actions, OIDC</p></div></li>
-          <li><span>Jul 2026</span><div><p><b>Started the developer portal from scratch</b> and opened the first of what is now 290+ merged pull requests in 27 repos.</p><p class="meta">Backstage, GitHub</p></div></li>
-          <li><span>Jun 2026</span><p><b>Joined the platform team</b> at Samhall AB as a DevOps engineer.</p></li>
-        </ol>
-      </div>
+    <div class="wrap split">
+      <h2>Along the way</h2>
+      <ol class="dates" role="list">
+        <li><span>Dec 2026</span><p><b>Sign-in for a new service in production,</b> two weeks after the first demo.</p></li>
+        <li><span>Oct 2026</span><p><b>A merged fix in open source,</b> in <a href="https://github.com/berget-ai/guardrails-md/pull/22" target="_blank" rel="noopener">guardrails-md</a> from Berget AI.</p></li>
+        <li><span>Sep 2026</span><p><b>Self-service in production.</b> The first two systems went live through it.</p></li>
+        <li><span>Jul 2026</span><p><b>Started the developer portal</b> from scratch.</p></li>
+      </ol>
     </div>
   </section>
 
   <section class="stone section">
     <div class="wrap">
-      <h2>The ideas it is built on</h2>
+      <h2>Three ideas it is built on</h2>
       <ul class="three">
-        <li><h3>Desired state, reconciled</h3><p>Every system is described in Git as what it should look like. An engine compares that with what actually exists in Azure and GitHub and closes the gap, the same loop that Kubernetes and Argo CD are built on. Running it again changes nothing if nothing has changed, so it is always safe to re-run.</p></li>
-        <li><h3>Approval is the gate</h3><p>An order becomes a pull request, and nothing is built until a person has approved it. The history of who asked for what, and who said yes, comes for free.</p></li>
-        <li><h3>No stored secrets in pipelines</h3><p>Pipelines sign in to Azure with short-lived OIDC tokens and managed identities instead of keys saved in CI settings. There is nothing long-lived to leak or rotate.</p></li>
-        <li><h3>Standards built in, not written down</h3><p>A new repository starts with the organisation's standards already in place, so the right way is also the easy way. Cost tags come along too, which makes cost per team and system visible.</p></li>
-        <li><h3>Documentation as code</h3><p>Docs live next to the code in Markdown and show up in the developer portal, where every component has an owner. If the docs are wrong, the fix is a pull request like any other.</p></li>
-        <li><h3>AI with verification</h3><p>The first version of the ordering skill let the model write the change itself. In testing it dropped values, so now the work is split on purpose: the model talks, tested code acts. I use Claude Code every day, and the habit is the same everywhere: let the agent work, then verify.</p></li>
+        <li><h3>Desired state, reconciled</h3><p>Every system is described in Git as what it should look like. An engine compares that with what exists in Azure and GitHub and closes the gap, the same loop that Kubernetes and Argo CD are built on.</p></li>
+        <li><h3>No stored secrets in pipelines</h3><p>Pipelines sign in to Azure with short-lived OIDC tokens and managed identities, so there are no saved keys to leak or rotate.</p></li>
+        <li><h3>Standards built in, not written down</h3><p>A new repository starts with the organisation's standards already in place, so the right way is also the easy way.</p></li>
       </ul>
     </div>
-  </section>
-
-  <section class="wrap section split">
-    <h2>The developer portal</h2>
-    <p class="side">I set up Backstage from scratch in July 2026 and I am its technical owner. It holds a software catalog of about a hundred systems and integrations, with owners and documentation as code. Users and teams come from Entra ID and ownership from GitHub. It has run in test since November, when I demoed it live to the whole technology department.</p>
   </section>
 
   <section class="green section">
@@ -124,8 +109,7 @@
         </ul>
       </div>
       <div>
-        <p class="side">I made the plan, designed the self-service flow and wrote most of its code. The design of the Azure environments comes from a colleague, and network and firewall belong to the infrastructure team. Since my first pull request in July 2026 I have merged <strong>290+</strong> in 27 repositories and reviewed <strong>75+</strong> from others, some of them opened by the platform itself.</p>
-        <p class="side">Today I am the technical owner of the self-service platform and the developer portal, so I answer for how they run and where they go next.</p>
+        <p class="side">I made the plan, designed the self-service flow and wrote most of its code. I also set up the developer portal from scratch, and I look after both. The design of the Azure environments comes from a colleague, and network and firewall belong to the infrastructure team.</p>
         <p class="note"><strong>Built with</strong> Azure, OpenTofu, Bicep, GitHub Actions, OIDC, Python, Backstage, TypeScript, Entra ID, Keycloak, Claude Code</p>
       </div>
     </div>
