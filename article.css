@@ -6,6 +6,7 @@
      .pic--whole                  a screenshot or diagram, never cropped
      .quote .large                a quote, a large heading beside a picture
      .pair                        two pictures at the same height (--ratio is width / height)
+     .section--game               two versions of a game, with text below
      .phones                      phone screenshots
      .note .meta .table-scroll    small parts */
 
@@ -17,6 +18,7 @@
 /* Text */
 .case .lead + .lead { margin-top: 1rem; }
 .note { margin-top: 1rem; }
+.case .side + .side { margin-top: 1rem; }
 .dark .note { color: var(--quiet); }
 .meta { font-size: .9375rem; line-height: 1.45; color: var(--quiet); }
 .large { font-size: clamp(1.625rem, 2.6vw, 2.25rem); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; margin-bottom: 1rem; }
@@ -37,6 +39,9 @@ blockquote { margin: 0; }
 .pic--whole :is(img, .zoomable) { height: auto; }
 .pair { display: flex; flex-wrap: wrap; gap: 2rem 1.5rem; }
 .pair figure { flex: var(--ratio) 1 calc(var(--ratio) * 12rem); }
+.section--game + .section--game { margin-top: var(--section); }
+.section--game .large { margin-block: 1.75rem .75rem; }
+.section--game p { max-width: 44em; }
 .phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
 
 /* Code and tables */
